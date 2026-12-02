@@ -431,6 +431,12 @@ h1 em{color:var(--color-gold)}
 .flow-cta .flow .flow-t{transform:translateX(-15px)}.flow-cta .flow:hover .flow-t{transform:translateX(15px)}
 .flow-cta .flow:hover .flow-c{width:560px;height:560px} /* círculo maior: os textos daqui são mais longos que o original */
 @media (max-width:600px){.flow-cta{gap:16px}.flow-cta .flow{white-space:normal;font-size:14px;line-height:20px;padding:12px 26px}}
+/* ===== celular: ajustes gerais (varredura mobile) ===== */
+@media (max-width:759px){
+.glass-title b{font-size:clamp(9px,2.9vw,12px)!important;letter-spacing:.12em!important;margin-bottom:.35em!important}
+.hero-social{top:auto;bottom:18px;right:12px;transform:none;gap:10px}.hero-social a{width:40px;height:40px}.hero-social svg{width:18px;height:18px} /* sociais menores, no canto de baixo */
+.meet ul{grid-template-columns:minmax(0,1fr)}.meet li strong{white-space:normal;font-size:20px}.meet li{font-size:16px;gap:14px}.meet li svg{width:40px;height:40px;padding:9px;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -748,6 +754,12 @@ function measure(){
   const gTop=tbB-.83*bfs-12+.2*60*sc-133*sc;
   Object.assign(tr.style,{left:ox+1471*sc-6.32*bfs+'px',width:6.32*bfs+'px',top:tbB+10*sc+'px',bottom:'auto',fontSize:(6.32*bfs-32)/67.5+'px',fontWeight:600}); // do início do S ao fim do O de SENTIMENTO
   Object.assign(glassTitle.style,{left:ox+(1471-860)*sc-.16*bfs+'px',top:(tbB-.83*bfs-12+.2*60*sc-133*sc)+'px',width:860*sc+'px',height:133*sc+'px',fontSize:60*sc+'px',justifyContent:'flex-end'});
+  if(innerWidth<760){ // celular em pé: o quadro do vídeo é cortado dos lados, então título, faixa e vidro passam a caber na largura da tela
+    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,y2=(innerHeight-1080*sc)/2+735*sc+.2*t2,fs=w*60/860,gh=w*133/860;
+    Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:m+'px'});
+    Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+10*sc+'px',fontSize:(w-32)/67.5+'px'});
+    Object.assign(glassTitle.style,{left:m+'px',width:w+'px',top:y2-.83*b2-18+.2*fs-gh+'px',height:gh+'px',fontSize:fs+'px'});
+  } else hero.querySelector('.title-block').style.fontSize='';
   const keep=heroLogo.style.transform; heroLogo.style.transform='translate(-50%,-50%)';
   const box=heroLogo.getBoundingClientRect();
   const r=document.createRange(); r.selectNodeContents(heroLogo.querySelector('.hl-text').firstChild);
