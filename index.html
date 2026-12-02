@@ -432,6 +432,14 @@ h1 em{color:var(--color-gold)}
 .flow-cta .flow:hover .flow-c{width:560px;height:560px} /* círculo maior: os textos daqui são mais longos que o original */
 @media (max-width:600px){.flow-cta{gap:16px}.flow-cta .flow{white-space:normal;font-size:14px;line-height:20px;padding:12px 26px}}
 /* ===== celular: ajustes gerais (varredura mobile) ===== */
+@media (max-width:900px){.nav .btn-ghost{display:none!important}.nav.menu-open .nav-links .nav-agendar{display:block}} .nav-links .nav-agendar{display:none} /* celular: botão da seta sai do topo e vira item do menu */
+@media (max-width:759px){
+.hero-logo{font-size:min(30px,5.4vw)} /* nome inteiro dentro da tela */
+.scroll-cue{text-align:center;padding-left:.3em;font-size:13px} /* compensa o espaçamento da última letra: texto centrado na setinha */
+.hero .trust{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px!important;padding-top:14px!important;letter-spacing:.08em!important;line-height:1.5}
+.hero .trust .g-rate{grid-column:1/-1;display:flex;align-items:center;gap:10px}.hero .trust .g-rate b{font-size:22px;letter-spacing:0}.hero .trust .g-logo{width:22px;height:22px}.hero .trust .stars svg{width:16px;height:16px}
+.hero .trust>span:not(.g-rate){align-items:flex-start}.hero .trust>span:last-child{text-align:right;justify-content:flex-end}.hero .trust>span:last-child i{display:none}
+}
 @media (max-width:999px){.cross-fig{order:1}} /* foto da Gracielle depois do 01 e 02 */
 @media (max-width:999px){.stack-pin{display:flex;flex-direction:column}.stack-head{display:contents}.stack-mid{order:1}.stack-total{order:2}} /* valor total empilhado aparece depois dos níveis */
 @media (max-width:759px){
@@ -457,7 +465,7 @@ h1 em{color:var(--color-gold)}
 
 <nav class="nav" id="nav">
   <a href="#" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" alt="" aria-hidden="true"></a>
-  <div class="nav-links"><a href="#home" class="go-home">Home</a><a href="#reuniao">Sobre</a><a href="#projetos">Projetos</a><a href="#solucao">Solução</a><a href="#transformacao">Transformação</a><a href="#rodape">Contato</a></div>
+  <div class="nav-links"><a href="#home" class="go-home">Home</a><a href="#reuniao">Sobre</a><a href="#projetos">Projetos</a><a href="#solucao">Solução</a><a href="#transformacao">Transformação</a><a href="#rodape">Contato</a><a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="nav-agendar">Agendar reunião</a></div>
   <a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="btn-ghost"><span>Agendar reunião</span><span class="spin" aria-hidden="true"></span>
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
   <button type="button" class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
@@ -741,7 +749,7 @@ history.scrollRestoration='manual'; scrollTo(0,0);
 document.documentElement.style.overflow='hidden'; // sem scroll até a logo terminar de entrar
 // vídeo 2 vira 192 imagens (img/v2) pré-carregadas e desenhadas no canvas: trocar de quadro é instantâneo, sem "seek" de vídeo
 const FRAMES=192, frames=[]; // só começa a baixar depois que o vídeo 1 começou a tocar (não disputa a internet com ele)
-function loadV2(){if(frames.length)return;for(let i=0;i<FRAMES;i++){const im=new Image();im.decoding='async';im.src=`img/v2/${String(i+1).padStart(3,'0')}.webp`;frames.push(im)}}
+function loadV2(){if(frames.length)return;for(let i=0;i<FRAMES;i++){const im=new Image();im.src=`img/v2/${String(i+1).padStart(3,'0')}.webp`;im.decode().then(()=>im.ok=1,()=>{});frames.push(im)}}
 const v2ctx=v2.getContext('2d');
 v1.addEventListener('ended',()=>{
   hero.classList.add('ended');
@@ -770,11 +778,11 @@ function measure(){
   Object.assign(tr.style,{left:ox+1471*sc-6.32*bfs+'px',width:6.32*bfs+'px',top:tbB+10*sc+'px',bottom:'auto',fontSize:(6.32*bfs-32)/67.5+'px',fontWeight:600}); // do início do S ao fim do O de SENTIMENTO
   Object.assign(glassTitle.style,{left:ox+(1471-860)*sc-.16*bfs+'px',top:(tbB-.83*bfs-12+.2*60*sc-133*sc)+'px',width:860*sc+'px',height:133*sc+'px',fontSize:60*sc+'px',justifyContent:'flex-end'});
   if(innerWidth<760){ // celular em pé: o quadro do vídeo é cortado dos lados, então título, faixa e vidro passam a caber na largura da tela
-    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,y2=(innerHeight-1080*sc)/2+735*sc+.2*t2,fs=w*60/860,gh=w*133/860;
-    Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:m+'px'});
-    Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+10*sc+'px',fontSize:(w-32)/67.5+'px'});
+    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,up=1.15*b2,y2=(innerHeight-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
+    Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:m+'px',bottom:`calc(100% - var(--sofa-y) - .2em + ${up}px)`});
+    Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+14+'px',fontSize:'11px'});
     Object.assign(glassTitle.style,{left:m+'px',width:w+'px',top:y2-.83*b2-18+.2*fs-gh+'px',height:gh+'px',fontSize:fs+'px'});
-  } else hero.querySelector('.title-block').style.fontSize='';
+  } else Object.assign(hero.querySelector('.title-block').style,{fontSize:'',bottom:''});
   const keep=heroLogo.style.transform; heroLogo.style.transform='translate(-50%,-50%)';
   const box=heroLogo.getBoundingClientRect();
   const r=document.createRange(); r.selectNodeContents(heroLogo.querySelector('.hl-text').firstChild);
@@ -797,8 +805,8 @@ let shown=0, drawn=-1;
 (function tick(){
   shown+=(target-shown)*.18; if(Math.abs(target-shown)<.001||target===1) shown=target; // no fim pula direto pro último quadro: o sofá recortado precisa estar lá antes de "sentimento" entrar
   let i=Math.round(shown*(FRAMES-1));
-  for(let d=0;d<FRAMES;d++){const a=frames[i-d],b=frames[i+d];if(a&&a.complete&&a.naturalWidth){i-=d;break}if(b&&b.complete&&b.naturalWidth){i+=d;break}}
-  if(i!==drawn&&frames[i]&&frames[i].naturalWidth){v2ctx.drawImage(frames[i],0,0,1920,1080);drawn=i}
+  for(let d=0;d<FRAMES;d++){const a=frames[i-d],b=frames[i+d];if(a&&a.ok){i-=d;break}if(b&&b.ok){i+=d;break}}
+  if(i!==drawn&&frames[i]&&frames[i].ok){v2ctx.drawImage(frames[i],0,0,1920,1080);drawn=i}
   sofa.style.opacity=drawn===FRAMES-1&&target===1?1:0; // recorte só aparece quando o canvas já está mesmo no último quadro (o lerp atrasa)
   requestAnimationFrame(tick);
 })();
@@ -982,7 +990,7 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const lenis=new Lenis({lerp:.07,wheelMultiplier:.8,smoothWheel:true});window.lenis=lenis;(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}</script>
 <script>document.querySelectorAll('.nav-links a').forEach(a=>{const t=[...a.textContent],c=(t.length-1)/2;a.setAttribute('aria-label',a.textContent);a.innerHTML=t.map((l,i)=>`<span aria-hidden="true" style="--d:${(Math.abs(i-c)*.06).toFixed(2)}s">${l}</span>`).join('')})
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{const el=a.classList.contains('go-home')?null:document.querySelector(a.getAttribute('href'));if(!el&&!a.classList.contains('go-home'))return;e.preventDefault();const y=el?el.getBoundingClientRect().top+scrollY:(window.heroEnd||0);window.navJump=1;/* durante o pulo a barra não se reescreve; atualiza ao chegar */const fim=()=>{window.navJump=0;window.navUpd&&navUpd()};window.lenis?lenis.scrollTo(y,{onComplete:fim}):(scrollTo({top:y,behavior:'smooth'}),setTimeout(fim,900))})) // todos os links do menu rolam suave</script>
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{if(a.target)return;const el=a.classList.contains('go-home')?null:document.querySelector(a.getAttribute('href'));if(!el&&!a.classList.contains('go-home'))return;e.preventDefault();const y=el?el.getBoundingClientRect().top+scrollY:(window.heroEnd||0);window.navJump=1;/* durante o pulo a barra não se reescreve; atualiza ao chegar */const fim=()=>{window.navJump=0;window.navUpd&&navUpd()};window.lenis?lenis.scrollTo(y,{onComplete:fim}):(scrollTo({top:y,behavior:'smooth'}),setTimeout(fim,900))})) // todos os links do menu rolam suave</script>
 <script>// dobra 4: o nível ativo acompanha o scroll dentro da área presa
 {const box=document.querySelector('.stack-scroll'),lis=[...box.querySelectorAll('.stack-list li')],ims=[...box.querySelectorAll('.stack-fig img')],cap=box.querySelector('.stack-fig b'),tot=box.querySelector('.stack-total'),totB=tot.querySelector('b'),{countMoney,resetMoney}=window.stackMoney;let cur=-1;
 const set=()=>{if(innerWidth<1000)return;const r=box.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),.999),i=Math.floor(p*lis.length);
