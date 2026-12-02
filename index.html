@@ -437,6 +437,18 @@ h1 em{color:var(--color-gold)}
 .hero-social{top:auto;bottom:18px;right:12px;transform:none;gap:10px}.hero-social a{width:40px;height:40px}.hero-social svg{width:18px;height:18px} /* sociais menores, no canto de baixo */
 .meet ul{grid-template-columns:minmax(0,1fr)}.meet li strong{white-space:normal;font-size:20px}.meet li{font-size:16px;gap:14px}.meet li svg{width:40px;height:40px;padding:9px;margin-top:4px}
 }
+/* menu ☰ do celular: abre os links do topo numa lista */
+.menu-btn{display:none}
+@media (max-width:900px){
+.menu-btn{display:flex;flex-direction:column;justify-content:center;gap:7px;width:44px;height:44px;padding:0 10px;margin-right:-6px;background:none;border:0;cursor:pointer;color:inherit;flex:none}
+.menu-btn span{display:block;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
+.nav.menu-open .menu-btn span:first-child{transform:translateY(4.25px) rotate(45deg)}.nav.menu-open .menu-btn span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.nav.menu-open .nav-links{display:flex!important;position:fixed;top:var(--nav-h,76px);left:0;right:0;translate:none;flex-direction:column;gap:0;padding:4px 24px 20px;background:rgba(28,25,23,.97);opacity:1;transform:none;pointer-events:auto;animation:menuIn .3s ease}
+.nav.menu-open .nav-links a{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.nav .btn-ghost{margin-left:auto}.nav{gap:10px}
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
+.nav:not(.show-btn) .menu-btn{opacity:0;pointer-events:none}.menu-btn{transition:opacity .8s}
 </style>
 </head>
 <body>
@@ -446,6 +458,7 @@ h1 em{color:var(--color-gold)}
   <div class="nav-links"><a href="#home" class="go-home">Home</a><a href="#reuniao">Sobre</a><a href="#projetos">Projetos</a><a href="#solucao">Solução</a><a href="#transformacao">Transformação</a><a href="#rodape">Contato</a></div>
   <a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="btn-ghost"><span>Agendar reunião</span><span class="spin" aria-hidden="true"></span>
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+  <button type="button" class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
 </nav>
 
 <header class="hero" id="hero"><div class="hero-stage">
@@ -1004,5 +1017,7 @@ go();addEventListener('load',()=>setTimeout(go,100))}}</script>
 <script>{/* corte dos ícones na divisa dobra 1 / dobra 2: acima fica a versão cinza, abaixo a clara, pixel a pixel */
 const d1=document.querySelector('.hero-social:not(.alt)'),d2=document.querySelector('.hero-social.alt'),m=document.getElementById('reuniao');
 const cut=()=>{const r=d1.getBoundingClientRect(),c=Math.max(0,Math.min(r.height,m.getBoundingClientRect().top-r.top));d1.style.clipPath=`inset(-40px -40px ${c>=r.height?-40:r.height-c}px -40px)`;d2.style.clipPath=`inset(${c<=0?-40:c}px -40px -40px -40px)`;/* folga de 40px nas pontas: o hover cresce e faz sombra além da barra */requestAnimationFrame(cut)};cut()}</script>
+<script>/* menu ☰: abre/fecha; fecha ao escolher um link ou apertar Esc */
+{const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}}</script>
 </body>
 </html>

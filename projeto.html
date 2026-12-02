@@ -184,12 +184,25 @@ body{overflow-x:clip} /* a faixa escura usa 100vw, que inclui a barra de rolagem
 .others a:nth-child(2){text-align:right} /* texto do card da direita alinhado à direita */
 /* ===== celular: Voltar sobe para a barra do topo (não cobre os títulos) ===== */
 @media (max-width:759px){body>.back-wrap{top:16px;z-index:60;padding:0 14px}.back-wrap .back{height:44px;padding:8px 14px;font-size:14px;gap:8px}.back svg{width:18px;height:18px}}
+/* menu ☰ do celular: abre os links do topo numa lista */
+.menu-btn{display:none}
+@media (max-width:900px){
+.menu-btn{display:flex;flex-direction:column;justify-content:center;gap:7px;width:44px;height:44px;padding:0 10px;margin-right:-6px;background:none;border:0;cursor:pointer;color:inherit;flex:none}
+.menu-btn span{display:block;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
+.nav.menu-open .menu-btn span:first-child{transform:translateY(4.25px) rotate(45deg)}.nav.menu-open .menu-btn span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.nav.menu-open .nav-links{display:flex!important;position:fixed;top:var(--nav-h,76px);left:0;right:0;translate:none;flex-direction:column;gap:0;padding:4px 24px 20px;background:rgba(28,25,23,.97);opacity:1;transform:none;pointer-events:auto;animation:menuIn .3s ease}
+.nav.menu-open .nav-links a{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.nav .btn-ghost{margin-left:auto}.nav{gap:10px}
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:759px){body>.back-wrap{padding-right:64px!important}} /* Voltar ao lado do ☰ */
 </style>
 </head>
 <body>
 <nav class="nav">
   <a href="index.html" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" alt="" aria-hidden="true"></a>
   <div class="nav-links"><a href="index.html">Home</a><a href="index.html#reuniao">Sobre</a><a href="index.html#projetos">Projetos</a><a href="index.html#solucao">Solução</a><a href="index.html#transformacao">Transformação</a><a href="index.html#rodape">Contato</a></div>
+  <button type="button" class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
 </nav>
 <section class="t3-sec" id="t3" aria-label="Da planta à casa"></section>
 <main class="wrap" id="app"></main>
@@ -357,5 +370,7 @@ document.querySelectorAll('.pal-3d').forEach(b=>{const s=scene(tr2,sym(b.dataset
 tr2.dispose();
 
 </script>
+<script>/* menu ☰: abre/fecha; fecha ao escolher um link ou apertar Esc */
+{const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}}</script>
 </body>
 </html>
