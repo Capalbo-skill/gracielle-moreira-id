@@ -965,6 +965,7 @@ document.querySelectorAll('.turn-img').forEach(el=>imgInOut.observe(el));
 const painList=document.querySelector('.pain-list'), steps=[...painList.querySelectorAll('.step')];
 let stepTimers=[];
 new IntersectionObserver(([e])=>{
+  if(!e.isIntersecting&&innerWidth<760&&e.boundingClientRect.top<0) return; // celular: saiu por cima (rolando para baixo) = continua visível, sem reanimar quando o usuário sobe de volta
   stepTimers.forEach(clearTimeout); stepTimers=[];
   steps.forEach((li,i)=>{
     if(e.isIntersecting){
