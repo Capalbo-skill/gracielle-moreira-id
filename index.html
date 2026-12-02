@@ -435,6 +435,9 @@ h1 em{color:var(--color-gold)}
 .flow-cta .flow:hover .flow-c{width:560px;height:560px} /* círculo maior: os textos daqui são mais longos que o original */
 @media (max-width:600px){.flow-cta{gap:16px}.flow-cta .flow{white-space:normal;font-size:14px;line-height:20px;padding:12px 26px}}
 /* ===== celular: ajustes gerais (varredura mobile) ===== */
+@media (min-width:760px) and (max-width:1100px){.pain,.stack,.journey,.proof,.cross,.foot{padding-inline:104px}} /* tablet: margem lateral maior que a coluna fixa dos ícones sociais (nada passa por baixo deles) */
+@media (min-width:760px) and (max-width:1100px){.journey .jr{left:0}.meet-frame{margin-right:104px!important}.meet ul{grid-template-columns:minmax(0,1fr)}.meet li strong,.meet h2{white-space:normal}} /* tablet: linha do tempo centrada e cartão da reunião sem cortar texto */
+@media (min-width:1101px) and (max-width:1849px){.meet ul{grid-template-columns:repeat(2,minmax(0,auto))}.meet li strong,.meet h2{white-space:normal}.meet li span{min-width:0}} /* notebooks até 1849px: títulos da dobra 2 quebram linha em vez de sair do cartão (onde cabe, fica igual) */
 @media (min-width:760px) and (max-width:999px){.hero .trust{flex-wrap:nowrap;white-space:nowrap;justify-content:space-between}} /* tablet/dobrável: faixa do topo numa linha só, na largura do título */
 @media (min-width:901px) and (max-width:1100px){.nav-links{gap:16px;font-size:12px;letter-spacing:.08em}.nav .btn-ghost{white-space:nowrap;padding-inline:14px}} /* tablet deitado / iPad Pro em pé: menu compacto, botão numa linha dentro da tela */
 @media (max-width:900px){.nav.menu-open .nav-links{padding-bottom:0!important}.nav .btn-ghost{display:none!important}.nav.menu-open .nav-links .nav-agendar{display:block}} .nav-links .nav-agendar{display:none} /* celular: botão da seta sai do topo e vira item do menu */
