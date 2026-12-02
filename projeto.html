@@ -43,7 +43,7 @@ section{padding:64px 0 14px;border-top:1px solid var(--line)}
 .pal{display:flex;flex-wrap:wrap;gap:16px}
 .pal div{text-align:center;font-size:13px}
 .pal i{display:block;width:84px;height:84px;margin-bottom:8px;border:1px solid var(--line)}
-.pal-top{display:flex;align-items:center;gap:12px}.pal-top .eyebrow{margin-bottom:0}.pal-hint{padding:5px 10px;border-radius:999px;border:1px solid rgba(28,25,23,.2);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#57534E;white-space:nowrap} /* aviso: a cor abre em 3D */
+.pal-top{display:flex;align-items:center;gap:12px}.pal-top .eyebrow{margin-bottom:0}.pal-hint{box-sizing:border-box;height:15px;line-height:13px;padding:0 7px;border-radius:999px;border:1px solid rgba(28,25,23,.2);font-size:8px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#57534E;white-space:nowrap} /* aviso: a cor abre em 3D */
 .pal-3d{display:block;padding:0;border:0;background:none;cursor:zoom-in;transition:transform .25s}.pal-3d:hover{transform:translateY(-3px)} /* miniatura do símbolo 3D; clique abre o visualizador */
 .ring{--w:clamp(200px,24vw,340px);position:relative;height:calc(var(--w)*.68 + 140px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline:none} /* anel visto de fora: as laterais se afastam; desfoque de movimento ao girar */ /* anel visto de dentro: desfoque de movimento ao girar e encaixe na foto */
 .ring.drag{cursor:grabbing}
