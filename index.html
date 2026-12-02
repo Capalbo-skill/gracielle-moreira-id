@@ -731,18 +731,22 @@ const badge=meet.querySelector('.check-badge'), badgePath=badge.querySelector('p
 const hero=document.getElementById('hero');
 const v1=hero.querySelector('.v1'), v2=hero.querySelector('.v2');
 const MOB=innerWidth<760, FD=MOB?'p':''; if(MOB){v1.width=v2.width=608;v1.height=v2.height=1080} // celular: só o miolo de pé do quadro (o que aparece na tela), em resolução cheia
-// vídeo 1: 94 quadros; espera todos carregarem, toca em 4,5s e avisa 'ended' como o vídeo fazia
-{const N=94, cx=v1.getContext('2d'); let left=N;
- const fr=Array.from({length:N},()=>new Image()); let next=0;
- const load=()=>{if(next>=N)return;const i=next++,im=fr[i];im.src=`img/v1${FD}/${String(i+1).padStart(3,'0')}.webp`; // baixa em ordem, 6 por vez: os primeiros quadros chegam logo
-   const go=()=>{if(i===0&&im.ok)cx.drawImage(im,0,0,v1.width,v1.height);--left;let k=0;while(k<N&&fr[k].ok)k++;if(k>=12||left===0)play();load()};im.decode().then(()=>{im.ok=1;go()},go)};
- for(let j=0;j<6;j++)load(); // só toca com os quadros já decodificados: decodificar no meio da animação é o que travava
- let started=false;
- function play(){if(started)return;started=true;if(!MOB)loadV2();else v1.addEventListener('ended',loadV2,{once:true}); /* celular: vídeo 2 só baixa depois da abertura, sem disputar com ela */const t0=performance.now();let last=-1;
-   (function f(now){const i=Math.max(0,Math.min(N-1,Math.floor((now-t0)/4500*N))); // o tempo do 1º quadro pode vir um pouco antes de t0
-     if(i!==last&&fr[i].ok){cx.drawImage(fr[i],0,0,v1.width,v1.height);last=i}
-     if(now-t0<4500)requestAnimationFrame(f);else v1.dispatchEvent(new Event('ended'))})(t0)}
- setTimeout(play,1500)} // começa com os primeiros 12 quadros prontos (o resto chega durante a animação); internet lenta: começa mesmo sem todos os quadros
+// vídeo 1: 94 quadros em 4,5s; baixa em ordem e só começa quando a internet dá conta de trazer o resto durante a animação
+{const N=94, D=4500, cx=v1.getContext('2d'), T0=performance.now(); let left=N, next=0, started=false;
+ const fr=Array.from({length:N},()=>new Image());
+ const ready=()=>{let k=0;while(k<N&&fr[k].ok)k++;return k};
+ const load=()=>{if(next>=N)return;const i=next++,im=fr[i];im.src=`img/v1${FD}/${String(i+1).padStart(3,'0')}.webp`;
+   const go=()=>{if(i===0&&im.ok)cx.drawImage(im,0,0,v1.width,v1.height);
+     if(--left===0)loadV2(); // vídeo 2 só baixa depois, sem disputar a internet com a abertura
+     const k=ready(),rate=k/(performance.now()-T0); // quadros por ms até agora
+     if(k>=12&&(k===N||(N-k)/rate<D*(1-k/N)*.9))play();load()};
+   im.decode().then(()=>{im.ok=1;go()},go)};
+ for(let j=0;j<6;j++)load();
+ function play(){if(started)return;started=true;let t=0,prev=performance.now(),last=-1;
+   (function f(now){const i=Math.min(N-1,Math.floor((t+now-prev)/D*N));
+     if(fr[i].ok){t+=now-prev;if(i!==last){cx.drawImage(fr[i],0,0,v1.width,v1.height);last=i}} // quadro ainda não chegou: o relógio espera (nunca pula)
+     prev=now;if(t<D)requestAnimationFrame(f);else v1.dispatchEvent(new Event('ended'))})(prev)}
+ setTimeout(play,4000)} // internet muito lenta: começa assim mesmo (pausa onde faltar quadro)
 const heroLogo=hero.querySelector('.hero-logo'), heroSub=heroLogo.querySelector('small');
 const navLogo=nav.querySelector('.logo');
 const cue=hero.querySelector(".scroll-cue"), travelSym=hero.querySelector('.travel-sym');
