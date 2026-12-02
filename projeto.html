@@ -292,15 +292,18 @@ var sec=document.getElementById('t3');
 sec.innerHTML='<div class="t3-block"><div class="t3-stick"><canvas class="t3-film" aria-hidden="true"></canvas><div class="t3-scrim"></div><div class="t3-col"><div class="t3-head"><small>'+d.tag+'</small><h2>'+d.title+'.</h2><p>'+d.intro+'</p></div><ol class="t3-steps">'+STAGES.map(function(s,i){return '<li'+(i?'':' class="on"')+'><div class="t3-top"><small>0'+(i+1)+'</small><b>'+s.t+'</b></div><p>'+s.c+'</p></li>'}).join('')+'</ol></div><div class="t3-read"><small>'+STAGES[0].l+'</small><b>'+STAGES[0].v+'</b></div></div></div>';
 var clamp=function(x,a,b){return x<a?a:x>b?b:x};
 var film=sec.querySelector('.t3-film'),block=sec.querySelector('.t3-block'),scrim=sec.querySelector('.t3-scrim'),steps=sec.querySelectorAll('.t3-steps li'),readL=sec.querySelector('.t3-read small'),readV=sec.querySelector('.t3-read b');
-var N=249,dir=innerWidth<810?'img/t3m/':'img/t3/',imgs=[],shown=0,goal=0,prog=0,stage=-1,last=performance.now(),drawn=-1,cx=film.getContext('2d');
-for(var k=0;k<N;k++){(function(k){var im=new Image();im.src=dir+String(k+1).padStart(3,'0')+'.webp';im.decode().then(function(){im.ok=1;if(drawn<0||k===0)drawn=-2},function(){});imgs.push(im)})(k)} /* filme como 249 fotos: trocar de quadro é instantâneo, sem "seek" de vídeo (era o que travava no celular) */
-function fit(){var d=Math.min(devicePixelRatio||1,2);film.width=film.clientWidth*d;film.height=film.clientHeight*d;drawn=-2}addEventListener('resize',fit);fit();
+var VID=innerWidth>=810; /* computador: vídeo (leve, keyframe a cada 8 quadros: busca rápida); celular: fotos */
+if(VID){var v=document.createElement('video');v.className='t3-film';v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');film.replaceWith(v);film=v;film.src='videos/t3.mp4';film.addEventListener('loadedmetadata',function(){dur=film.duration||dur});if(/^https?:/.test(location.protocol))fetch('videos/t3.mp4').then(function(r){return r.ok?r.blob():null}).then(function(b){if(b){var t=film.currentTime;film.src=URL.createObjectURL(b);film.addEventListener('loadedmetadata',function(){film.currentTime=Math.max(.04,t)},{once:true})}}).catch(function(){})} /* vídeo inteiro na memória: cada busca é instantânea */
+var dur=25,N=249,dir='img/t3m/',imgs=[],shown=0,goal=0,prog=0,stage=-1,last=performance.now(),drawn=-1,cx=VID?null:film.getContext('2d');
+if(!VID)for(var k=0;k<N;k++){(function(k){var im=new Image();im.src=dir+String(k+1).padStart(3,'0')+'.webp';im.decode().then(function(){im.ok=1;if(drawn<0||k===0)drawn=-2},function(){});imgs.push(im)})(k)} /* filme como 249 fotos: trocar de quadro é instantâneo, sem "seek" de vídeo (era o que travava no celular) */
+if(!VID){function fit(){var d=Math.min(devicePixelRatio||1,2);film.width=film.clientWidth*d;film.height=film.clientHeight*d;drawn=-2}addEventListener('resize',fit);fit();}
 function frame(now){requestAnimationFrame(frame);var dt=Math.min(.1,(now-last)/1000);last=now;
  var r=block.getBoundingClientRect(),span=r.height-innerHeight;prog=span>0?clamp(-r.top/span,0,1):0;
  if(!(r.bottom>-50&&r.top<innerHeight+50))return;
+ if(VID){goal=prog*(dur-.08);shown=shown+(goal-shown)*(1-Math.exp(-dt*8));if(Math.abs(goal-shown)<.002)shown=goal;if(film.readyState>=1&&!film.seeking&&Math.abs(film.currentTime-Math.max(.04,shown))>.01)film.currentTime=Math.max(.04,shown)}else{
  goal=prog*(N-1);shown=shown+(goal-shown)*(1-Math.exp(-dt*8));if(Math.abs(goal-shown)<.01)shown=goal;
  var i=Math.round(shown);for(var q=0;q<N;q++){if(imgs[i-q]&&imgs[i-q].ok){i-=q;break}if(imgs[i+q]&&imgs[i+q].ok){i+=q;break}}
- if(i!==drawn&&imgs[i]&&imgs[i].ok){var im=imgs[i],W=film.width,H=film.height,sc=Math.max(W/im.naturalWidth,H/im.naturalHeight);cx.drawImage(im,(W-im.naturalWidth*sc)/2,(H-im.naturalHeight*sc)/2,im.naturalWidth*sc,im.naturalHeight*sc);drawn=i}
+ if(i!==drawn&&imgs[i]&&imgs[i].ok){var im=imgs[i],W=film.width,H=film.height,sc=Math.max(W/im.naturalWidth,H/im.naturalHeight);cx.drawImage(im,(W-im.naturalWidth*sc)/2,(H-im.naturalHeight*sc)/2,im.naturalWidth*sc,im.naturalHeight*sc);drawn=i}}
  var st=0;STAGES.forEach(function(s,i){if(prog>=s.at)st=i});var v=STAGES[st].v;(STAGES[st].rooms||[]).forEach(function(x){if(prog>=x[0])v=x[1]});
  if(st!==stage){stage=st;steps.forEach(function(el,k){el.classList.toggle('on',k===st)});readL.textContent=STAGES[st].l}
  if(readV.textContent!==v)readV.textContent=v;
