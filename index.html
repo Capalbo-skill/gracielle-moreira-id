@@ -727,14 +727,15 @@ const badge=meet.querySelector('.check-badge'), badgePath=badge.querySelector('p
 // ===== Abertura: vídeo 1 → logo → vídeo 2 controlado pelo scroll =====
 const hero=document.getElementById('hero');
 const v1=hero.querySelector('.v1'), v2=hero.querySelector('.v2');
+const MOB=innerWidth<760, FD=MOB?'m':''; if(MOB){v1.width=v2.width=854;v1.height=v2.height=480} // celular: quadros menores (4× mais leves) e canvas do mesmo tamanho
 // vídeo 1: 94 quadros; espera todos carregarem, toca em 4,5s e avisa 'ended' como o vídeo fazia
 {const N=94, cx=v1.getContext('2d'); let left=N;
- const fr=Array.from({length:N},(_,i)=>{const im=new Image();im.src=`img/v1/${String(i+1).padStart(3,'0')}.webp`;
-   const go=()=>{if(i===0&&im.naturalWidth)cx.drawImage(im,0,0,1920,1080);if(--left===0)play()};im.onload=im.onerror=go;return im});
+ const fr=Array.from({length:N},(_,i)=>{const im=new Image();im.src=`img/v1${FD}/${String(i+1).padStart(3,'0')}.webp`;
+   const go=()=>{if(i===0&&im.ok)cx.drawImage(im,0,0,v1.width,v1.height);if(--left===0)play()};im.decode().then(()=>{im.ok=1;go()},go);return im}); // só toca com os quadros já decodificados: decodificar no meio da animação é o que travava
  let started=false;
- function play(){if(started)return;started=true;loadV2();const t0=performance.now();let last=-1;
+ function play(){if(started)return;started=true;if(!MOB)loadV2();else v1.addEventListener('ended',loadV2,{once:true}); /* celular: vídeo 2 só baixa depois da abertura, sem disputar com ela */const t0=performance.now();let last=-1;
    (function f(now){const i=Math.max(0,Math.min(N-1,Math.floor((now-t0)/4500*N))); // o tempo do 1º quadro pode vir um pouco antes de t0
-     if(i!==last&&fr[i].naturalWidth){cx.drawImage(fr[i],0,0,1920,1080);last=i}
+     if(i!==last&&fr[i].ok){cx.drawImage(fr[i],0,0,v1.width,v1.height);last=i}
      if(now-t0<4500)requestAnimationFrame(f);else v1.dispatchEvent(new Event('ended'))})(t0)}
  setTimeout(play,3000)} // internet lenta: começa mesmo sem todos os quadros
 const heroLogo=hero.querySelector('.hero-logo'), heroSub=heroLogo.querySelector('small');
@@ -760,7 +761,7 @@ history.scrollRestoration='manual'; scrollTo(0,0);
 document.documentElement.style.overflow='hidden'; // sem scroll até a logo terminar de entrar
 // vídeo 2 vira 192 imagens (img/v2) pré-carregadas e desenhadas no canvas: trocar de quadro é instantâneo, sem "seek" de vídeo
 const FRAMES=192, frames=[]; // só começa a baixar depois que o vídeo 1 começou a tocar (não disputa a internet com ele)
-function loadV2(){if(frames.length)return;for(let i=0;i<FRAMES;i++){const im=new Image();im.src=`img/v2/${String(i+1).padStart(3,'0')}.webp`;im.decode().then(()=>im.ok=1,()=>{});frames.push(im)}}
+function loadV2(){if(frames.length)return;for(let i=0;i<FRAMES;i++){const im=new Image();im.src=`img/v2${FD}/${String(i+1).padStart(3,'0')}.webp`;im.decode().then(()=>im.ok=1,()=>{});frames.push(im)}}
 const v2ctx=v2.getContext('2d');
 v1.addEventListener('ended',()=>{
   hero.classList.add('ended');
@@ -818,7 +819,7 @@ let shown=0, drawn=-1;
   shown+=(target-shown)*.18; if(Math.abs(target-shown)<.001||target===1) shown=target; // no fim pula direto pro último quadro: o sofá recortado precisa estar lá antes de "sentimento" entrar
   let i=Math.round(shown*(FRAMES-1));
   for(let d=0;d<FRAMES;d++){const a=frames[i-d],b=frames[i+d];if(a&&a.ok){i-=d;break}if(b&&b.ok){i+=d;break}}
-  if(i!==drawn&&frames[i]&&frames[i].ok){v2ctx.drawImage(frames[i],0,0,1920,1080);drawn=i}
+  if(i!==drawn&&frames[i]&&frames[i].ok){v2ctx.drawImage(frames[i],0,0,v2.width,v2.height);drawn=i}
   sofa.style.opacity=drawn===FRAMES-1&&target===1?1:0; // recorte só aparece quando o canvas já está mesmo no último quadro (o lerp atrasa)
   requestAnimationFrame(tick);
 })();
