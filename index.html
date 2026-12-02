@@ -344,7 +344,7 @@ h1 em{color:var(--color-gold)}
 @media (min-width:768px){.stack-list li{grid-template-columns:1fr auto;align-items:start}.stack-list .val{text-align:right;padding-top:4px}}
 .stack{padding-top:0}.stack-list .no{display:none}.stack-fig{display:none}
 @media (min-width:1000px){ /* dobra 4 presa: título à esquerda, níveis no meio, imagem à direita */
-  .stack-scroll{height:calc(100vh + 5*70vh)}
+  .stack-scroll{height:calc(100vh + 5*35vh)} /* metade do scroll por nível: troca de nível mais rápida */
   .stack-pin{position:sticky;top:0;height:100vh;box-sizing:border-box;padding:110px 0 48px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr) minmax(0,.9fr);gap:3.5vw;align-items:start}
   .stack-pin{grid-template-rows:auto auto auto minmax(0,1fr);row-gap:0;padding-top:78px;padding-bottom:12px}
   .stack-head{display:contents} /* título na largura toda em cima; embaixo: valor total | níveis | imagem */
