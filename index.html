@@ -1031,8 +1031,8 @@ addEventListener('mousedown',e=>{if(!true)return;g.classList.add('down');const r
  g.style.transform=`translate(${x}px,${y}px) rotate(${a}deg) scale(${1+k},${1/(1+k)})`;requestAnimationFrame(f)})()}}
 </script>
 <script>/* chegando de outra página com #dobra (ex.: index.html#depoimentos): pula a abertura, libera a barra e rola até lá */
-{const el=location.hash.length>1&&document.querySelector(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}/* limpa o #dobra: recarregar volta para a abertura */if(el){hero.classList.add('ended','ready');document.documentElement.style.overflow='';
-const go=()=>{measure();const y=el.getBoundingClientRect().top+scrollY-(/^projeto\d$/.test(el.id)?(innerHeight-el.offsetHeight)/2:0);/* imagem de projeto fica centralizada */window.lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);onScroll()};
+{const home=location.hash==='#home',el=home?document.body:location.hash.length>1&&document.querySelector(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}/* limpa o #dobra: recarregar volta para a abertura */if(el){hero.classList.add('ended','ready');document.documentElement.style.overflow='';
+const go=()=>{measure();const y=home?window.heroEnd:el.getBoundingClientRect().top+scrollY-(/^projeto\d$/.test(el.id)?(innerHeight-el.offsetHeight)/2:0);/* imagem de projeto fica centralizada */window.lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);onScroll()};
 go();addEventListener('load',()=>setTimeout(go,100))}}</script>
 <script>{/* corte dos ícones na divisa dobra 1 / dobra 2: acima fica a versão cinza, abaixo a clara, pixel a pixel */
 const d1=document.querySelector('.hero-social:not(.alt)'),d2=document.querySelector('.hero-social.alt'),m=document.getElementById('reuniao');
