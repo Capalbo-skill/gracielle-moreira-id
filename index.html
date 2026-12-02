@@ -435,6 +435,8 @@ h1 em{color:var(--color-gold)}
 .flow-cta .flow:hover .flow-c{width:560px;height:560px} /* círculo maior: os textos daqui são mais longos que o original */
 @media (max-width:600px){.flow-cta{gap:16px}.flow-cta .flow{white-space:normal;font-size:14px;line-height:20px;padding:12px 26px}}
 /* ===== celular: ajustes gerais (varredura mobile) ===== */
+@media (min-width:760px) and (max-width:999px){.hero .trust{flex-wrap:nowrap;white-space:nowrap;justify-content:space-between}} /* tablet/dobrável: faixa do topo numa linha só, na largura do título */
+@media (min-width:901px) and (max-width:1100px){.nav-links{gap:16px;font-size:12px;letter-spacing:.08em}.nav .btn-ghost{white-space:nowrap;padding-inline:14px}} /* tablet deitado / iPad Pro em pé: menu compacto, botão numa linha dentro da tela */
 @media (max-width:900px){.nav.menu-open .nav-links{padding-bottom:0!important}.nav .btn-ghost{display:none!important}.nav.menu-open .nav-links .nav-agendar{display:block}} .nav-links .nav-agendar{display:none} /* celular: botão da seta sai do topo e vira item do menu */
 @media (max-width:759px){
 .hero-logo{font-size:min(30px,5.4vw)} /* nome inteiro dentro da tela */
@@ -802,11 +804,13 @@ function measure(){
   const gTop=tbB-.83*bfs-12+.2*60*sc-133*sc;
   Object.assign(tr.style,{left:ox+1471*sc-6.32*bfs+'px',width:6.32*bfs+'px',top:tbB+10*sc+'px',bottom:'auto',fontSize:(6.32*bfs-32)/67.5+'px',fontWeight:600}); // do início do S ao fim do O de SENTIMENTO
   Object.assign(glassTitle.style,{left:ox+(1471-860)*sc-.16*bfs+'px',top:(tbB-.83*bfs-12+.2*60*sc-133*sc)+'px',width:860*sc+'px',height:133*sc+'px',fontSize:60*sc+'px',justifyContent:'flex-end'});
-  if(innerWidth<760){ // celular em pé: o quadro do vídeo é cortado dos lados, então título, faixa e vidro passam a caber na largura da tela
-    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,up=-.06*b2,y2=(H-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
-    Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:m+'px',bottom:`calc(100% - var(--sofa-y) - .2em + ${up}px)`});
-    Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+14+'px',fontSize:'11px'});
-    { // tela estreita/baixa: se a faixa cruza a coluna dos ícones sociais, diminui as 3 linhas juntas (mín. 9,5px); se ainda não couber, só a última quebra
+  const fit=innerWidth<1000||ox+1490*sc>innerWidth-24; // celular, tablet em pé, dobrável aberto: o título pelo quadro do vídeo passaria da tela
+  if(fit){ // quadro do vídeo cortado dos lados: título, faixa e vidro passam a caber na largura da tela
+    const m=innerWidth<760?16:Math.round(innerWidth*.05),mr=innerWidth<760?m:Math.max(m,innerWidth-document.querySelector('.hero-social').getBoundingClientRect().left+16)/* tablet: título não encosta nos ícones */,w=innerWidth-m-mr,b2=w/6.32,t2=b2/1.75,up=-.06*b2,y2=(H-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
+    Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:mr+'px',bottom:`calc(100% - var(--sofa-y) - .2em + ${up}px)`});
+    if(innerWidth>=760){Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+14+'px',fontSize:(w-32)/67.5+'px'}); // tablet: faixa em linha, como no desktop
+      for(let k=0;k<3&&tr.scrollWidth>w;k++)tr.style.fontSize=parseFloat(tr.style.fontSize)*w/tr.scrollWidth*.99+'px'} // logo e estrelas têm tamanho fixo: reduz a letra até a linha caber
+    else { Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+14+'px',fontSize:'11px'}); // tela estreita/baixa: se a faixa cruza a coluna dos ícones sociais, diminui as 3 linhas juntas (mín. 9,5px); se ainda não couber, só a última quebra
       const sp=[...tr.children],L=sp[sp.length-1],ic=document.querySelector('.hero-social').getBoundingClientRect(),top=parseFloat(tr.style.top);
       sp.forEach(e=>{e.style.fontSize='';e.style.whiteSpace='';e.style.maxWidth=''});
       const avail=ic.left-m-10;
