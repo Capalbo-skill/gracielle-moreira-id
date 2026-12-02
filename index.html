@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gracielle Moreira ID — Arquitetura de Interiores em Curitiba</title>
+<meta name="description" content="Gracielle Moreira ID: arquitetura e design de interiores em Curitiba. Projetos residenciais e comerciais do conceito à obra. Agende sua reunião de alinhamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="fonts/fonts.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;600;700&family=Plus+Jakarta+Sans:wght@300&family=Montserrat:ital,wght@0,300..700;1,700&family=Crimson+Pro:ital,wght@1,300;1,500&display=swap" rel="stylesheet">
 <style>
@@ -474,7 +476,7 @@ h1 em{color:var(--color-gold)}
 <body>
 
 <nav class="nav" id="nav">
-  <a href="#" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" alt="" aria-hidden="true"></a>
+  <a href="#" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" width="250" height="770" alt="" aria-hidden="true"></a>
   <div class="nav-links"><a href="#home" class="go-home">Home</a><a href="#reuniao">Sobre</a><a href="#projetos">Projetos</a><a href="#solucao">Solução</a><a href="#transformacao">Transformação</a><a href="#rodape">Contato</a><a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="nav-agendar">Agendar reunião</a></div>
   <a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="btn-ghost"><span>Agendar reunião</span><span class="spin" aria-hidden="true"></span>
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
@@ -485,9 +487,9 @@ h1 em{color:var(--color-gold)}
   <div class="hero-bg">
     <canvas class="v1" width="1920" height="1080" aria-hidden="true"></canvas><!-- vídeo 1 como sequência de quadros (img/v1) -->
     <canvas class="v2" width="1920" height="1080" aria-hidden="true"></canvas><!-- vídeo 2 como sequência de quadros: segue o scroll sem travar -->
-    <video class="v1-end" src="videos/BACKGROUND%201%20-%20agua%20e%20fogo%20loop.mp4" poster="img/v1-final.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <video class="v1-end" data-src="videos/BACKGROUND%201%20-%20agua%20e%20fogo%20loop.mp4" poster="img/v1-final.webp" autoplay muted loop playsinline aria-hidden="true"></video>
   </div>
-  <div class="hero-logo" aria-hidden="true"><span class="hl-text">Gracielle Moreira<small>Interior <b style="font-weight:600">design</b></small></span><img src="logo-simbolo-branco.png" alt=""></div>
+  <div class="hero-logo" aria-hidden="true"><span class="hl-text">Gracielle Moreira<small>Interior <b style="font-weight:600">design</b></small></span><img src="logo-simbolo-branco.png" width="250" height="770" alt=""></div>
   <div class="glass-title" aria-hidden="true"><b style="font-weight:500;font-size:clamp(14px,1.25vw,18px);letter-spacing:.15em;line-height:1;margin-bottom:-.1em;white-space:nowrap">Residências e espaços corporativos</b><span style="white-space:nowrap">Nós desenhamos seu</span></div><!-- "escrito" no vidro do fundo da sala -->
   <div class="sofa" aria-hidden="true"><canvas></canvas></div><!-- sofá recortado do último quadro do vídeo 2, por cima do título -->
   <img class="travel-sym" src="logo-simbolo-branco.png" alt="" aria-hidden="true" style="position:absolute;z-index:2;width:auto;opacity:0;pointer-events:none;transform-origin:0 0">
@@ -743,6 +745,7 @@ const heroLogo=hero.querySelector('.hero-logo'), heroSub=heroLogo.querySelector(
 const navLogo=nav.querySelector('.logo');
 const cue=hero.querySelector(".scroll-cue"), travelSym=hero.querySelector('.travel-sym');
 const v1end=hero.querySelector(".v1-end");
+addEventListener('load',()=>{v1end.src=v1end.dataset.src}); // vídeo de fundo baixa depois da página pronta (a foto do pôster cobre até lá)
 const heroContent=hero.querySelector('.hero-content');
 const sofa=hero.querySelector('.sofa'), glassTitle=hero.querySelector('.glass-title');
 // recorte do sofá desenhado em canvas com o mesmo degradê do fundo por cima (só nos pixels do sofá), em qualquer proporção de tela
