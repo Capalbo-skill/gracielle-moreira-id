@@ -744,8 +744,8 @@ const MOB=innerWidth<760, FD=MOB?'p':''; if(MOB){v1.width=v2.width=608;v1.height
    im.decode().then(()=>{im.ok=1;go()},go)};
  for(let j=0;j<6;j++)load();
  function play(){if(started)return;started=true;let t=0,prev=performance.now(),last=-1;
-   (function f(now){const i=Math.min(N-1,Math.floor((t+now-prev)/D*N));
-     if(fr[i].ok){t+=now-prev;if(i!==last){cx.drawImage(fr[i],0,0,v1.width,v1.height);last=i}} // quadro ainda não chegou: o relógio espera (nunca pula)
+   (function f(now){const i=Math.max(0,Math.min(N-1,Math.floor((t+now-prev)/D*N))); // o 1º tempo do rAF pode vir antes de prev
+     if(fr[i].ok){t+=Math.max(0,now-prev);if(i!==last){cx.drawImage(fr[i],0,0,v1.width,v1.height);last=i}} // quadro ainda não chegou: o relógio espera (nunca pula)
      prev=now;if(t<D)requestAnimationFrame(f);else v1.dispatchEvent(new Event('ended'))})(prev)}
  setTimeout(play,4000)} // internet muito lenta: começa assim mesmo (pausa onde faltar quadro)
 const heroLogo=hero.querySelector('.hero-logo'), heroSub=heroLogo.querySelector('small');
@@ -772,7 +772,8 @@ history.scrollRestoration='manual'; scrollTo(0,0);
 document.documentElement.style.overflow='hidden'; // sem scroll até a logo terminar de entrar
 // vídeo 2 vira 192 imagens (img/v2) pré-carregadas e desenhadas no canvas: trocar de quadro é instantâneo, sem "seek" de vídeo
 const FRAMES=192, frames=[]; // só começa a baixar depois que o vídeo 1 começou a tocar (não disputa a internet com ele)
-function loadV2(){if(frames.length)return;for(let i=0;i<FRAMES;i++){const im=new Image();im.src=`img/v2${FD}/${String(i+1).padStart(3,'0')}.webp`;im.decode().then(()=>im.ok=1,()=>{});frames.push(im)}}
+function loadV2(rev){if(frames.length)return;frames.length=FRAMES;for(let n=0;n<FRAMES;n++){const i=rev?FRAMES-1-n:n,im=new Image(); // rev: chegando direto no fim da dobra 1, o último quadro baixa primeiro
+im.src=`img/v2${FD}/${String(i+1).padStart(3,'0')}.webp`;im.decode().then(()=>im.ok=1,()=>{});frames[i]=im}}
 const v2ctx=v2.getContext('2d');
 v1.addEventListener('ended',()=>{
   hero.classList.add('ended');
@@ -1054,7 +1055,7 @@ addEventListener('mousedown',e=>{if(!true)return;g.classList.add('down');const r
  g.style.transform=`translate(${x}px,${y}px) rotate(${a}deg) scale(${1+k},${1/(1+k)})`;requestAnimationFrame(f)})()}}
 </script>
 <script>/* chegando de outra página com #dobra (ex.: index.html#depoimentos): pula a abertura, libera a barra e rola até lá */
-{const home=location.hash==='#home',el=home?document.body:location.hash.length>1&&document.querySelector(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}/* limpa o #dobra: recarregar volta para a abertura */if(el){hero.classList.add('ended','ready');document.documentElement.style.overflow='';
+{const home=location.hash==='#home',el=home?document.body:location.hash.length>1&&document.querySelector(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}/* limpa o #dobra: recarregar volta para a abertura */if(el){loadV2(home);hero.classList.add('ended','ready');document.documentElement.style.overflow='';
 const go=()=>{measure();const y=home?window.heroEnd:el.getBoundingClientRect().top+scrollY-(/^projeto\d$/.test(el.id)?(innerHeight-el.offsetHeight)/2:0);/* imagem de projeto fica centralizada */window.lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);onScroll()};
 go();addEventListener('load',()=>setTimeout(go,100))}}</script>
 <script>{/* corte dos ícones na divisa dobra 1 / dobra 2: acima fica a versão cinza, abaixo a clara, pixel a pixel */
