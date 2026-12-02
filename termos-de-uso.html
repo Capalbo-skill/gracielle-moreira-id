@@ -171,6 +171,6 @@ main.wrap{padding-top:76px}
 <nav class="others" aria-label="Outros documentos"><a href="politica-de-privacidade.html">Política de Privacidade</a><a href="codigo-de-etica.html">Código de Ética e Responsabilidade Técnica</a></nav>
 </main>
 <script>/* menu ☰: abre/fecha; fecha ao escolher um link ou apertar Esc */
-{const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}}</script>
+{const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(n.classList.contains('menu-open')&&!n.contains(e.target))set(false)}) /* toque fora do menu fecha */}}</script>
 </body>
 </html>
