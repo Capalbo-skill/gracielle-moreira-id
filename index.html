@@ -181,6 +181,7 @@ h1 em{color:var(--color-gold)}
 .pain-list .step.in{opacity:1;transform:none}
 .pain-list .step{transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
 .pain-list .step.in:hover{transform:scale(1.03);box-shadow:0 20px 44px rgba(28,25,23,.12)}
+@media (max-width:759px){.pain-list .step.in.on{transform:scale(1.03);box-shadow:0 20px 44px rgba(28,25,23,.12)}} /* celular: o card mais visível fica "selecionado" sozinho */
 .pain-list strong{display:block;text-transform:uppercase;letter-spacing:.03em;-webkit-text-stroke:.022em currentColor;font-family:'Glafort','Outfit',sans-serif;font-weight:400;font-size:27px;line-height:1.25;margin-bottom:14px}
 .hl{background:none;color:#A8823E} /* mesmo dourado do destaque do h2 */
 .pain-list p{margin:0;font-size:17px;line-height:1.7;color:#57534E}
@@ -1060,5 +1061,9 @@ const d1=document.querySelector('.hero-social:not(.alt)'),d2=document.querySelec
 const cut=()=>{const r=d1.getBoundingClientRect(),c=Math.max(0,Math.min(r.height,m.getBoundingClientRect().top-r.top));d1.style.clipPath=`inset(-40px -40px ${c>=r.height?-40:r.height-c}px -40px)`;d2.style.clipPath=`inset(${c<=0?-40:c}px -40px -40px -40px)`;/* folga de 40px nas pontas: o hover cresce e faz sombra além da barra */requestAnimationFrame(cut)};cut()}</script>
 <script>/* menu ☰: abre/fecha; fecha ao escolher um link ou apertar Esc */
 {const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(n.classList.contains('menu-open')&&!n.contains(e.target))set(false)}) /* toque fora do menu fecha */}}</script>
+<script>/* celular: ao rolar, o card de problema que está mais de metade na tela ganha o efeito do hover */
+{const st=[...document.querySelectorAll('.pain-list .step')];const upd=()=>{let best=null,bv=.5;
+ if(innerWidth<760)st.forEach(e=>{const r=e.getBoundingClientRect(),v=(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height;if(v>bv){bv=v;best=e}});
+ st.forEach(e=>e.classList.toggle('on',e===best))};addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd)}</script>
 </body>
 </html>
