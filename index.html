@@ -734,13 +734,13 @@ const MOB=innerWidth<760, FD=MOB?'m':''; if(MOB){v1.width=v2.width=854;v1.height
 // vídeo 1: 94 quadros; espera todos carregarem, toca em 4,5s e avisa 'ended' como o vídeo fazia
 {const N=94, cx=v1.getContext('2d'); let left=N;
  const fr=Array.from({length:N},(_,i)=>{const im=new Image();im.src=`img/v1${FD}/${String(i+1).padStart(3,'0')}.webp`;
-   const go=()=>{if(i===0&&im.ok)cx.drawImage(im,0,0,v1.width,v1.height);if(--left===0)play()};im.decode().then(()=>{im.ok=1;go()},go);return im}); // só toca com os quadros já decodificados: decodificar no meio da animação é o que travava
+   const go=()=>{if(i===0&&im.ok)cx.drawImage(im,0,0,v1.width,v1.height);--left;let k=0;while(k<N&&fr[k]&&fr[k].ok)k++;if(k>=24||left===0)play()};im.decode().then(()=>{im.ok=1;go()},go);return im}); // só toca com os quadros já decodificados: decodificar no meio da animação é o que travava
  let started=false;
  function play(){if(started)return;started=true;if(!MOB)loadV2();else v1.addEventListener('ended',loadV2,{once:true}); /* celular: vídeo 2 só baixa depois da abertura, sem disputar com ela */const t0=performance.now();let last=-1;
    (function f(now){const i=Math.max(0,Math.min(N-1,Math.floor((now-t0)/4500*N))); // o tempo do 1º quadro pode vir um pouco antes de t0
      if(i!==last&&fr[i].ok){cx.drawImage(fr[i],0,0,v1.width,v1.height);last=i}
      if(now-t0<4500)requestAnimationFrame(f);else v1.dispatchEvent(new Event('ended'))})(t0)}
- setTimeout(play,3000)} // internet lenta: começa mesmo sem todos os quadros
+ setTimeout(play,1500)} // começa com os primeiros 24 quadros prontos (o resto chega durante a animação); internet lenta: começa mesmo sem todos os quadros
 const heroLogo=hero.querySelector('.hero-logo'), heroSub=heroLogo.querySelector('small');
 const navLogo=nav.querySelector('.logo');
 const cue=hero.querySelector(".scroll-cue"), travelSym=hero.querySelector('.travel-sym');
