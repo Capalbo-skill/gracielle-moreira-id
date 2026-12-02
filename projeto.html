@@ -278,7 +278,7 @@ addEventListener('resize',lay);lay();tick()}}
 </script>
 <script>(function(){
 /* shortcut: filme e etapas são do modelo Halden (uma casa norueguesa, hospedado no GitHub do autor); trocar pelo vídeo e pelos dados reais do projeto */
-var SRC='https://madebysourasith-sudo.github.io/halden-arkitekter/neiden-architecture-assets/v-np2.mp4',SRC_M='https://madebysourasith-sudo.github.io/halden-arkitekter/neiden-architecture-assets/v-np2-m.mp4';
+
 var STAGES=[
  {t:'Planta',c:'Desenhada em 1:100, a prancha que a obra segue.',at:0,l:'Escala',v:'1:100'},
  {t:'Paredes',c:'Os ambientes sobem direto do desenho.',at:.06,l:'Pé-direito',v:'2,90 m'},
@@ -287,18 +287,18 @@ var STAGES=[
  {t:'Área externa',c:'Portas de vidro abrem a sala para a piscina.',at:.5,l:'Piscina',v:'12 × 3 m'},
  {t:'Interiores',c:'Sala, jantar e cozinha integrados, depois o quarto.',at:.6,l:'Interiores',v:'Living',rooms:[[.6,'Living'],[.76,'Jantar e cozinha'],[.88,'Quarto']]}];
 var sec=document.getElementById('t3');
-sec.innerHTML='<div class="t3-block"><div class="t3-stick"><video class="t3-film" muted playsinline preload="none" aria-hidden="true"></video><div class="t3-scrim"></div><div class="t3-col"><div class="t3-head"><small>'+d.tag+'</small><h2>'+d.title+'.</h2><p>'+d.intro+'</p></div><ol class="t3-steps">'+STAGES.map(function(s,i){return '<li'+(i?'':' class="on"')+'><div class="t3-top"><small>0'+(i+1)+'</small><b>'+s.t+'</b></div><p>'+s.c+'</p></li>'}).join('')+'</ol></div><div class="t3-read"><small>'+STAGES[0].l+'</small><b>'+STAGES[0].v+'</b></div></div></div>';
+sec.innerHTML='<div class="t3-block"><div class="t3-stick"><canvas class="t3-film" aria-hidden="true"></canvas><div class="t3-scrim"></div><div class="t3-col"><div class="t3-head"><small>'+d.tag+'</small><h2>'+d.title+'.</h2><p>'+d.intro+'</p></div><ol class="t3-steps">'+STAGES.map(function(s,i){return '<li'+(i?'':' class="on"')+'><div class="t3-top"><small>0'+(i+1)+'</small><b>'+s.t+'</b></div><p>'+s.c+'</p></li>'}).join('')+'</ol></div><div class="t3-read"><small>'+STAGES[0].l+'</small><b>'+STAGES[0].v+'</b></div></div></div>';
 var clamp=function(x,a,b){return x<a?a:x>b?b:x};
 var film=sec.querySelector('.t3-film'),block=sec.querySelector('.t3-block'),scrim=sec.querySelector('.t3-scrim'),steps=sec.querySelectorAll('.t3-steps li'),readL=sec.querySelector('.t3-read small'),readV=sec.querySelector('.t3-read b');
-var src=innerWidth<810?SRC_M:SRC,dur=10,shown=0,goal=0,prog=0,stage=-1,last=performance.now();
-film.preload='auto';film.src=src;
-film.addEventListener('loadedmetadata',function(){dur=film.duration||dur;film.currentTime=Math.max(.04,shown)});
-if(/^https?:/.test(location.protocol)){fetch(src).then(function(r){return r.ok?r.blob():null}).then(function(b){if(!b)return;film.src=URL.createObjectURL(b);film.addEventListener('loadedmetadata',function(){film.currentTime=Math.max(.04,shown)},{once:true})}).catch(function(){})}/* filme inteiro na memória: cada salto é instantâneo */
+var N=249,dir=innerWidth<810?'img/t3m/':'img/t3/',imgs=[],shown=0,goal=0,prog=0,stage=-1,last=performance.now(),drawn=-1,cx=film.getContext('2d');
+for(var k=0;k<N;k++){(function(k){var im=new Image();im.src=dir+String(k+1).padStart(3,'0')+'.webp';im.decode().then(function(){im.ok=1;if(drawn<0||k===0)drawn=-2},function(){});imgs.push(im)})(k)} /* filme como 249 fotos: trocar de quadro é instantâneo, sem "seek" de vídeo (era o que travava no celular) */
+function fit(){var d=Math.min(devicePixelRatio||1,2);film.width=film.clientWidth*d;film.height=film.clientHeight*d;drawn=-2}addEventListener('resize',fit);fit();
 function frame(now){requestAnimationFrame(frame);var dt=Math.min(.1,(now-last)/1000);last=now;
  var r=block.getBoundingClientRect(),span=r.height-innerHeight;prog=span>0?clamp(-r.top/span,0,1):0;
  if(!(r.bottom>-50&&r.top<innerHeight+50))return;
- goal=prog*(dur-.08);shown=shown+(goal-shown)*(1-Math.exp(-dt*8));if(Math.abs(goal-shown)<.002)shown=goal;
- if(film.readyState>=1&&!film.seeking&&Math.abs(film.currentTime-Math.max(.04,shown))>.01)film.currentTime=Math.max(.04,shown);
+ goal=prog*(N-1);shown=shown+(goal-shown)*(1-Math.exp(-dt*8));if(Math.abs(goal-shown)<.01)shown=goal;
+ var i=Math.round(shown);for(var q=0;q<N;q++){if(imgs[i-q]&&imgs[i-q].ok){i-=q;break}if(imgs[i+q]&&imgs[i+q].ok){i+=q;break}}
+ if(i!==drawn&&imgs[i]&&imgs[i].ok){var im=imgs[i],W=film.width,H=film.height,sc=Math.max(W/im.naturalWidth,H/im.naturalHeight);cx.drawImage(im,(W-im.naturalWidth*sc)/2,(H-im.naturalHeight*sc)/2,im.naturalWidth*sc,im.naturalHeight*sc);drawn=i}
  var st=0;STAGES.forEach(function(s,i){if(prog>=s.at)st=i});var v=STAGES[st].v;(STAGES[st].rooms||[]).forEach(function(x){if(prog>=x[0])v=x[1]});
  if(st!==stage){stage=st;steps.forEach(function(el,k){el.classList.toggle('on',k===st)});readL.textContent=STAGES[st].l}
  if(readV.textContent!==v)readV.textContent=v;
