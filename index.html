@@ -432,13 +432,13 @@ h1 em{color:var(--color-gold)}
 .flow-cta .flow:hover .flow-c{width:560px;height:560px} /* círculo maior: os textos daqui são mais longos que o original */
 @media (max-width:600px){.flow-cta{gap:16px}.flow-cta .flow{white-space:normal;font-size:14px;line-height:20px;padding:12px 26px}}
 /* ===== celular: ajustes gerais (varredura mobile) ===== */
-@media (max-width:900px){.nav .btn-ghost{display:none!important}.nav.menu-open .nav-links .nav-agendar{display:block}} .nav-links .nav-agendar{display:none} /* celular: botão da seta sai do topo e vira item do menu */
+@media (max-width:900px){.nav.menu-open .nav-links{padding-bottom:0!important}.nav .btn-ghost{display:none!important}.nav.menu-open .nav-links .nav-agendar{display:block}} .nav-links .nav-agendar{display:none} /* celular: botão da seta sai do topo e vira item do menu */
 @media (max-width:759px){
 .hero-logo{font-size:min(30px,5.4vw)} /* nome inteiro dentro da tela */
 .scroll-cue{text-align:center;padding-left:.3em;font-size:13px} /* compensa o espaçamento da última letra: texto centrado na setinha */
-.hero .trust{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px!important;padding-top:14px!important;letter-spacing:.08em!important;line-height:1.5}
-.hero .trust .g-rate{grid-column:1/-1;display:flex;align-items:center;gap:10px}.hero .trust .g-rate b{font-size:22px;letter-spacing:0}.hero .trust .g-logo{width:22px;height:22px}.hero .trust .stars svg{width:16px;height:16px}
-.hero .trust>span:not(.g-rate){align-items:flex-start}.hero .trust>span:last-child{text-align:right;justify-content:flex-end}.hero .trust>span:last-child i{display:none}
+.hero .trust{display:flex!important;flex-direction:column;align-items:flex-start;gap:10px!important;padding-top:14px!important;letter-spacing:.08em!important;line-height:1.5}
+.hero .trust .g-rate{display:flex;align-items:center;gap:10px}.hero .trust .g-rate b{font-size:18px;letter-spacing:0}.hero .trust .g-logo{width:18px;height:18px}.hero .trust .stars svg{width:16px;height:16px}
+.hero .trust>span{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}.hero .trust>span:last-child i{flex:none}.hero .trust>span:last-child{max-width:calc(100vw - 100px);white-space:normal;line-height:1.5} /* não passa por baixo dos ícones sociais */ /* tópicos, um embaixo do outro */
 }
 @media (max-width:999px){.cross-fig{order:1}} /* foto da Gracielle depois do 01 e 02 */
 @media (max-width:759px){.tm-ctrl{inset:auto 0 auto 0;top:calc(100% + 20px);display:flex;justify-content:center;gap:16px}.tm-ctrl button{position:static;margin:0}.tm-dots{margin-top:84px}} /* celular: setas embaixo dos cards, entre o depoimento e as bolinhas */
@@ -786,7 +786,7 @@ function measure(){
   Object.assign(tr.style,{left:ox+1471*sc-6.32*bfs+'px',width:6.32*bfs+'px',top:tbB+10*sc+'px',bottom:'auto',fontSize:(6.32*bfs-32)/67.5+'px',fontWeight:600}); // do início do S ao fim do O de SENTIMENTO
   Object.assign(glassTitle.style,{left:ox+(1471-860)*sc-.16*bfs+'px',top:(tbB-.83*bfs-12+.2*60*sc-133*sc)+'px',width:860*sc+'px',height:133*sc+'px',fontSize:60*sc+'px',justifyContent:'flex-end'});
   if(innerWidth<760){ // celular em pé: o quadro do vídeo é cortado dos lados, então título, faixa e vidro passam a caber na largura da tela
-    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,up=1.15*b2,y2=(innerHeight-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
+    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,up=-.2*b2,y2=(innerHeight-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
     Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:m+'px',bottom:`calc(100% - var(--sofa-y) - .2em + ${up}px)`});
     Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+14+'px',fontSize:'11px'});
     Object.assign(glassTitle.style,{left:m+'px',width:w+'px',top:y2-.83*b2-18+.2*fs-gh+'px',height:gh+'px',fontSize:fs+'px'});
