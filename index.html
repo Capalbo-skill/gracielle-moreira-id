@@ -437,8 +437,8 @@ h1 em{color:var(--color-gold)}
 .hero-logo{font-size:min(30px,5.4vw)} /* nome inteiro dentro da tela */
 .scroll-cue{text-align:center;padding-left:.3em;font-size:13px} /* compensa o espaçamento da última letra: texto centrado na setinha */
 .hero .trust{display:flex!important;flex-direction:column;align-items:flex-start;gap:10px!important;padding-top:14px!important;letter-spacing:.08em!important;line-height:1.5}
-.hero .trust .g-rate{display:flex;align-items:center;gap:10px}.hero .trust .g-rate b{font-size:18px;letter-spacing:0}.hero .trust .g-logo{width:18px;height:18px}.hero .trust .stars svg{width:16px;height:16px}
-.hero .trust>span{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}.hero .trust>span:last-child i{flex:none}.hero .trust>span:last-child{max-width:calc(100vw - 100px);white-space:normal;line-height:1.5} /* não passa por baixo dos ícones sociais */ /* tópicos, um embaixo do outro */
+.hero .trust .g-rate{display:flex;align-items:center;gap:10px}.hero .trust .g-rate b{font-size:15px;letter-spacing:0}.hero .trust .g-logo{width:15px;height:15px}.hero .trust .stars svg{width:16px;height:16px}
+.hero .trust>span{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}.hero .trust>span:last-child i{flex:none}.hero .trust>span:last-child{white-space:nowrap;font-size:10px;letter-spacing:.02em} /* uma linha só, bolinha alinhada */ /* tópicos, um embaixo do outro */
 }
 @media (max-width:999px){.cross-fig{order:1}} /* foto da Gracielle depois do 01 e 02 */
 @media (max-width:759px){.tm-ctrl{inset:auto 0 auto 0;top:calc(100% + 20px);display:flex;justify-content:center;gap:16px}.tm-ctrl button{position:static;margin:0}.tm-dots{margin-top:84px}} /* celular: setas embaixo dos cards, entre o depoimento e as bolinhas */
@@ -771,14 +771,15 @@ v1.addEventListener('ended',()=>{
 function measure(){
   scrubLen=hero.offsetHeight-innerHeight; drawSofa(); window.heroEnd=scrubLen; // "Home" leva pro fim da animação do hero
   // onde fica o encosto do sofá na tela (vídeo 1920×1080 em object-fit:cover; encosto ≈ linha 735)
-  const sc=Math.max(innerWidth/1920,innerHeight/1080);
-  hero.style.setProperty('--sofa-y',((innerHeight-1080*sc)/2+735*sc)+'px');
+  const H=hero.querySelector('.hero-stage').clientHeight; // altura real do palco (100svh): no celular a barra do navegador muda o innerHeight e jogava o título para trás do sofá
+  const sc=Math.max(innerWidth/1920,H/1080);
+  hero.style.setProperty('--sofa-y',((H-1080*sc)/2+735*sc)+'px');
   // vidro do fundo no quadro final: área livre x 585–1460, y 445–578 (acima de "sentimento")
-  const ox=(innerWidth-1920*sc)/2, oy=(innerHeight-1080*sc)/2;
+  const ox=(innerWidth-1920*sc)/2, oy=(H-1080*sc)/2;
   // "sentimento" termina perto do fim do vidro (x≈1490 no quadro), centrado no sofá
   hero.querySelector('.title-block').style.right=(innerWidth-(ox+1490*sc))+'px';
   // calculado pela fórmula do CSS (não depende de layout/fonte já carregados)
-  const tf=Math.min(94,Math.max(40,innerWidth*.064)), tbB=(innerHeight-1080*sc)/2+735*sc+.2*tf, bfs=1.75*tf;
+  const tf=Math.min(94,Math.max(40,innerWidth*.064)), tbB=(H-1080*sc)/2+735*sc+.2*tf, bfs=1.75*tf;
   // base do "seu" ~4px acima do topo das maiúsculas de SENTIMENTO (0.83em acima do fundo do bloco)
   // faixa de informações logo acima do vidro, da largura do vidro
   const tr=hero.querySelector('.trust'); // acima de "nós desenhamos seu", terminando no mesmo ponto à direita
@@ -786,7 +787,7 @@ function measure(){
   Object.assign(tr.style,{left:ox+1471*sc-6.32*bfs+'px',width:6.32*bfs+'px',top:tbB+10*sc+'px',bottom:'auto',fontSize:(6.32*bfs-32)/67.5+'px',fontWeight:600}); // do início do S ao fim do O de SENTIMENTO
   Object.assign(glassTitle.style,{left:ox+(1471-860)*sc-.16*bfs+'px',top:(tbB-.83*bfs-12+.2*60*sc-133*sc)+'px',width:860*sc+'px',height:133*sc+'px',fontSize:60*sc+'px',justifyContent:'flex-end'});
   if(innerWidth<760){ // celular em pé: o quadro do vídeo é cortado dos lados, então título, faixa e vidro passam a caber na largura da tela
-    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,up=-.2*b2,y2=(innerHeight-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
+    const m=16,w=innerWidth-2*m,b2=w/6.32,t2=b2/1.75,up=-.06*b2,y2=(H-1080*sc)/2+735*sc+.2*t2-up,fs=w*60/860,gh=w*133/860;
     Object.assign(hero.querySelector('.title-block').style,{fontSize:t2+'px',right:m+'px',bottom:`calc(100% - var(--sofa-y) - .2em + ${up}px)`});
     Object.assign(tr.style,{left:m+'px',width:w+'px',top:y2+14+'px',fontSize:'11px'});
     Object.assign(glassTitle.style,{left:m+'px',width:w+'px',top:y2-.83*b2-18+.2*fs-gh+'px',height:gh+'px',fontSize:fs+'px'});
