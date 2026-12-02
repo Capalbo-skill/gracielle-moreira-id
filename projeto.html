@@ -199,6 +199,7 @@ body{overflow-x:clip} /* a faixa escura usa 100vw, que inclui a barra de rolagem
 }
 @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
 @media (max-width:759px){body>.back-wrap{top:84px;padding:0 16px!important}.back-wrap .back{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:1px solid rgba(28,25,23,.25)}} /* celular: Voltar fora da barra, no canto direito da página, transparente */
+@media (max-width:759px){.back-wrap .back.on-dark{color:#fff;border-color:rgba(255,255,255,.6)}} /* celular: Voltar branco quando passa sobre os cards pretos dos materiais */
 </style>
 </head>
 <body>
@@ -380,5 +381,8 @@ tr2.dispose();
 </script>
 <script>/* menu ☰: abre/fecha; fecha ao escolher um link ou apertar Esc */
 {const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(n.classList.contains('menu-open')&&!n.contains(e.target))set(false)}) /* toque fora do menu fecha */}}</script>
+<script>/* celular: Voltar fica branco por cima dos cards pretos */
+addEventListener('scroll',()=>{const b=document.querySelector('.back-wrap .back');if(!b)return;const r=b.getBoundingClientRect(),y=(r.top+r.bottom)/2;
+b.classList.toggle('on-dark',innerWidth<760&&[...document.querySelectorAll('.ts-item')].some(c=>{const q=c.getBoundingClientRect();return q.top<y&&q.bottom>y&&q.left<r.right&&q.right>r.left}))},{passive:true});</script>
 </body>
 </html>
