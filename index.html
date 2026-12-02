@@ -730,7 +730,7 @@ const badge=meet.querySelector('.check-badge'), badgePath=badge.querySelector('p
 // ===== Abertura: vídeo 1 → logo → vídeo 2 controlado pelo scroll =====
 const hero=document.getElementById('hero');
 const v1=hero.querySelector('.v1'), v2=hero.querySelector('.v2');
-const MOB=innerWidth<760, FD=MOB?'m':''; if(MOB){v1.width=v2.width=854;v1.height=v2.height=480} // celular: quadros menores (4× mais leves) e canvas do mesmo tamanho
+const MOB=innerWidth<760, FD=MOB?'p':''; if(MOB){v1.width=v2.width=608;v1.height=v2.height=1080} // celular: só o miolo de pé do quadro (o que aparece na tela), em resolução cheia
 // vídeo 1: 94 quadros; espera todos carregarem, toca em 4,5s e avisa 'ended' como o vídeo fazia
 {const N=94, cx=v1.getContext('2d'); let left=N;
  const fr=Array.from({length:N},(_,i)=>{const im=new Image();im.src=`img/v1${FD}/${String(i+1).padStart(3,'0')}.webp`;
