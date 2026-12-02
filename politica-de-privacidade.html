@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de Privacidade — Gracielle Moreira ID</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Glafort';src:url(fonts/glafort.ttf?v=2) format('truetype');font-display:swap}
+:root{--bg:#F3ECE1;--ink:#1C1917;--muted:#57534E;--gold:#A8823E;--terra:#C2603F;--line:rgba(28,25,23,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;font-weight:400;line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(24px,6vw)}
+/* botão Voltar: "Ghost Logout Button" (21st.dev / reui, MIT) = botão ghost do shadcn dentro da moldura do demo, tema escuro */
+.back-wrap{display:flex;justify-content:flex-end;margin:32px 0;position:sticky;top:96px;z-index:40;pointer-events:none} /* Voltar à direita, acompanha a rolagem */
+.back-wrap .back{pointer-events:auto;background:rgba(243,236,225,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(28,25,23,.08);box-shadow:0 12px 32px rgba(28,25,23,.14),0 2px 6px rgba(28,25,23,.06)} /* aparência flutuante */
+.back{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:12px 20px;box-sizing:border-box;border-radius:8px;white-space:nowrap;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:19px;font-weight:500;line-height:24px;color:#0a0a0a;text-decoration:none;background:transparent;outline:none;transition:color .15s,background-color .15s}
+.back-wrap .back:hover{background:rgba(255,255,255,.95);color:#0a0a0a} /* sem moldura escura: texto e ícone pretos */
+.back:focus-visible{box-shadow:0 0 0 3px rgba(115,115,115,.5)}
+.back svg{width:22px;height:22px;flex-shrink:0;pointer-events:none}
+.eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+h1,h2,h3{font-family:'Glafort',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,64px);margin-bottom:20px}
+h1 em{display:block;color:var(--gold)}@media (min-width:1200px){h1 em{white-space:nowrap}.lead{max-width:none;white-space:nowrap}} /* frase em 1 linha só onde cabe */
+h2{font-size:clamp(24px,2.6vw,36px);margin-bottom:28px}
+h3{font-size:18px;margin-bottom:8px}
+.lead{max-width:720px;font-size:clamp(15px,1.3vw,18px);color:var(--muted)}
+.cover{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;margin:48px 0 0}
+section{padding:64px 0 14px;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-top:48px}
+.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-size:17px;font-weight:600}
+.two{display:grid;gap:48px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0} /* a linha da seção já separa */
+.list b{display:block}
+.list span{color:var(--muted);font-size:15px}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.mat div{background:#fff8;padding:20px;border:1px solid var(--line)}
+.mat i{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:14px;border:1px solid var(--line)}
+.mat small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+.pal{display:flex;flex-wrap:wrap;gap:16px}
+.pal div{text-align:center;font-size:13px}
+.pal i{display:block;width:84px;height:84px;margin-bottom:8px;border:1px solid var(--line)}
+.gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+/* comparador antes/depois (versão vanilla do ImageCompare) */
+.ba{position:relative;max-width:820px;aspect-ratio:4/3;border-radius:26px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;--p:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .bef{clip-path:inset(0 calc(100% - var(--p)) 0 0);filter:saturate(.45) contrast(.78) brightness(1.1) sepia(.12)}
+.ba .chip{position:absolute;top:12px;left:12px;background:#fffe;color:#111;border-radius:9999px;padding:4px 12px;font-size:12px;font-weight:600;transition:opacity .16s}
+.ba .chip.end{left:auto;right:12px}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff}
+.ba .knob{position:absolute;top:50%;left:clamp(30px,var(--p),calc(100% - 30px));width:40px;height:40px;translate:-50% -50%;border-radius:9999px;background:#fff;box-shadow:0 6px 18px #0002;display:flex;align-items:center;justify-content:center;gap:0;transition:width .3s cubic-bezier(.22,1,.36,1),gap .3s}
+.ba.drag .knob{width:56px;height:36px;gap:6px}
+.ba .knob:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ba.anim .bef,.ba.anim .line,.ba.anim .knob{transition:clip-path .45s cubic-bezier(.22,1,.36,1),left .45s cubic-bezier(.22,1,.36,1),width .3s,gap .3s}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:'Glafort';font-size:28px;color:var(--gold)}
+.btn{transition:background-color .2s,scale .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.btn:hover{background:rgba(17,17,17,.9);scale:1.03;box-shadow:0 20px 44px rgba(28,25,23,.12)}
+.btn .spin{display:none;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite}
+.btn.loading{pointer-events:none;background:rgba(17,17,17,.85)}.btn.loading svg{display:none}.btn.loading .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta{text-align:center;padding-bottom:96px}.cta h2{margin-bottom:0}.cta .btn{margin-top:16px} /* botão perto da pergunta, com respiro no fim */
+.btn{display:inline-flex;gap:10px;align-items:center;background:#1C1917;color:#fff;border-radius:9999px;padding:14px 26px;font-size:14px;font-weight:500;text-transform:uppercase;text-decoration:none;margin-top:24px}
+.others{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.others a{text-decoration:none}.others img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:10px}
+/* barra de navegação igual à do site principal (sempre no estilo "rolado") */
+@font-face{font-family:'Cheekbone';src:url(fonts/cheekbone.ttf) format('truetype');font-display:swap}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px max(24px,env(safe-area-inset-left,0px));color:#fff;background:rgba(28,25,23,.45);backdrop-filter:blur(12px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.nav a{text-decoration:none}
+.logo{font-family:'Cheekbone',serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:14px}.logo img{height:44px;width:auto}
+.nav-links{position:absolute;left:50%;translate:-50% 0;display:flex;gap:36px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}@media (max-width:900px){.nav-links{display:none}}
+.nav-links span{font-weight:300;transition:font-weight .5s cubic-bezier(.22,1,.36,1) var(--d)}.nav-links a:hover span{font-weight:700}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);padding:10px 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:all .2s}.btn-ghost:hover{background:#fff;color:#000}
+.btn-ghost .spin{display:none;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite}
+.btn-ghost.loading{pointer-events:none;background:rgba(255,255,255,.12);color:#fff}.btn-ghost.loading svg{display:none}.btn-ghost.loading .spin{display:inline-block}
+@media (max-width:560px){.btn-ghost span{display:none}}
+main.wrap{padding-top:76px}
+@media (min-width:1000px){.wrap>.back-wrap+.eyebrow,.wrap>h1,.wrap>.lead{margin-left:min(0px,calc((1100px - 100vw)/2 + 8px))}}
+@media (min-width:1000px){.wrap>.back-wrap{margin-right:min(0px,calc((1100px - 100vw)/2 + 8px))}} /* Voltar na ponta direita, espelhando o título */ /* título à esquerda como na dobra 4 */
+
+.doc{padding-bottom:96px}.doc>p:not(.lead),.doc>ul{max-width:820px}
+.doc h2{font-size:clamp(20px,2vw,26px);margin:48px 0 14px}
+.doc p,.doc li{color:var(--muted);font-size:16px}
+.doc ul{padding-left:20px;margin:0 0 16px}.doc li{margin-bottom:6px}
+.doc strong{color:var(--ink)}
+.doc .upd{font-size:14px;color:var(--muted);margin:0 0 8px}
+.doc .fill{background:rgba(168,130,62,.18);padding:0 4px;border-radius:3px} /* dado a preencher pela cliente */
+.doc .others{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+.doc .others a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" alt="" aria-hidden="true"></a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#reuniao">Sobre</a><a href="index.html#projetos">Projetos</a><a href="index.html#solucao">Solução</a><a href="index.html#transformacao">Transformação</a><a href="index.html#rodape">Contato</a></div>
+</nav>
+<main class="wrap doc">
+<span class="back-wrap"><a class="back" href="index.html#rodape">Voltar<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></a></span>
+<span class="eyebrow">Gracielle Moreira ID</span>
+<h1>Política de Privacidade</h1>
+<p class="lead">Como tratamos os seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+<p class="upd">Última atualização: 30 de novembro de 2026</p>
+<h2>1. Controlador dos dados</h2>
+<p>O controlador dos dados pessoais tratados por meio deste site e dos nossos canais de atendimento é <strong>Gracielle Moreira ID</strong>, nome comercial de <span class="fill">[razão social]</span>, inscrita no CNPJ sob o nº <span class="fill">[00.000.000/0000-00]</span>, com sede na Rua Estados Unidos, 850, Bacacheri, Curitiba - PR, CEP 82510-050.</p>
+
+<h2>2. Quais dados coletamos</h2>
+<p><strong>Dados que você nos envia.</strong> Este site não tem formulários. Quando você entra em contato pelo WhatsApp ou por e-mail, recebemos os dados que você escolher compartilhar, como:</p>
+<ul>
+<li>nome, telefone e e-mail;</li>
+<li>endereço e características do imóvel (metragem, plantas, fotos);</li>
+<li>preferências de estilo, rotina da família ou da empresa, orçamento estimado e prazos desejados.</li>
+</ul>
+<p><strong>Dados de navegação.</strong> Este site não usa cookies próprios, ferramentas de análise de audiência nem pixels de publicidade. Ao carregar a página, o seu navegador se conecta a serviços de terceiros que exibem partes do site: Google Fonts (fontes) e Google (fotos de perfil dos depoimentos). Esses serviços podem registrar dados técnicos como endereço IP, tipo de navegador e data de acesso, conforme as políticas do Google. O provedor de hospedagem do site também pode manter registros técnicos de acesso.</p>
+
+<h2>3. Para que usamos os dados</h2>
+<ul>
+<li>responder ao seu contato e agendar a Reunião de Alinhamento;</li>
+<li>entender o seu imóvel e as suas necessidades para preparar propostas;</li>
+<li>elaborar, executar e acompanhar o projeto contratado, incluindo orçamentos com fornecedores e acompanhamento de obra;</li>
+<li>emitir notas fiscais e cumprir obrigações legais, fiscais e contábeis;</li>
+<li>manter o histórico do projeto para garantia, assistência e eventual defesa em processos.</li>
+</ul>
+<p>Não vendemos nem alugamos dados pessoais e não os usamos para publicidade de terceiros.</p>
+
+<h2>4. Bases legais</h2>
+<p>Tratamos os dados com base nas hipóteses do art. 7º da LGPD: procedimentos preliminares e execução de contrato (atendimento, proposta e projeto), cumprimento de obrigação legal ou regulatória (dados fiscais), exercício regular de direitos (guarda de documentos do projeto) e consentimento, quando for o caso, como na divulgação de fotos do seu projeto.</p>
+
+<h2>5. Fotos e divulgação de projetos</h2>
+<p>Fotos dos ambientes projetados só são publicadas no site, no portfólio ou nas redes sociais com autorização do cliente. Não divulgamos endereço, nomes ou qualquer dado que identifique o cliente sem consentimento expresso. O consentimento pode ser revogado a qualquer momento, e a publicação é retirada a partir do pedido.</p>
+
+<h2>6. Com quem compartilhamos</h2>
+<p>Compartilhamos apenas o necessário para a execução do projeto e somente com:</p>
+<ul>
+<li>fornecedores, marceneiros, lojas e prestadores de obra envolvidos no seu projeto, para orçamentos e execução;</li>
+<li>contabilidade e órgãos públicos, para cumprir obrigações legais;</li>
+<li>provedores de tecnologia que usamos no atendimento, como WhatsApp, e-mail e armazenamento em nuvem.</li>
+</ul>
+<p>Alguns desses provedores podem armazenar dados fora do Brasil. Nesses casos, a transferência segue as regras do art. 33 da LGPD.</p>
+
+<h2>7. Por quanto tempo guardamos</h2>
+<p>Mantemos os dados pelo tempo necessário para cumprir as finalidades acima. Dados de contatos que não viraram contrato são excluídos em até <span class="fill">[12 meses]</span> após o último contato. Dados de projetos contratados são mantidos pelo prazo legal de guarda de documentos fiscais e pelo prazo de responsabilidade técnica e prescrição previsto na lei civil.</p>
+
+<h2>8. Segurança</h2>
+<p>Adotamos medidas técnicas e administrativas para proteger os dados contra acesso não autorizado, perda ou vazamento, como acesso restrito à equipe envolvida no projeto e armazenamento em contas protegidas por senha. Em caso de incidente de segurança que possa gerar risco relevante, comunicaremos os titulares afetados e a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+<h2>9. Seus direitos</h2>
+<p>Conforme o art. 18 da LGPD, você pode, a qualquer momento e sem custo:</p>
+<ul>
+<li>confirmar se tratamos os seus dados e acessá-los;</li>
+<li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+<li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+<li>pedir a portabilidade dos dados;</li>
+<li>pedir a eliminação dos dados tratados com base no seu consentimento e revogar esse consentimento;</li>
+<li>saber com quem compartilhamos os seus dados;</li>
+<li>apresentar reclamação à ANPD.</li>
+</ul>
+<p>Para exercer esses direitos, fale conosco pelo WhatsApp <a href="https://wa.me/5541999763820">(41) 99976-3820</a> ou pelo e-mail <a href="mailto:hello@graciellemoreira.com">hello@graciellemoreira.com</a>. Respondemos em até 15 dias.</p>
+
+<h2>10. Encarregado de dados</h2>
+<p>O contato para assuntos de proteção de dados é Gracielle Moreira, pelo e-mail <a href="mailto:hello@graciellemoreira.com">hello@graciellemoreira.com</a>.</p>
+
+<h2>11. Menores de idade</h2>
+<p>Nossos serviços são destinados a maiores de 18 anos. Dados de crianças e adolescentes, como informações sobre os filhos em projetos de quartos, só são tratados quando fornecidos pelos pais ou responsáveis e no melhor interesse da criança.</p>
+
+<h2>12. Alterações</h2>
+<p>Esta Política pode ser atualizada para refletir mudanças nas nossas práticas ou na legislação. A versão válida é sempre a publicada nesta página.</p>
+<nav class="others" aria-label="Outros documentos"><a href="termos-de-uso.html">Termos de Uso</a><a href="codigo-de-etica.html">Código de Ética e Responsabilidade Técnica</a></nav>
+</main>
+</body>
+</html>

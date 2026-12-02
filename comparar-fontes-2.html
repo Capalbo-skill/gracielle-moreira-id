@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparar combinações</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Archivo:wght@500&family=Playfair+Display:ital@1&family=Cormorant+Garamond:ital,wght@1,500&family=Pinyon+Script&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111;color:#F3ECE1;font-family:system-ui,sans-serif;padding:32px 16px}
+.grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:#1C1917;border-radius:12px;padding:28px;text-align:center}
+.label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#DCB66F;margin-bottom:18px;line-height:1.6}
+.sans{font-size:clamp(34px,5vw,48px);text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.it{text-transform:none;font-size:.95em}
+.script{font-size:clamp(28px,4vw,38px);margin-top:4px}
+</style></head><body>
+<div class="grid">
+<div class="card"><div class="label">Inter 500 · Playfair Display Italic · Pinyon Script</div>
+<div class="sans" style="font-family:'Inter'">Inside <span class="it" style="font-family:'Playfair Display';font-style:italic">the</span><br>House</div>
+<div class="script" style="font-family:'Pinyon Script'">Austria</div></div>
+
+<div class="card"><div class="label">Archivo 500 · Cormorant Garamond Italic · Great Vibes</div>
+<div class="sans" style="font-family:'Archivo'">Inside <span class="it" style="font-family:'Cormorant Garamond';font-style:italic">the</span><br>House</div>
+<div class="script" style="font-family:'Great Vibes'">Austria</div></div>
+
+<div class="card"><div class="label">Aplicado no site · Inter · Playfair Italic · Great Vibes</div>
+<div class="sans" style="font-family:'Inter'">Gracielle<br><span class="it" style="font-family:'Playfair Display';font-style:italic">Moreira</span></div>
+<div class="script" style="font-family:'Great Vibes'">Interior Design</div></div>
+</div>
+</body></html>

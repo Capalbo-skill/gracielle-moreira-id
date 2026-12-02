@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Código de Ética e Responsabilidade Técnica — Gracielle Moreira ID</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Glafort';src:url(fonts/glafort.ttf?v=2) format('truetype');font-display:swap}
+:root{--bg:#F3ECE1;--ink:#1C1917;--muted:#57534E;--gold:#A8823E;--terra:#C2603F;--line:rgba(28,25,23,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;font-weight:400;line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(24px,6vw)}
+/* botão Voltar: "Ghost Logout Button" (21st.dev / reui, MIT) = botão ghost do shadcn dentro da moldura do demo, tema escuro */
+.back-wrap{display:flex;justify-content:flex-end;margin:32px 0;position:sticky;top:96px;z-index:40;pointer-events:none} /* Voltar à direita, acompanha a rolagem */
+.back-wrap .back{pointer-events:auto;background:rgba(243,236,225,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(28,25,23,.08);box-shadow:0 12px 32px rgba(28,25,23,.14),0 2px 6px rgba(28,25,23,.06)} /* aparência flutuante */
+.back{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:12px 20px;box-sizing:border-box;border-radius:8px;white-space:nowrap;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:19px;font-weight:500;line-height:24px;color:#0a0a0a;text-decoration:none;background:transparent;outline:none;transition:color .15s,background-color .15s}
+.back-wrap .back:hover{background:rgba(255,255,255,.95);color:#0a0a0a} /* sem moldura escura: texto e ícone pretos */
+.back:focus-visible{box-shadow:0 0 0 3px rgba(115,115,115,.5)}
+.back svg{width:22px;height:22px;flex-shrink:0;pointer-events:none}
+.eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+h1,h2,h3{font-family:'Glafort',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,64px);margin-bottom:20px}
+h1 em{display:block;color:var(--gold)}@media (min-width:1200px){h1 em{white-space:nowrap}.lead{max-width:none;white-space:nowrap}} /* frase em 1 linha só onde cabe */
+h2{font-size:clamp(24px,2.6vw,36px);margin-bottom:28px}
+h3{font-size:18px;margin-bottom:8px}
+.lead{max-width:720px;font-size:clamp(15px,1.3vw,18px);color:var(--muted)}
+.cover{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;margin:48px 0 0}
+section{padding:64px 0 14px;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-top:48px}
+.facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-size:17px;font-weight:600}
+.two{display:grid;gap:48px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0} /* a linha da seção já separa */
+.list b{display:block}
+.list span{color:var(--muted);font-size:15px}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.mat div{background:#fff8;padding:20px;border:1px solid var(--line)}
+.mat i{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:14px;border:1px solid var(--line)}
+.mat small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+.pal{display:flex;flex-wrap:wrap;gap:16px}
+.pal div{text-align:center;font-size:13px}
+.pal i{display:block;width:84px;height:84px;margin-bottom:8px;border:1px solid var(--line)}
+.gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+/* comparador antes/depois (versão vanilla do ImageCompare) */
+.ba{position:relative;max-width:820px;aspect-ratio:4/3;border-radius:26px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;--p:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .bef{clip-path:inset(0 calc(100% - var(--p)) 0 0);filter:saturate(.45) contrast(.78) brightness(1.1) sepia(.12)}
+.ba .chip{position:absolute;top:12px;left:12px;background:#fffe;color:#111;border-radius:9999px;padding:4px 12px;font-size:12px;font-weight:600;transition:opacity .16s}
+.ba .chip.end{left:auto;right:12px}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff}
+.ba .knob{position:absolute;top:50%;left:clamp(30px,var(--p),calc(100% - 30px));width:40px;height:40px;translate:-50% -50%;border-radius:9999px;background:#fff;box-shadow:0 6px 18px #0002;display:flex;align-items:center;justify-content:center;gap:0;transition:width .3s cubic-bezier(.22,1,.36,1),gap .3s}
+.ba.drag .knob{width:56px;height:36px;gap:6px}
+.ba .knob:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ba.anim .bef,.ba.anim .line,.ba.anim .knob{transition:clip-path .45s cubic-bezier(.22,1,.36,1),left .45s cubic-bezier(.22,1,.36,1),width .3s,gap .3s}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:'Glafort';font-size:28px;color:var(--gold)}
+.btn{transition:background-color .2s,scale .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.btn:hover{background:rgba(17,17,17,.9);scale:1.03;box-shadow:0 20px 44px rgba(28,25,23,.12)}
+.btn .spin{display:none;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite}
+.btn.loading{pointer-events:none;background:rgba(17,17,17,.85)}.btn.loading svg{display:none}.btn.loading .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta{text-align:center;padding-bottom:96px}.cta h2{margin-bottom:0}.cta .btn{margin-top:16px} /* botão perto da pergunta, com respiro no fim */
+.btn{display:inline-flex;gap:10px;align-items:center;background:#1C1917;color:#fff;border-radius:9999px;padding:14px 26px;font-size:14px;font-weight:500;text-transform:uppercase;text-decoration:none;margin-top:24px}
+.others{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.others a{text-decoration:none}.others img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:10px}
+/* barra de navegação igual à do site principal (sempre no estilo "rolado") */
+@font-face{font-family:'Cheekbone';src:url(fonts/cheekbone.ttf) format('truetype');font-display:swap}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px max(24px,env(safe-area-inset-left,0px));color:#fff;background:rgba(28,25,23,.45);backdrop-filter:blur(12px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.nav a{text-decoration:none}
+.logo{font-family:'Cheekbone',serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:14px}.logo img{height:44px;width:auto}
+.nav-links{position:absolute;left:50%;translate:-50% 0;display:flex;gap:36px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}@media (max-width:900px){.nav-links{display:none}}
+.nav-links span{font-weight:300;transition:font-weight .5s cubic-bezier(.22,1,.36,1) var(--d)}.nav-links a:hover span{font-weight:700}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);padding:10px 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:all .2s}.btn-ghost:hover{background:#fff;color:#000}
+.btn-ghost .spin{display:none;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite}
+.btn-ghost.loading{pointer-events:none;background:rgba(255,255,255,.12);color:#fff}.btn-ghost.loading svg{display:none}.btn-ghost.loading .spin{display:inline-block}
+@media (max-width:560px){.btn-ghost span{display:none}}
+main.wrap{padding-top:76px}
+@media (min-width:1000px){.wrap>.back-wrap+.eyebrow,.wrap>h1,.wrap>.lead{margin-left:min(0px,calc((1100px - 100vw)/2 + 8px))}}
+@media (min-width:1000px){.wrap>.back-wrap{margin-right:min(0px,calc((1100px - 100vw)/2 + 8px))}} /* Voltar na ponta direita, espelhando o título */ /* título à esquerda como na dobra 4 */
+
+.doc{padding-bottom:96px}.doc>p:not(.lead),.doc>ul{max-width:820px}
+.doc h2{font-size:clamp(20px,2vw,26px);margin:48px 0 14px}
+.doc p,.doc li{color:var(--muted);font-size:16px}
+.doc ul{padding-left:20px;margin:0 0 16px}.doc li{margin-bottom:6px}
+.doc strong{color:var(--ink)}
+.doc .upd{font-size:14px;color:var(--muted);margin:0 0 8px}
+.doc .fill{background:rgba(168,130,62,.18);padding:0 4px;border-radius:3px} /* dado a preencher pela cliente */
+.doc .others{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+.doc .others a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" alt="" aria-hidden="true"></a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#reuniao">Sobre</a><a href="index.html#projetos">Projetos</a><a href="index.html#solucao">Solução</a><a href="index.html#transformacao">Transformação</a><a href="index.html#rodape">Contato</a></div>
+</nav>
+<main class="wrap doc">
+<span class="back-wrap"><a class="back" href="index.html#rodape">Voltar<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></a></span>
+<span class="eyebrow">Gracielle Moreira ID</span>
+<h1>Código de Ética</h1>
+<p class="lead">Os princípios que guiam a relação da Gracielle Moreira ID com clientes, fornecedores, colegas e a sociedade.</p>
+<p class="upd">Última atualização: 30 de novembro de 2026</p>
+<h2>1. Compromisso</h2>
+<p>A Gracielle Moreira ID atua em arquitetura de interiores e design estratégico há mais de 15 anos. Este código reúne os compromissos que assumimos em cada projeto e complementa as normas da profissão, em especial a Lei nº 13.369/2016, que regulamenta a profissão de designer de interiores e ambientes, e as normas técnicas aplicáveis.</p>
+
+<h2>2. Responsabilidade técnica</h2>
+<ul>
+<li>Os projetos são elaborados e assinados por profissional habilitado. Registro profissional: <span class="fill">[nº do registro / entidade]</span>.</li>
+<li>Assumimos a responsabilidade técnica apenas pelos serviços descritos em contrato e que estejam dentro das atribuições legais da profissão.</li>
+<li>Intervenções estruturais, elétricas, hidráulicas, de gás ou de prevenção de incêndio exigem projeto e responsabilidade de engenheiro ou arquiteto habilitado. Nesses casos, indicamos a contratação do profissional adequado e trabalhamos em conjunto com ele.</li>
+<li>Seguimos as normas técnicas brasileiras aplicáveis, como a NBR 9050 (acessibilidade), a NBR 15575 (desempenho de edificações) e a NBR 16280 (reformas em edificações), além das regras do condomínio e da legislação municipal.</li>
+</ul>
+
+<h2>3. Transparência com o cliente</h2>
+<ul>
+<li>Escopo, prazos, valores, entregáveis e número de revisões são definidos por escrito no contrato, antes do início do trabalho.</li>
+<li>Estimativas de custo de obra e de compras são apresentadas como estimativas, com as premissas usadas, e não como preço fechado.</li>
+<li>Informamos com antecedência qualquer mudança de prazo ou de escopo e os impactos dela.</li>
+<li>Não prometemos resultados que dependem de terceiros, como prazos de fornecedores ou de mão de obra contratada diretamente pelo cliente.</li>
+</ul>
+
+<h2>4. Relação com fornecedores e comissões</h2>
+<p>Indicamos fornecedores e prestadores com base em qualidade, prazo, preço e adequação ao projeto. Se houver qualquer bonificação, comissão ou benefício pago por fornecedor ao escritório, o cliente é informado de forma clara e prévia, e a escolha final é sempre dele. Os orçamentos são apresentados ao cliente sem acréscimos ocultos.</p>
+
+<h2>5. Sigilo e privacidade</h2>
+<p>Plantas, endereços, rotina da família, padrão de vida, valores investidos e qualquer informação pessoal ou empresarial compartilhada conosco são tratados com sigilo. Fotos do projeto só são divulgadas com autorização. Os detalhes estão na nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+
+<h2>6. Autoria e propriedade intelectual</h2>
+<p>Respeitamos a autoria de outros profissionais e não reproduzimos projetos de terceiros. Da mesma forma, os nossos projetos são obras protegidas por direito autoral e seu uso é limitado ao imóvel e às condições previstas em contrato.</p>
+
+<h2>7. Segurança, saúde e acessibilidade</h2>
+<p>Priorizamos soluções seguras, ergonômicas e acessíveis. Não especificamos materiais ou soluções que coloquem em risco a saúde ou a segurança dos usuários, ainda que solicitados, e registramos por escrito quando uma solicitação do cliente contraria uma orientação técnica.</p>
+
+<h2>8. Sustentabilidade</h2>
+<p>Sempre que possível, priorizamos materiais duráveis e de origem responsável, o reaproveitamento de peças e acabamentos existentes, a eficiência energética na iluminação e a redução de desperdício na obra.</p>
+
+<h2>9. Relação com colegas e mercado</h2>
+<p>Mantemos uma postura de respeito com outros profissionais, não depreciamos o trabalho de colegas e não praticamos concorrência desleal. Quando assumimos um projeto iniciado por outro profissional, garantimos que o cliente tenha encerrado o vínculo anterior.</p>
+
+<h2>10. Comunicação e publicidade</h2>
+<p>Divulgamos apenas projetos realmente elaborados pelo escritório ou estudos conceituais identificados como tal. Depoimentos publicados são de clientes reais. Não usamos informações falsas ou exageradas para atrair clientes.</p>
+
+<h2>11. Canal de contato</h2>
+<p>Sugestões, dúvidas ou relatos sobre o cumprimento deste código podem ser enviados pelo WhatsApp <a href="https://wa.me/5541999763820">(41) 99976-3820</a> ou pelo e-mail <a href="mailto:hello@graciellemoreira.com">hello@graciellemoreira.com</a>. Toda manifestação é tratada com confidencialidade.</p>
+<nav class="others" aria-label="Outros documentos"><a href="termos-de-uso.html">Termos de Uso</a><a href="politica-de-privacidade.html">Política de Privacidade</a></nav>
+</main>
+</body>
+</html>

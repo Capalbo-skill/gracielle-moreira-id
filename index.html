@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gracielle Moreira ID — Arquitetura de Interiores em Curitiba</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;600;700&family=Plus+Jakarta+Sans:wght@300&family=Montserrat:ital,wght@0,300..700;1,700&family=Crimson+Pro:ital,wght@1,300;1,500&display=swap" rel="stylesheet">
+<style>
+/* Tokens do design system Haven (design-system-haven.html) */
+:root{
+  --color-bg:#FCFBF9; --color-ink:#1C1917; --color-border:#E7E5E4;
+  --color-terracotta:#C86B46; --color-olive:#4A5742; --color-gold:#DCB66F; --color-night:#111111;
+  --font-display:'Playfair Display', ui-serif, Georgia, serif; --font-body:'Montserrat', system-ui, sans-serif;
+  --tracking-tight:-0.025em; --tracking-label:.1em; --tracking-logo:.2em;
+  --dur-fast:300ms; --dur-base:500ms;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--color-ink);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--color-gold);outline-offset:3px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;
+  padding:24px max(24px,env(safe-area-inset-left,0px));color:#fff;transition:all var(--dur-base)}
+.nav.scrolled{background:rgba(28,25,23,.45);backdrop-filter:blur(12px);padding-block:16px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.nav[hidden],.scroll[hidden]{display:none}
+.logo{font-family:'Cheekbone',serif;font-size:22px;letter-spacing:.04em;font-weight:400;text-transform:uppercase;white-space:nowrap} /* mesma fonte da logo grande da abertura */
+.logo{display:inline-flex;align-items:center;gap:14px}
+.logo img{height:44px;width:auto}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);padding:10px 20px;font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase;transition:all var(--dur-fast)}
+.btn-ghost:hover{background:#fff;color:#000}
+
+/* HERO */
+/* O hero é alto (várias telas): enquanto se rola por ele, o palco fica preso na tela e o scroll controla o vídeo 2 */
+.hero{position:relative;height:400vh;background:#1C1917;color:#fff}
+.hero-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero-bg .v2{opacity:0}
+.hero.ready .hero-bg .v2{opacity:1}
+.hero.ready .hero-bg .v1{opacity:0}
+.nav .logo{opacity:0}
+.nav-links{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)} .nav.show-btn .nav-links{opacity:1;transform:none;pointer-events:auto} @media (max-width:900px){.nav-links{display:none}}
+.nav-links span{font-weight:300;transition:font-weight .5s cubic-bezier(.22,1,.36,1) var(--d)} .nav-links a:hover span{font-weight:700}
+.nav-links a{white-space:nowrap} /* efeito "variable font hover": cada letra engrossa com atraso a partir do centro */
+.nav .btn-ghost{opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1),background var(--dur-fast),color var(--dur-fast)}
+.nav.show-btn .btn-ghost{opacity:1;transform:none;pointer-events:auto}
+.hero-bg{position:absolute;inset:0}
+.hero-bg video,.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.6s ease}
+.hero.ended .hero-bg video,.hero.ended .hero-bg canvas,.hero.ended .hero-bg .v1-end{filter:brightness(.45)}
+/* imagem em alta do prédio: substitui o último quadro do vídeo 1 e se dissolve no vídeo 2 quando o scroll começa */
+.hero-bg .v1-end{top:0;height:100%;transform:none;animation:none;opacity:0;transition:opacity .8s ease,filter 1.6s ease}
+.hero.ended .hero-bg .v1-end{opacity:1}
+.hero.ready .hero-bg .v1-end{transition:none}
+.hero-logo{position:absolute;left:50%;top:42%;z-index:2;display:flex;align-items:flex-start;line-height:1.2;gap:clamp(18px,2.2vw,36px);color:#fff;font-size:clamp(26px,4.4vw,64px);font-weight:500;letter-spacing:var(--tracking-logo);text-transform:uppercase;white-space:nowrap;
+  opacity:0;filter:blur(14px);transform:translate(-50%,-50%) scale(.94);transition:opacity 1.6s .3s ease,filter 1.6s .3s ease,transform 1.8s .3s cubic-bezier(.22,1,.36,1);pointer-events:none}
+@font-face{font-family:'Glafort';src:url(fonts/glafort.ttf?v=2) format('truetype');font-display:swap}
+:root :is(h2,h3){font-family:'Glafort','Outfit',sans-serif!important;font-weight:400!important;-webkit-text-stroke:.022em currentColor;letter-spacing:.03em!important} /* títulos: Glafort (Befonts, uso pessoal); acentos aparecem na fonte reserva (Outfit) */
+@font-face{font-family:'Cheekbone';src:url(fonts/cheekbone.ttf) format('truetype');font-display:swap}
+.hl-text{display:flex;flex-direction:column;align-items:center;font-family:'Cheekbone',serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:1.6em} /* fonte Cheekbone (licença demo) */
+.hl-text small{align-self:flex-start;font-family:'Outfit',sans-serif;font-weight:100;text-transform:none;letter-spacing:0;font-size:.36em;line-height:1.2;margin-top:-.65em;color:#fff}
+h1,h2,h3{font-family:'Montserrat',sans-serif!important;font-weight:700!important;text-transform:uppercase}
+:is(h1,h2,h3) em{font-family:'Montserrat',sans-serif;font-style:italic} :root :is(h2,h3) em{font-family:'Glafort','Outfit',sans-serif;font-weight:700;-webkit-text-stroke:.025em currentColor;letter-spacing:.03em} /* Glafort só tem Regular: navegador engrossa (negrito sintético) + contorno para ficar mais Bold */ /* Minion é paga (Adobe); Crimson Pro foi desenhada no estilo dela */ /* !important: as regras .secao h2 têm prioridade maior */
+h1{font-family:'Montserrat',sans-serif!important;font-weight:300!important;letter-spacing:-.045em!important;line-height:.92!important;font-size:clamp(40px,6.4vw,94px)!important;text-transform:uppercase!important} h1 em{font-family:inherit!important;font-style:normal!important} /* dobra 1: Montserrat Light */
+.hero-logo img{height:2em;width:auto;margin-top:-.12em} /* centraliza o símbolo na altura das letras do nome */
+.hero.ended .hero-logo{opacity:1;filter:none;transform:translate(-50%,-50%)}
+.hero-logo{transform-origin:0 0}
+.hero.ready .hero-logo,.hero.ready .hl-text small{transition:none} /* daqui em diante quem move a logo é o scroll */
+.hero-bg img{position:absolute;top:-10%;left:0;width:100%;height:120%;object-fit:cover;opacity:.6;transform:scale(1.05);animation:zoom 2s var(--ease,cubic-bezier(.22,1,.36,1)) forwards}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent,rgba(0,0,0,.6));opacity:var(--dk,1)}
+.hero-content{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:128px max(24px,env(safe-area-inset-left,0px)) 96px}
+.sofa{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0} /* sem mask-image: máscara CSS não carrega abrindo o arquivo direto (file://) */
+.sofa canvas{position:absolute;inset:0;width:100%;height:100%;transition:filter 1.6s ease} /* mesmo atraso de brilho do fundo, senão o recorte fica mais escuro que o vídeo */
+.hero-content{position:static!important;z-index:auto!important;align-self:flex-end;padding-bottom:5vh!important}
+.hero-content .lead,.hero-content .trust{position:relative;z-index:3}
+.title-block{position:absolute;z-index:1;bottom:calc(100% - var(--sofa-y,70vh) - .2em);font-size:clamp(40px,6.4vw,94px)}
+.title-block h1{margin:0;font-size:1em!important}
+.title-block .big{font-size:1.75em;letter-spacing:-.06em;font-weight:700;padding:.06em .12em .18em;margin:-.06em -.12em -.18em} /* folga lateral: a máscara da palavra não corta o S nem o O */
+.glass-title{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:-.03em;line-height:.98;color:#fff;pointer-events:none;opacity:0;transform-origin:0 50%}
+.glass-title>span{display:flex;flex-direction:column;align-items:flex-end} .glass-title i{font-style:normal}
+.hero-content .label{margin-bottom:10px}
+.inner{max-width:1200px} /* título da dobra 1 grande em 3 linhas */
+.label{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:24px;line-height:1.6}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,6.2vw,80px);line-height:1.1;letter-spacing:var(--tracking-tight);margin:0 0 20px;text-wrap:balance}
+h1 em{color:var(--color-gold)}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em 0 .18em;margin:-.06em 0 -.18em} /* folga na máscara: não corta a perna do Q e do p nem os acentos */
+.word > span{display:inline-block;transform:translateY(130%);opacity:0;filter:blur(8px);animation:rise 1.4s cubic-bezier(.16,1,.3,1) forwards}
+.lead{font-size:18px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.8);max-width:640px;margin:0}
+.trust{display:flex;flex-wrap:nowrap;white-space:nowrap;width:max-content;gap:10px 20px;margin-top:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase;color:rgba(255,255,255,.7)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust i{width:8px;height:8px;border-radius:9999px;display:inline-block}
+.stars{display:inline-flex;gap:2px;color:var(--color-gold)}
+.stars svg{width:13px;height:13px;fill:currentColor;display:block}
+/* fonte encolhe com a tela para a barra caber numa linha; no celular não há como, então quebra */
+.trust{font-size:clamp(9px,.82vw,12px)}
+@media (max-width:959px){.trust{flex-wrap:wrap;white-space:normal;width:auto;font-size:11px}.g-rate{flex-basis:100%}}
+.g-rate .g-logo{width:16px;height:16px;flex:none}
+.g-rate b{font-weight:600;color:#fff}
+.fade{opacity:0;transform:translateY(20px);animation:fade 1s cubic-bezier(.22,1,.36,1) forwards}
+
+/* Indicador circular */
+.scroll-cue{position:absolute;left:50%;bottom:40px;z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;font-size:14px;font-weight:500;letter-spacing:.3em;text-shadow:0 1px 12px rgba(0,0,0,.6);text-transform:uppercase;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.hero.ready .scroll-cue{opacity:1}
+.hero-prog{position:absolute;left:40px;right:40px;bottom:20px;z-index:2;height:2px;background:rgba(255,255,255,.25);opacity:0;transition:opacity .6s ease;pointer-events:none} .hero-prog i{position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:left} /* barrinha: quanto do vídeo 2 já passou */
+.hero-social{position:fixed;right:24px;top:50%;z-index:50;pointer-events:none;display:flex;flex-direction:column;gap:16px;transform:translateY(-50%);opacity:0;transition:opacity .8s ease} .hero-social.on{opacity:1;pointer-events:auto} /* fixos no meio da direita; aparecem junto com o menu, no fim do vídeo 2 */
+.hero-social a{width:48px;height:48px;border-radius:50%;background:rgba(38,38,38,.5);border:0;box-shadow:inset 0 0 0 1px rgba(64,64,64,.5);display:flex;align-items:center;justify-content:center;color:#a8a29e;transition:all .15s}
+.hero-social a:hover{color:#fff;transform:scale(1.08);box-shadow:0 8px 24px rgba(0,0,0,.25)} /* ganha a cor oficial da marca */
+.hero-social.alt a{background:transparent;box-shadow:inset 0 0 0 1.5px #1C1917;color:#1C1917}.hero-social.alt a:hover{color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)} /* versão das dobras claras: só contorno e símbolo pretos */
+.hero-social .s-whatsapp:hover{background:#25D366}.hero-social .s-instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.hero-social .s-facebook:hover{background:#0866FF} .hero-social svg{width:21px;height:21px}
+.scroll-cue i{width:2px;height:60px;background:linear-gradient(#fff,transparent);animation:cue 1.8s cubic-bezier(.65,0,.35,1) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll{position:absolute;right:40px;bottom:40px;z-index:1;width:128px;height:128px;display:flex;align-items:center;justify-content:center}
+.scroll svg.ring{position:absolute;inset:0;width:100%;height:100%;color:rgba(255,255,255,.5);animation:spin 20s linear infinite}
+
+/* DOBRA 2 — Reunião (layout do split "Why Choose" do Haven) */
+.meet{display:grid;grid-template-columns:1fr;background:#F3ECE1}
+.meet{overflow:hidden}
+.meet-img{height:60vh;overflow:hidden;background:#F3ECE1;will-change:transform,opacity;backface-visibility:hidden}
+.meet-img img{width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
+.meet-frame{will-change:transform,opacity}
+.meet-frame{background:linear-gradient(135deg,#E7E5E4,#fff,#D6D3D1);padding:1px;position:relative;z-index:1;box-shadow:0 0 40px rgba(28,25,23,.12),0 25px 50px -12px rgba(0,0,0,.22)} /* sombra em volta toda (topo e laterais) + reforço embaixo */
+.meet-card{background:#F3ECE1;height:100%;padding:64px max(24px,6vw);display:flex;flex-direction:column;justify-content:center}
+.meet-head{display:flex;align-items:center;gap:20px;margin-top:30px;margin-bottom:14px} /* só o título desce 30px; o texto e a lista ficam onde estavam */
+.meet .meet-head h2{margin:0;letter-spacing:.05em!important} /* vence o margin-bottom do ".meet h2", que empurrava o título para cima */
+.check-badge{flex:none;position:relative;width:52px;height:52px;border-radius:9999px;background:var(--color-olive);color:#fff;display:flex;align-items:center;justify-content:center;transform:scale(.4) rotate(-90deg);opacity:0;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .5s}
+.check-badge::before,.check-badge::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--color-gold);opacity:0}
+.check-badge path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .4s}
+/* Entra na tela: o círculo gira e "salta", o check se desenha e anéis dourados pulsam.
+   Sai da tela (scroll para cima ou para baixo): tudo se desfaz e anima de novo na volta. */
+.check-badge.in{transform:none;opacity:1}
+.check-badge.in path{stroke-dashoffset:0;transition:stroke-dashoffset .7s .45s cubic-bezier(.22,1,.36,1)}
+/* Textos da dobra 2: sobem ao entrar e descem/somem ao sair, em sequência */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.meet h2{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,3.9vw,48px);line-height:1.15;letter-spacing:var(--tracking-tight);margin:0 0 24px;color:var(--color-ink)}
+.meet-card{container-type:inline-size} .meet-intro{font-size:calc(clamp(13px,1.6cqi,19px) + 3px);line-height:1.7;color:#57534E;margin:0 0 16px}
+/* Vidro escuro sobre foto (estilo dos cards de referência), em tom verde */
+.meet ul{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:16px}
+.meet li{display:flex;align-items:flex-start;gap:18px;font-size:18px;line-height:1.6;color:#2A3324;padding:8px 0;
+}
+.meet li svg{width:46px;height:46px;padding:11px;box-sizing:border-box;border-radius:12px;background:#4A5742;border:1px solid rgba(74,87,66,.4);color:#E3EAD5;flex:none;margin-top:9px} /* centraliza o quadrado entre o título e a 1ª linha da descrição */
+.meet li strong{display:block;text-transform:uppercase;white-space:nowrap;-webkit-text-stroke:.022em currentColor;font-family:'Glafort','Outfit',sans-serif;font-size:26px;font-weight:400;line-height:1.3;letter-spacing:.03em;color:#111111;margin-bottom:6px}
+.btn-dark{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:var(--color-ink);color:#fff;padding:16px 28px;font-size:11px;font-weight:500;letter-spacing:var(--tracking-label);text-transform:uppercase;transition:background var(--dur-fast)}
+.btn-dark:hover{background:#292524}
+/* botão em pílula com ícone de calendário (modelo "Book a Meeting"); escuro porque o fundo do card é claro */
+
+
+
+/* carregamento ao clicar: o calendário dá lugar a um anel girando */
+.btn-pill .spin,.btn-ghost .spin{display:none;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite}
+
+.btn-pill.loading svg,.btn-ghost.loading svg{display:none}
+.btn-ghost.loading{background:rgba(255,255,255,.12);color:#fff}
+.btn-pill.loading .spin,.btn-ghost.loading .spin{display:inline-block}
+@media (min-width:1024px){
+  .meet{grid-template-columns:1fr 1.8fr}
+  .meet-img{height:auto}
+  .meet-frame{margin:48px 48px 48px -16px}
+  .meet ul{grid-template-columns:1fr 1fr}
+  .meet h2{white-space:nowrap;font-size:clamp(22px,2.2vw,36px)} /* maior que a lista */ /* menor: em maiúsculas a linha ficou mais larga */
+  .meet-card{padding-inline:clamp(32px,3.2vw,56px)}
+  .meet-head{margin-left:calc(16px - clamp(32px,3.2vw,56px))} /* check + título mais à esquerda, para o título caber no cartão */
+}
+/* DOBRA 3 — Problema, agitação e virada de chave (fundo creme) */
+.pain{background:#F3ECE1;color:var(--color-ink);padding:80px max(24px,6vw)}
+.pain-inner{max-width:1200px;margin:0 auto}
+.pain .eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:20px}
+.pain h2{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,4.2vw,56px);line-height:1.12;letter-spacing:var(--tracking-tight);margin:0 0 64px;max-width:900px}
+.pain h2 em{color:#A8823E} /* dourado mais fechado: o #DCB66F some no creme */
+.pain-sub{font-size:15px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--color-night);margin:0 0 24px}
+.pain-list{list-style:none;margin:0 0 80px;padding:0;display:grid;gap:20px}
+/* borda em degradê: brilho dourado nos cantos, some no meio (técnica padding-box/border-box) */
+.pain-list li{padding:32px 30px;border-radius:28px;border:1px solid transparent;background:linear-gradient(160deg,#FBF7F0,#F6EFE4) padding-box,linear-gradient(135deg,rgba(168,130,62,.55),rgba(28,25,23,.08) 35%,rgba(28,25,23,.08) 65%,rgba(168,130,62,.45)) border-box;box-shadow:0 10px 30px rgba(28,25,23,.06)}
+.pain-list .num{display:block;font-family:'Glafort','Outfit',sans-serif;-webkit-text-stroke:.022em currentColor;letter-spacing:.03em;font-size:40px;line-height:1.3;color:var(--color-terracotta);margin-bottom:28px}
+/* contador: o último dígito é uma fita 0→N que rola para cima (00 → 01, 02, 03) */
+.pain-list .roll{display:inline-block;height:1.3em; /* 1.3em: o "3" do Playfair desce abaixo da linha */overflow:hidden;vertical-align:top}
+.pain-list .roll>span{display:block;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.pain-list .step{opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.pain-list .step.in{opacity:1;transform:none}
+.pain-list .step{transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.pain-list .step.in:hover{transform:scale(1.03);box-shadow:0 20px 44px rgba(28,25,23,.12)}
+.pain-list strong{display:block;text-transform:uppercase;letter-spacing:.03em;-webkit-text-stroke:.022em currentColor;font-family:'Glafort','Outfit',sans-serif;font-weight:400;font-size:27px;line-height:1.25;margin-bottom:14px}
+.hl{background:none;color:#A8823E} /* mesmo dourado do destaque do h2 */
+.pain-list p{margin:0;font-size:17px;line-height:1.7;color:#57534E}
+.agit{max-width:900px;margin:0 0 96px;padding-left:28px;border-left:2px solid var(--color-terracotta)}
+.agit p{margin:0;font-family:'Glafort','Outfit',sans-serif;font-size:clamp(22px,2.2vw,29px);line-height:1.5;color:#44403C}
+.agit p b{font-weight:400;color:var(--color-ink)}
+.turn{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+.turn-gallery{display:grid;gap:32px}
+.turn-img{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:0}
+.turn-go{position:absolute;inset:0;z-index:5} /* clique na imagem abre o projeto */
+/* escurece a foto, mais forte embaixo, para a legenda ficar legível */
+.turn-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.75),rgba(17,17,17,.2) 55%,rgba(17,17,17,.15))}
+/* hover: card sobe, foto aproxima e desfoca, seta aparece no centro; a legenda não muda */
+.turn-img{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),translate .5s ease,box-shadow .5s ease;transition-delay:var(--d,0s),var(--d,0s),0s,0s}
+.turn-img img{transition:scale .7s ease,filter .7s ease}
+.turn-img:hover{translate:0 -8px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.turn-img:hover img{scale:1.1;filter:blur(4px)}
+.turn-arrow{position:absolute;top:50%;left:50%;z-index:1;width:48px;height:48px;margin:-24px 0 0 -24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.9);color:#000;box-shadow:0 20px 25px -5px rgba(0,0,0,.1);opacity:0;scale:.75;transition:opacity .5s ease,scale .5s ease}
+.turn-img:hover .turn-arrow{opacity:1;scale:1}
+.turn-arrow svg{transition:translate .3s ease}
+.turn-img:hover .turn-arrow svg{translate:2px 0}
+.turn-chip{position:absolute;top:20px;left:20px;z-index:2;padding:7px 12px;border-radius:999px;background:rgba(17,17,17,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;pointer-events:none} /* aviso de que a foto abre o projeto */
+.turn-img figcaption{position:absolute;left:32px;right:32px;bottom:28px;z-index:1;color:#fff}
+.turn-img figcaption b{display:block;font-family:'Glafort','Outfit',sans-serif;font-weight:400;font-size:clamp(20px,1.9vw,28px);line-height:1.2;margin-bottom:10px;text-indent:-.42em} /* aspas "penduradas" para fora: as letras alinham com a categoria */
+.turn-img figcaption span{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.turn-img img{width:100%;height:120%;margin-top:-10%;object-fit:cover;display:block;will-change:transform} /* 20% de sobra: a foto desliza dentro da moldura no scroll */
+.turn .eyebrow{color:var(--color-terracotta)}
+.turn-q .hl{font-family:'Glafort','Outfit',sans-serif;text-transform:uppercase;font-weight:700;-webkit-text-stroke:.025em currentColor;letter-spacing:.03em;margin-right:-.03em} /* destaque igual aos trechos dourados dos títulos */
+.turn-q{font-family:'Montserrat',sans-serif;font-weight:300;font-style:normal;font-size:clamp(23px,2.3vw,32px);line-height:1.35;margin:0 0 24px}
+.turn-a{font-size:19px;line-height:1.7;color:#57534E;margin:0 0 36px}
+.turn-a strong{color:var(--color-ink);font-weight:400}
+@media (min-width:1024px){
+  .pain-list{grid-template-columns:repeat(3,1fr)}
+  .turn{grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+  .turn-text{position:sticky;top:calc(50vh - 180px)} /* texto trava no meio da tela enquanto as fotos rolam */
+}
+/* ===== Dobra 4: value stack (fundo creme, igual às outras dobras) ===== */
+.stack{background:#F3ECE1;color:var(--color-ink);padding:80px max(24px,6vw)}
+.stack-inner{max-width:1100px;margin:0 auto}
+.stack .eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:20px}
+.stack h2,.stack h2 em{letter-spacing:.05em!important} /* um pouco mais espaçado */
+.stack h2{max-width:none!important} .stack h2 em{display:block} /* 2 linhas: frase em cima, destaque dourado embaixo */
+.stack h2{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,4.2vw,56px);line-height:1.12;letter-spacing:var(--tracking-tight);margin:0 0 64px;max-width:820px}
+.stack h2 em{color:#A8823E}
+/* Dobra 6: transformação (linha do tempo; a linha dourada enche conforme o scroll) */
+.journey{background:#F3ECE1;color:var(--color-ink);padding:80px max(24px,6vw)}
+.journey-inner{max-width:1100px;margin:0 auto}
+@media (min-width:1000px){.journey .eyebrow,.journey h2{margin-left:min(0px,calc((1100px - 88vw)/2))!important}.journey h2{font-size:clamp(30px,2.9vw,44px)!important}.journey .jr{position:relative;left:min(140px,7vw)} /* timeline um pouco à direita */ /* título alinhado à esquerda como na oferta */}
+.journey .eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:20px}
+.journey h2{font-size:clamp(30px,3.8vw,50px);line-height:1.15;margin:0 0 72px;max-width:none;letter-spacing:.05em!important} .journey h2 em{display:block;color:#A8823E;letter-spacing:.05em!important}
+.jr{list-style:none;margin:0;padding:0 0 0 56px;position:relative}
+.jr-logo{position:absolute;left:-8px;top:var(--jt,8px);height:var(--jh,0);width:48px;filter:drop-shadow(.6px 0 0 #111) drop-shadow(-.6px 0 0 #111) drop-shadow(0 .6px 0 #111) drop-shadow(0 -.6px 0 #111)} /* símbolo da logo: contorno preto */
+.jr-logo i{position:absolute;inset:0;background:#F3ECE1;-webkit-mask-box-image:url(data:image/png;base64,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) 125 0 130 0 / 24px 0 25px 0 stretch} /* pontas no tamanho real; só as hastes do meio esticam */
+.jr-logo:not(.jr-fill){opacity:.18} .jr-logo i{background:#111} /* símbolo já cheio, mas apagado; o preto "ganha vida" com o scroll */ .jr-fill i{background:#111} .jr-fill{clip-path:inset(0 -4px calc((1 - var(--jr,0))*100%) -4px);} /* por dentro enche de preto conforme o scroll */
+.jr li::before{display:none} /* bolinhas escondidas */
+.jr li{position:relative;padding:0 0 64px}
+.jr li:last-child{padding-bottom:0}
+.jr li::before{content:"";position:absolute;z-index:1;left:-49px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--color-bg);border:2px solid #C9C2B8;transition:border-color .4s,background .4s}
+.jr li.lit::before{border-color:#A8823E;background:#A8823E}
+.jr li>*{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)} .jr li.lit>*{opacity:1;transform:none} .jr li.lit>strong{transition-delay:.08s} .jr li.lit>p{transition-delay:.16s} /* texto só aparece quando a linha dourada chega na bolinha */
+.jr-ico{display:inline-flex;align-items:center;justify-content:center;width:88px;height:88px;color:#1C1917;margin-bottom:16px} .jr-ico svg{width:56px;height:56px} /* só o ícone, sem círculo */ /* ícones Lucide (ISC), via 21st.dev */
+@media (min-width:960px){.jr-ico{position:absolute;top:0;height:calc(100% - 72px);width:auto;aspect-ratio:1;left:calc(100% + 64px);margin:0}.jr-ico svg{width:100%;height:100%;stroke-width:1} /* altura do título até o fim do texto (JS) */.jr li:nth-of-type(even) .jr-ico{left:auto;right:calc(100% + 64px)}} /* ícone do lado oposto ao texto */
+/* animações de entrada copiadas do Lucide Animated (21st.dev, MIT): tocam quando a etapa acende */
+.ji-draw{stroke-dasharray:1;stroke-dashoffset:0}
+.jr li.lit .ji-draw{animation:jiDraw .4s ease .3s both} .jr li.lit .ji-pop{transform-box:fill-box;transform-origin:center;animation:jiDraw .4s ease .3s both,jiPop .4s ease .3s both}
+@keyframes jiDraw{0%{stroke-dashoffset:1;opacity:0}25%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes jiPop{from{transform:scale(.5)}to{transform:scale(1)}}
+.ji-hammer{transform-box:fill-box;transform-origin:0% 100%} .jr li.lit .ji-hammer{animation:jiHammer .8s .3s both}
+@keyframes jiHammer{0%{transform:rotate(0);animation-timing-function:ease-in-out}60%{transform:rotate(-20deg);animation-timing-function:ease-out}80%{transform:rotate(25deg);animation-timing-function:ease-out}100%{transform:rotate(0)}}
+/* key-round do AnimateIcons/Lucide (21st.dev, MIT): a chave se desenha, balança, o dente empurra e a cabeça pulsa */
+.kr-g{transform-box:fill-box;transform-origin:center} .kr-c{transform-box:view-box;transform-origin:16.5px 7.5px}
+.jr li.lit .kr-g{animation:krSway .7s ease-in-out .3s both} .jr li.lit .kr-p{animation:krDraw .8s ease-in-out .3s both} .jr li.lit .kr-b{animation:krBite .45s ease-in-out .85s both} .jr li.lit .kr-c{animation:krHead .6s ease-in-out .75s both}
+@keyframes krSway{0%{transform:rotate(0) scale(1)}33%{transform:rotate(-2deg) scale(1.02)}66%{transform:rotate(2deg)}100%{transform:rotate(0) scale(1)}}
+@keyframes krDraw{from{stroke-dashoffset:140;opacity:.4}to{stroke-dashoffset:0;opacity:1}}
+@keyframes krBite{50%{transform:translate(1.2px,-.6px)}}
+@keyframes krHead{0%{transform:scale(1) rotate(0)}33%{transform:scale(1.08) rotate(-8deg)}50%{transform:scale(1.12)}66%{transform:scale(1.08) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.jr small{display:block;font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:10px}
+.jr strong{display:block;font-family:'Glafort','Outfit',sans-serif;font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.25;letter-spacing:.03em;-webkit-text-stroke:.022em currentColor;text-transform:uppercase;margin-bottom:12px}
+.jr p{margin:0;max-width:720px;font-size:17px;line-height:1.75;color:#57534E}
+@media (min-width:960px){.jr{padding-left:0}.jr-logo{left:50%;margin-left:-24px}.jr li{width:50%;padding:0 64px 72px 0;text-align:right}.jr li:nth-of-type(even){margin-left:50%;padding:0 0 72px 64px;text-align:left}.jr li::before{left:auto;right:-8px}.jr li:nth-of-type(even)::before{right:auto;left:-8px}.jr p{margin-left:auto}.jr li:nth-of-type(even) p{margin-left:0}} /* no computador: zigue-zague dos dois lados da linha */
+/* Dobra 5: prova social (depoimentos) */
+.proof{overflow-x:clip;background:#F3ECE1;color:var(--color-ink);padding:80px max(24px,6vw)}
+.proof-inner{max-width:1100px;margin:0 auto}
+.tm-dots{display:flex;justify-content:center;gap:8px;margin-top:40px} .tm-dots i{width:8px;height:8px;border-radius:99px;background:#C9C2B8;transition:width .4s cubic-bezier(.22,1,.36,1),background .4s} .tm-dots i.on{width:24px;background:#292524} /* bolinhas: acompanham a passagem dos cards (ciclo de 3) */
+.proof .eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:20px}
+.proof h2{font-size:clamp(30px,3.8vw,50px);line-height:1.15;margin:0 0 64px;max-width:900px;color:var(--color-ink)}
+.proof h2 em{color:#A8823E}
+.proof-list{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.proof-list li{display:flex;flex-direction:column;padding:40px 32px;border-radius:28px;border:1px solid transparent;background:linear-gradient(160deg,#FBF7F0,#F6EFE4) padding-box,linear-gradient(135deg,rgba(168,130,62,.55),rgba(28,25,23,.08) 35%,rgba(28,25,23,.08) 65%,rgba(168,130,62,.45)) border-box;box-shadow:0 10px 30px rgba(28,25,23,.06)}
+.proof-list .q{font-family:'Glafort','Outfit',sans-serif;font-size:64px;line-height:.6;color:#A8823E;margin-bottom:12px}
+.proof-list p{margin:0 0 28px;flex-grow:1;font-size:17px;line-height:1.75;color:#57534E}
+.proof-list b{display:block;font-family:'Glafort','Outfit',sans-serif;font-weight:400;font-size:20px;letter-spacing:.03em;-webkit-text-stroke:.022em currentColor;color:var(--color-ink)}
+.proof-list small{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#A8823E}
+@media (min-width:960px){.proof-list{grid-template-columns:repeat(3,1fr)}}
+.proof h2.proof-title{max-width:none;margin-bottom:48px;letter-spacing:.05em!important} .proof-title em{display:block;letter-spacing:.05em!important} /* igual ao título da oferta */
+.tm{position:relative;z-index:10;max-width:1280px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;animation:tmScale .8s cubic-bezier(.22,1,.36,1) .4s both}
+.tm-head{display:flex;gap:24px;align-items:center;padding:0 4px;animation:tmUp .8s ease .5s both}
+:root .tm-head h2{margin:0;font-family:inherit!important;font-weight:400!important;-webkit-text-stroke:0;text-transform:none!important;font-size:clamp(44px,7vw,96px);line-height:.9;letter-spacing:-.05em!important;color:#000;max-width:none}
+.tm-sep{width:1px;height:40px;background:#e5e5e5;flex:none}
+.tm-head p{margin:4px 0 0;font-size:16px;color:#a1a1aa;letter-spacing:-.025em;max-width:520px}
+.tm-line{height:1px;background:#e5e5e5;margin-top:16px;animation:tmFade .8s ease .6s both}
+.tm-view{position:relative;overflow:hidden;height:420px;border-radius:24px;margin-top:0}
+.tm-fade{position:absolute;top:0;bottom:0;width:96px;z-index:10;pointer-events:none}.tm-fl{left:0;background:linear-gradient(to right,#F3ECE1,transparent)}.tm-fr{right:0;background:linear-gradient(to left,#F3ECE1,transparent)}
+.tm-rail{position:absolute;inset:0;display:flex;gap:24px;align-items:center;padding:0 24px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none}.tm-rail::-webkit-scrollbar{display:none}
+.tm-card{flex:none;width:min(520px,80vw);background:#fff;border:1px solid rgba(229,229,229,.7);border-radius:24px;padding:32px;color:#171717;scroll-snap-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);transition:translate .3s ease,box-shadow .3s ease}
+.tm-card:hover{translate:0 -6px;box-shadow:0 30px 60px -12px rgba(0,0,0,.3)}
+.tm-card p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:clamp(18px,1.8vw,24px);line-height:1.3;letter-spacing:-.05em;color:#171717}
+.tm-who{margin-top:32px;display:flex;align-items:center;gap:12px}
+.tm-av{object-fit:cover;width:40px;height:40px;border-radius:12px;background:#F3ECE1;color:#A8823E;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+.tm-who b{display:block;font-size:14px;font-weight:400;letter-spacing:-.025em}.tm-who small{display:block;font-size:12px;color:#A8823E;letter-spacing:-.025em}
+.proof h2.proof-title{margin-bottom:20px}
+.proof-sub{margin:0 0 24px;font-family:'Glafort','Outfit',sans-serif;font-weight:400;letter-spacing:.03em;-webkit-text-stroke:.022em currentColor;font-size:clamp(20px,1.8vw,26px);line-height:1.4;color:#57534E} /* subtítulo: entre o título e os cards */
+.tm{--n:3;--W:min(380px,calc((100vw - 400px)/3))} @media (max-width:900px){.tm{--n:1;--W:min(440px,calc(100vw - 180px))}}
+.tm-view{overflow:visible!important;border-radius:0!important;width:calc(var(--n)*var(--W) + var(--n)*80px);margin:0;position:relative;left:50%;translate:-50% 0} /* mostra exatamente 3 cards inteiros; a folga de 40px de cada lado guarda a sombra */
+.tm-rail{padding:0 40px!important;gap:80px!important;scroll-snap-type:x mandatory;scroll-padding:0 40px}
+.tm-card{width:var(--W)!important;scroll-snap-align:start!important;padding:28px!important}
+.tm-card p{font-size:18px!important;-webkit-line-clamp:7!important}
+.tm-ctrl{position:absolute;inset:0;z-index:20;pointer-events:none} .tm-ctrl button{position:absolute;top:50%;margin-top:-20px;pointer-events:auto} .tm-prev{left:-48px} .tm-next{right:-48px} /* setas do lado de fora dos cards */
+.tm-ctrl button{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,opacity .2s}.tm-ctrl svg{width:20px;height:20px}
+.tm-prev{background:#f5f5f5;border:1px solid #e5e5e5;color:#171717}.tm-prev:hover{background:#e5e5e5}
+.tm-next{background:#171717;border:0;color:#fff}.tm-next:hover{background:#262626}
+@keyframes tmScale{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}@keyframes tmUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@keyframes tmFade{from{opacity:0}to{opacity:1}}
+@media (max-width:640px){.tm{padding:24px}.tm-head{gap:16px}.tm-head p{font-size:14px}}
+.tt-hero{position:relative;overflow:hidden;background:#171717;border-radius:24px;margin:32px 0 64px;padding:0 16px}
+.tt-photos{position:absolute;inset:0;pointer-events:none}
+.tt-stack{position:absolute;top:50%;width:260px;height:270px;margin-top:-125px}.tt-l{left:2%}.tt-r{right:2%} /* duas pilhas: cards sobrepostos, só a frente aparece inteira */
+.tt-card{position:absolute;inset:0;border-radius:16px;background:linear-gradient(rgba(255,255,255,.1),transparent);border:1px solid rgba(255,255,255,.08);box-shadow:rgba(0,0,0,.1) 0 25px 25px;backdrop-filter:blur(10px);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.tt-in{position:absolute;inset:14px;border-radius:12px;background:#fff;color:#171717;padding:20px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.tt-ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#f5f5f5;box-shadow:0 0 0 1px #e5e5e5;margin-bottom:12px;color:#404040}.tt-ic svg{width:16px;height:16px}
+.tt-in p{margin:0 0 12px;font-size:13px;line-height:1.55;color:#171717;flex:1;overflow:hidden}
+.tt-ft{padding-top:10px;border-top:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tt-ft b{display:block;font-size:12px;font-weight:500}.tt-ft small{display:block;font-size:11px;color:#737373}
+.tt-st{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500}.tt-st svg{width:15px;height:15px;color:#fbbf24}
+.tt-hero{min-height:560px;display:flex;align-items:center;justify-content:center}
+.tt-photos{z-index:0}.tt-content{z-index:1;max-width:560px!important}
+@media (max-width:900px){.tt-stack{scale:.62}.tt-l{left:-40px}.tt-r{right:-40px}}
+.tt-content{position:relative;max-width:1024px;margin:0 auto;padding:80px 16px;text-align:center}
+:root .tt-content h2{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;font-weight:300!important;-webkit-text-stroke:0;font-size:30px;line-height:1.25;letter-spacing:-.025em!important;color:#fff;max-width:none;text-transform:none!important}
+.tt-btn{margin-top:32px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;background:#fff;color:#171717;text-decoration:none;transition:background .2s}
+.tt-btn:hover{background:#f5f5f5}
+@media (min-width:640px){.tt-hero{padding:0 32px}.tt-content{padding:96px 32px}:root .tt-content h2{font-size:36px}}
+@media (min-width:768px){.tt-hero{padding:0 48px}:root .tt-content h2{font-size:60px}}
+
+.stack-list{list-style:none;margin:0;padding:0;border-top:1.5px solid rgba(28,25,23,.12)}
+.stack-list li{display:grid;gap:12px 48px;padding:36px 0;border-bottom:1.5px solid rgba(28,25,23,.12)}
+.stack-list .lvl{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#A8823E}
+.stack-list strong{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(22px,2vw,28px);line-height:1.25;margin:8px 0 12px}
+.stack-list p{margin:0;font-size:18px;line-height:1.7;color:#57534E;max-width:640px}
+.stack-list .val{font-size:14px;color:#78716C;white-space:nowrap}
+.stack-list .val b,.stack-total b{font-variant-numeric:tabular-nums} /* dígitos de largura fixa: o número não "treme" contando */
+.stack-list .val b{display:block;font-family:var(--font-display);font-weight:400;font-size:26px;color:var(--color-ink)}
+.stack-list .bonus .lvl{color:var(--color-terracotta)}
+.stack-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;padding:40px 0 80px}
+.stack-total>span{font-size:17px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--color-ink)}
+.stack-total b{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,5vw,64px);color:#1C1917}
+.stack-total p{flex-basis:100%;margin:0;font-size:18px;color:#57534E}
+.stack-start{padding:48px;border-radius:28px;border:1px solid rgba(168,130,62,.45);background:#FBF7F0}
+.stack-start h3{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,2.6vw,36px);margin:0 0 16px}
+.stack-start p{font-size:19px;line-height:1.7;color:#57534E;margin:0 0 32px;max-width:720px}
+
+
+.stack-cta{display:flex;justify-content:center;padding:40px 0 0} /* só o botão, abaixo dos níveis */
+@media (min-width:768px){.stack-list li{grid-template-columns:1fr auto;align-items:start}.stack-list .val{text-align:right;padding-top:4px}}
+.stack{padding-top:0}.stack-list .no{display:none}.stack-fig{display:none}
+@media (min-width:1000px){ /* dobra 4 presa: título à esquerda, níveis no meio, imagem à direita */
+  .stack-scroll{height:calc(100vh + 5*70vh)}
+  .stack-pin{position:sticky;top:0;height:100vh;box-sizing:border-box;padding:110px 0 48px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr) minmax(0,.9fr);gap:3.5vw;align-items:start}
+  .stack-pin{grid-template-rows:auto auto auto minmax(0,1fr);row-gap:0;padding-top:78px;padding-bottom:12px}
+  .stack-head{display:contents} /* título na largura toda em cima; embaixo: valor total | níveis | imagem */
+  .stack-head .eyebrow{grid-column:1/-1;margin-bottom:12px}
+  .stack-head h2{grid-column:1/-1;max-width:none!important;font-size:clamp(30px,2.9vw,44px)!important;margin:0 0 4px!important}
+  .stack-head h2 em{display:block!important}
+  .stack-intro{grid-column:1/-1;margin:0 0 1.2vh;max-width:none;font-size:clamp(15px,1.15vw,19px);line-height:1.6;color:#57534E} /* texto do ponto de partida, logo abaixo do título */
+  .stack-head .stack-total{grid-column:1;grid-row:4;align-self:end;margin:0 0 4vh;padding:0;display:block}
+  .stack-head .stack-total b{display:inline-block;filter:blur(14px);opacity:.55;transform:scale(.96);transition:filter 1.2s ease,opacity 1.2s ease,transform 1.2s cubic-bezier(.22,1,.36,1)} .stack-head .stack-total.show b{filter:none;opacity:1;transform:none} /* valor total escondido até o bônus */
+  .stack-head .stack-total>span{display:block;font-size:15px;margin-bottom:6px}.stack-head .stack-total p{font-size:clamp(12px,.9vw,17px);margin-top:6px;white-space:nowrap}
+  .stack-mid{align-self:start;margin-top:64px;grid-column:2;grid-row:4} .stack-list{margin:0} /* topo fixo: a lista não sobe/desce quando os textos abrem e fecham */
+  .stack-list li{grid-template-columns:28px 1fr auto!important;gap:0 14px;padding:clamp(4px,.6vh,12px) 0;transition:color .5s}
+  .stack-list .no{display:block;font-size:12px;color:#A8A29E;padding-top:6px}
+  .stack-list .lvl{font-size:11px}
+  .stack-list strong{font-size:clamp(18px,1.5vw,22px);margin:4px 0 0;color:#A8A29E;transition:color .5s}
+  .stack-list .val{font-size:14px;padding-top:2px;padding-left:24px}.stack-list .val b{font-size:clamp(24px,2vw,32px);line-height:1.1;margin-top:6px;color:#A8A29E;transition:color .5s} /* valor maior e mais visível */
+  .stack-list .txt{display:none} .stack-list .txt p{font-size:14px;line-height:1.55;margin:0;padding-top:10px} /* sem animar altura: nada de linhas cortadas no meio */
+  .stack-list li.on .txt{display:block;animation:txtIn .6s cubic-bezier(.22,1,.36,1) both} @keyframes txtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .stack-list li.on strong,.stack-list li.on .val b,.stack-list li.on .no{color:var(--color-ink)}
+  .stack-list .val{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)} .stack-list li.seen .val{opacity:1;transform:none} /* valor aparece ao chegar no nível e fica; os próximos seguem escondidos */
+  .stack-fig{display:block;position:relative;margin:0;aspect-ratio:4/5;max-height:calc(100vh - 360px);align-self:center;justify-self:end;grid-column:3;grid-row:4;width:100%;overflow:hidden;background:#E7DFD2}
+  .stack-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+  .stack-fig img.on{opacity:1;transform:none}
+  .stack-fig figcaption{position:absolute;right:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .stack-inner{padding-top:40px}
+  .stack-cta{justify-content:flex-start;padding:28px 0 0}.pain{padding-bottom:72px} /* título da oferta no meio entre a imagem de cima e a linha dos níveis */ /* botão logo abaixo do último nível (bônus) */
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{transform:translateY(0);opacity:1;filter:blur(0)}}
+@keyframes fade{from{filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes zoom{to{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.scroll{display:none}}
+@media (max-width:560px){.btn-ghost span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word>span,.fade{transform:none;opacity:1;filter:none}.check-badge path{stroke-dashoffset:0}.check-badge,.reveal{transform:none;opacity:1}}
+
+/* DOBRA 7 · A encruzilhada (CTA secundário) */
+.cross{background:#F3ECE1;color:#1C1917;padding:0 max(24px,5vw) 80px;overflow:hidden} /* layout inspirado no componente Aura F7E7A42: título | oval | números */
+.cross-grid{max-width:1280px;margin:0 auto;display:grid;gap:56px;align-items:center}.cross-left,.cross-right,.cross-fig{align-self:start} /* topo da esquerda alinhado com o 01 */
+.cross .eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:22px}
+:root .cross h2{font-family:var(--font-body)!important;font-weight:300!important;-webkit-text-stroke:0;text-transform:uppercase;font-size:clamp(38px,4.4vw,68px);line-height:1.02;letter-spacing:-.01em!important;margin:0 0 26px;max-width:none}
+.cross-lead{font-size:17px;font-weight:300;line-height:1.7;color:#1C1917;margin:0 0 48px;max-width:440px}
+
+
+.cross-small{display:block;margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#1C1917}
+.cross-fig{position:relative;margin:0 auto;width:min(100%,400px);aspect-ratio:400/540}
+.cross-fig img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cross-fig::before,.cross-fig::after{content:'+';position:absolute;color:#1C1917;font-size:18px;font-weight:300}.cross-fig::before{right:-8px;top:24%}.cross-fig::after{left:-8px;bottom:10%}
+.cross-opt{padding:0 0 28px;margin-bottom:28px;border-bottom:1px dashed rgba(28,25,23,.35)}
+.cross-opt b{display:block;font-weight:200;font-size:clamp(52px,5vw,76px);line-height:1;color:#1C1917;letter-spacing:-.03em}
+.cross-opt strong{display:block;margin:10px 0 8px 6px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#1C1917}
+.cross-opt p{margin:0 0 0 6px;font-size:17px;font-weight:300;line-height:1.65;color:#1C1917}
+.cross-opt.good b{color:#A8823E}.cross-opt.good p{color:#1C1917}
+.cross-crowd{display:flex;align-items:center;gap:12px;margin-top:8px}
+.cross-crowd span{display:flex}.cross-crowd i{position:relative;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #F3ECE1;margin-left:-12px;transition:transform .15s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;overflow:hidden;background:#2a2622}.cross-crowd i:first-child{margin-left:0}.cross-crowd i img{width:100%;height:100%;object-fit:cover;display:block}.cross-crowd i:hover{z-index:10!important;transform:translateY(-4px)} /* avatar-stack (21st.dev) */
+.cross-note{margin:22px 0 0;font-size:14px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;color:#1C1917}
+@media(min-width:1000px){.cross-grid{grid-template-columns:1.15fr .9fr .85fr}.cross-left,.cross-fig{margin-top:clamp(40px,3.8vw,58px)}} /* começa um pouco abaixo do meio do 01 */
+.foot{background:var(--color-night);color:rgba(243,236,225,.7);padding:80px max(24px,5vw) 40px;font-size:15px;line-height:1.7} /* DOBRA 8 — rodapé */
+.foot-in{max-width:1280px;margin:0 auto;display:grid;gap:48px}
+.foot-logo{font-family:'Cheekbone',serif;font-size:28px;letter-spacing:.04em;text-transform:uppercase;color:#F3ECE1;margin:0 0 6px}
+.foot-tag{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--color-terracotta);margin-bottom:18px}
+.foot p{margin:0 0 10px;max-width:440px}.foot a{color:#F3ECE1;text-decoration:none}.foot a:hover{color:#A8823E}
+.foot h3{font-family:var(--font-body)!important;-webkit-text-stroke:0;font-size:12px;font-weight:600;letter-spacing:.16em!important;text-transform:uppercase;color:#F3ECE1;margin:0 0 16px}
+.foot-legal{max-width:1280px;margin:56px auto 0;padding-top:28px;border-top:1px solid rgba(243,236,225,.14);font-size:13px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+.foot-legal small{display:block;font-size:12px;line-height:1.7;color:rgba(243,236,225,.45);max-width:900px}
+@media(min-width:900px){.foot-in{grid-template-columns:1.3fr 1fr}}
+.flow{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:32px;overflow:hidden;border-radius:100px;border:1.5px solid rgba(51,51,51,.4);background:transparent;padding:12px 32px;font:600 17px/24px 'Montserrat',system-ui,sans-serif;letter-spacing:normal;color:#111;cursor:pointer;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.flow:hover{border-color:transparent;color:#fff;border-radius:12px}
+.flow:active{transform:scale(.95)}
+.flow-a{position:absolute;width:16px;height:16px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;z-index:9;transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+.flow-in{left:-25%}.flow:hover .flow-in{left:16px;stroke:#fff}
+.flow-out{right:16px}.flow:hover .flow-out{right:-25%;stroke:#fff}
+.flow-t{position:relative;z-index:1;transform:translateX(-12px);transition:all .8s ease-out}
+.flow:hover .flow-t{transform:translateX(12px)}
+.flow-c{position:absolute;top:50%;left:50%;width:16px;height:16px;transform:translate(-50%,-50%);background:#111;border-radius:50%;opacity:0;transition:all .8s cubic-bezier(.19,1,.22,1)}
+.flow:hover .flow-c{width:220px;height:220px;opacity:1}
+.flow:focus-visible{outline:2px solid #111;outline-offset:3px}
+/* Flow Button (copiado da apresentação do hall) */
+.flow-cta{display:flex;align-items:center;gap:28px;align-self:flex-start}
+.flow-cta .flow{margin-top:0;padding:15px 40px;text-decoration:none;white-space:nowrap}
+.flow-cta .flow .flow-a{width:19px;height:19px}
+.flow-cta .flow .flow-out{right:20px}.flow-cta .flow:hover .flow-out{right:-25%}.flow-cta .flow:hover .flow-in{left:20px}
+.flow-cta .flow .flow-t{transform:translateX(-15px)}.flow-cta .flow:hover .flow-t{transform:translateX(15px)}
+.flow-cta .flow:hover .flow-c{width:560px;height:560px} /* círculo maior: os textos daqui são mais longos que o original */
+@media (max-width:600px){.flow-cta{gap:16px}.flow-cta .flow{white-space:normal;font-size:14px;line-height:20px;padding:12px 26px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#" class="logo">Gracielle Moreira<img src="logo-simbolo-branco.png" alt="" aria-hidden="true"></a>
+  <div class="nav-links"><a href="#home" class="go-home">Home</a><a href="#reuniao">Sobre</a><a href="#projetos">Projetos</a><a href="#solucao">Solução</a><a href="#transformacao">Transformação</a><a href="#rodape">Contato</a></div>
+  <a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="btn-ghost"><span>Agendar reunião</span><span class="spin" aria-hidden="true"></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+</nav>
+
+<header class="hero" id="hero"><div class="hero-stage">
+  <div class="hero-bg">
+    <canvas class="v1" width="1920" height="1080" aria-hidden="true"></canvas><!-- vídeo 1 como sequência de quadros (img/v1) -->
+    <canvas class="v2" width="1920" height="1080" aria-hidden="true"></canvas><!-- vídeo 2 como sequência de quadros: segue o scroll sem travar -->
+    <video class="v1-end" src="videos/BACKGROUND%201%20-%20agua%20e%20fogo%20loop.mp4" poster="img/v1-final.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  </div>
+  <div class="hero-logo" aria-hidden="true"><span class="hl-text">Gracielle Moreira<small>Interior <b style="font-weight:600">design</b></small></span><img src="logo-simbolo-branco.png" alt=""></div>
+  <div class="glass-title" aria-hidden="true"><b style="font-weight:500;font-size:clamp(14px,1.25vw,18px);letter-spacing:.15em;line-height:1;margin-bottom:-.1em;white-space:nowrap">Residências e espaços corporativos</b><span style="white-space:nowrap">Nós desenhamos seu</span></div><!-- "escrito" no vidro do fundo da sala -->
+  <div class="sofa" aria-hidden="true"><canvas></canvas></div><!-- sofá recortado do último quadro do vídeo 2, por cima do título -->
+  <img class="travel-sym" src="logo-simbolo-branco.png" alt="" aria-hidden="true" style="position:absolute;z-index:2;width:auto;opacity:0;pointer-events:none;transform-origin:0 0">
+  <div class="scroll-cue" aria-hidden="true">Role para explorar<i></i></div>
+  <div class="hero-prog" aria-hidden="true"><i></i></div>
+
+  <div class="hero-content" hidden><!-- aparece só no fim da animação do vídeo 2 -->
+    <div class="inner">
+      <div class="title-block"><!-- ancorado no encosto do sofá: "sentimento" passa por trás dele -->
+      <h1><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:inset(50%)">Nós desenhamos seu </span>
+        <span class="word big"><span>sentimento</span></span>
+      </h1>
+      </div>
+      <p class="lead fade" style="animation-delay:1.05s;font-family:'Montserrat',sans-serif;text-transform:uppercase;position:absolute;left:9vw;top:22vh;text-align:left;font-weight:500;font-size:clamp(20px,1.8vw,27px);line-height:1.45"><span style="display:block">Ambientes sofisticados,</span><span style="display:block">funcionais e com a</span><span style="display:block">sua identidade!</span></p>
+
+      <div class="trust" style="opacity:0;transform-origin:0 50%;pointer-events:none;font-family:'Montserrat',sans-serif;position:absolute;margin:0;justify-content:space-between;letter-spacing:.06em;gap:0 16px;padding:12px 0 0;border-top:1.5px solid rgba(255,255,255,.45);font-weight:500;color:rgba(255,255,255,.85)">
+        <span class="g-rate" aria-label="Nota 5,0 no Google"><svg class="g-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg><b>5,0</b><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></svg></span>no Google</span>
+        <span>+100 Projetos Entregues</span>
+        <span><i style="background:var(--color-terracotta)"></i>+15 Anos de Autoridade em Curitiba e Região</span>
+      </div>
+    </div>  </div>
+
+</div></header>
+
+<section class="meet" id="reuniao">
+  <div class="meet-img"><img src="img/reuniao.jpg" alt="Sala de jantar com projeto de interiores sofisticado" loading="lazy"></div>
+  <div class="meet-frame">
+    <div class="meet-card">
+      <div class="meet-head">
+        <div class="check-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12.5L10 17.5L19 7"/></svg></div>
+        <h2 class="reveal" style="--d:.15s">Diagnóstico, estilo e plano de ação em um só encontro</h2>
+      </div>
+      <p class="meet-intro reveal" style="--d:.25s"><strong>Dê o passo mais importante para evitar o desgaste financeiro e emocional de uma obra desastrosa.</strong><br>Entre em contato via WhatsApp para agendar sua Reunião de Alinhamento, onde você terá:</p>
+      <ul>
+        <li class="reveal" style="--d:0.35s"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+          <span><strong>Diagnóstico preliminar do imóvel</strong>Análise das reais possibilidades estéticas e funcionais da sua planta.</span></li>
+        <li class="reveal" style="--d:0.35s"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+          <span><strong>Mapeamento de estilo e necessidades</strong>Alinhamento fino para traduzir a identidade da sua família ou da sua empresa em cada m².</span></li>
+        <li class="reveal" style="--d:0.45s"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+          <span><strong>Clareza de custos e prazos</strong>Estimativa realista para evitar surpresas financeiras antes de quebrar a primeira parede.</span></li>
+        <li class="reveal" style="--d:0.45s"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12.9L7.14286 16.5L15 7.5"/><path d="M20 7.5625L11.4283 16.5625L11 16"/></g></svg>
+          <span><strong>Plano de direcionamento</strong>O passo a passo exato do seu projeto, do primeiro esboço 3D até a entrega final.</span></li>
+      </ul>
+      <div class="flow-cta reveal" style="--d:.7s"><a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="flow"><svg class="flow-a flow-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="flow-t">Agendar reunião</span><span class="flow-c" aria-hidden="true"></span><svg class="flow-a flow-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="pain" id="problema">
+  <div class="pain-inner">
+    <span class="eyebrow reveal">A realidade de quem reforma sem projeto</span>
+    <h2 class="reveal" style="--d:.1s">Reformar ou construir deveria ser uma celebração — não o <em>pesadelo mais caro da sua vida.</em></h2>
+
+    <p class="pain-sub reveal">Os 3 problemas reais do seu dia a dia</p>
+    <ul class="pain-list">
+      <li class="step"><strong>O poço sem fundo do orçamento</strong>
+        <p>Você começa com uma estimativa de R$ 50 mil e, quando percebe, já gastou R$ 90 mil sem metade do projeto pronto. Materiais comprados errados, sobras encostadas e a sensação angustiante de ser explorado por fornecedores.</p></li>
+      <li class="step"><strong>O vazio da falta de planejamento</strong>
+        <p>Comprar móveis caros na empolgação e descobrir depois que eles não cabem no espaço, travam a circulação ou simplesmente não combinam entre si, gerando um ambiente frio, pesado e desconfortável.</p></li>
+      <li class="step"><strong>O desgaste físico e emocional</strong>
+        <p>Pedreiros que não aparecem na segunda-feira, prestadores que culpam uns aos outros pelos erros na obra, prazos estourados em meses e você perdendo o sono tendo que gerenciar problemas técnicos que nem entende.</p></li>
+    </ul>
+
+    <div class="agit reveal" id="projetos">
+      <p>Quantas noites de sono você está disposto a perder? Quantas discussões familiares ou horas preciosas do seu trabalho você vai queimar no telefone cobrando fornecedor? O custo oculto de tentar "dar um jeitinho" sem um projeto técnico detalhado não é só financeiro: <b>é a sua paz, a sua energia e o valor do seu imóvel indo para o ralo.</b></p>
+    </div>
+
+    <div class="turn">
+      <!-- shortcut: fotos provisórias, trocar pelas fotos reais de projetos -->
+      <div class="turn-gallery">
+        <figure class="turn-img reveal" id="projeto1"><a class="turn-go" href="projeto.html?p=1" aria-label="Ver projeto"></a><span class="turn-chip" aria-hidden="true">Clique e veja o projeto</span><img src="img/hero-galeria.webp" alt="Projeto residencial assinado por Gracielle Moreira" loading="lazy" decoding="async">
+          <span class="turn-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <figcaption><b>“Uma casa pensada para receber o pôr do sol.”</b><span>Residência · Curitiba</span></figcaption></figure>
+        <figure class="turn-img reveal" id="projeto2"><a class="turn-go" href="projeto.html?p=2" aria-label="Ver projeto"></a><span class="turn-chip" aria-hidden="true">Clique e veja o projeto</span><img src="img/reuniao.jpg" alt="Projeto de interiores assinado por Gracielle Moreira" loading="lazy">
+          <span class="turn-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <figcaption><b>“Cada peça no lugar, cada metro com propósito.”</b><span>Interiores · Living</span></figcaption></figure>
+        <figure class="turn-img reveal" id="projeto3"><a class="turn-go" href="projeto.html?p=3" aria-label="Ver projeto"></a><span class="turn-chip" aria-hidden="true">Clique e veja o projeto</span><img src="img/predio-final.jpg" alt="Projeto assinado por Gracielle Moreira" loading="lazy">
+          <span class="turn-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <figcaption><b>“Arquitetura que acolhe quem chega.”</b><span>Projeto comercial</span></figcaption></figure>
+      </div>
+      <div class="turn-text">
+        <span class="eyebrow reveal">A virada de chave</span>
+        <p class="turn-q reveal" style="--d:.1s">E se você pudesse ter o espaço dos seus sonhos — com acabamento impecável, iluminação perfeita e móveis na medida certa — <mark class="hl">sabendo exatamente quanto vai gastar</mark> antes de investir um único centavo em obras?</p>
+        <p class="turn-a reveal" style="--d:.2s"><strong>É exatamente isso que entregamos na <span style="font-family:'Glafort',sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:1.25em;-webkit-text-stroke:.03em currentColor">Gracielle Moreira ID</span>.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="solucao">
+  <div class="stack-scroll"><div class="stack-pin"><!-- dobra 4: fica presa na tela; o scroll troca o nível ativo -->
+    <div class="stack-head">
+      <span class="eyebrow reveal">A oferta</span>
+      <h2 class="reveal" style="--d:.1s">A solução completa para você <em>não se preocupar com nada.</em></h2>
+      <p class="stack-intro reveal" style="--d:.2s">Você não precisa contratar tudo às cegas. O primeiro passo é uma <strong>Reunião de Alinhamento de Expectativas<br>Gratuita</strong>, onde analisamos sua planta, suas reais necessidades e montamos uma proposta sob medida para o seu orçamento.</p>
+      <div class="stack-total reveal"><span>Valor total empilhado</span><b>R$ 26.100</b>
+      <p>em inteligência arquitetônica,<br>blindagem de obra e economia com retrabalhos.</p></div>
+    </div>
+    <div class="stack-mid reveal" style="--d:.1s"><ul class="stack-list">
+      <li class="on"><span class="no">01</span><div><strong>Estudo Preliminar e Modelagem 3D Hiper-Realista</strong>
+        <div class="txt"><p>Veja seu espaço exatamente como ele ficará pronto antes de iniciar qualquer reforma. Renders 3D com texturas, iluminação e proporções milimétricas para você aprovar cada detalhe com segurança absoluta.</p></div></div>
+        <span class="val">A partir de<b>R$ 6.500</b></span></li>
+      <li class=""><span class="no">02</span><div><strong>Projeto Executivo Técnico e Compatibilização</strong>
+        <div class="txt"><p>A "bíblia" da sua obra. Plantas de demolição/construção, paginação de pisos, pontos elétricos, hidráulicos, forro de gesso e marcenaria sob medida detalhada. Os pedreiros e marceneiros sabem exatamente o que fazer sem errar.</p></div></div>
+        <span class="val">A partir de<b>R$ 8.900</b></span></li>
+      <li class=""><span class="no">03</span><div><strong>Especificação de Materiais e Curadoria de Compras</strong>
+        <div class="txt"><p>Lista detalhada de tintas, revestimentos, iluminação e mobiliário. Indicamos os melhores parceiros e fornecedores de Curitiba com acesso a condições e descontos exclusivos de especificação técnica que amortizam o custo do seu projeto.</p></div></div>
+        <span class="val">A partir de<b>R$ 3.800</b></span></li>
+      <li class=""><span class="no">04</span><div><strong>Acompanhamento Técnico de Obra e Consultoria</strong>
+        <div class="txt"><p>Vistorias técnicas e alinhamento direto com a equipe de execução para garantir que o que foi desenhado no 3D seja fielmente construído na realidade.</p></div></div>
+        <span class="val">A partir de<b>R$ 5.400</b></span></li>
+      <li class=" bonus"><span class="no">★</span><div><span class="lvl">Bônus exclusivo</span><strong>Guia de Iluminação Cênica e Conforto Acústico</strong>
+        <div class="txt"><p>O segredo dos projetos de alto padrão para transformar qualquer ambiente comum em uma experiência acolhedora e cinematográfica.</p></div></div>
+        <span class="val">Valor percebido<b>R$ 1.500</b></span></li>
+    </ul>
+  <div class="stack-cta">
+      <div class="flow-cta"><a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="flow"><svg class="flow-a flow-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="flow-t">Agendar minha reunião</span><span class="flow-c" aria-hidden="true"></span><svg class="flow-a flow-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div></div><!-- /stack-mid -->
+    <figure class="stack-fig reveal" style="--d:.25s"><img class="on" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=75&auto=format" alt="Sala pronta em visualização realista" loading="lazy"><img class="" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=75&auto=format" alt="Arquiteto desenhando a planta técnica" loading="lazy"><img class="" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1200&q=75&auto=format" alt="Rolo aplicando tinta na parede" loading="lazy"><img class="" src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1200&q=75&auto=format" alt="Profissional trabalhando na obra" loading="lazy"><img class="" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=1200&q=75&auto=format" alt="Sala com iluminação pendente aconchegante" loading="lazy"><figcaption><b>01</b> / 05</figcaption></figure>
+
+  </div></div>
+</section>
+
+<section class="journey" id="transformacao">
+  <div class="journey-inner">
+    <span class="eyebrow reveal">A transformação</span>
+    <h2 class="reveal" style="--d:.1s">O que acontece a partir do momento <em>em que você dá esse passo.</em></h2>
+    <ol class="jr">
+      <span class="jr-logo" aria-hidden="true"><i></i></span><span class="jr-logo jr-fill" aria-hidden="true"><i></i></span>
+      <li><span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path class="ji-draw ji-pop" pathLength="1" d="m9 12 2 2 4-4"/></svg></span><small>Dias 1 a 7 · O alívio imediato</small><strong>O peso sai dos seus ombros</strong>
+        <p>Após a Reunião de Alinhamento, você para de tentar adivinhar o que fazer e passa a ter um caminho seguro, validado e com cronograma desenhado.</p></li>
+      <li><span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ji-draw" pathLength="1" d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path class="ji-draw" pathLength="1" d="m3.3 7 8.7 5 8.7-5"/><path class="ji-draw" pathLength="1" d="M12 22V12"/></svg></span><small>Semanas 2 a 6 · A materialização do sonho</small><strong>Seu imóvel ganha forma no 3D</strong>
+        <p>Você visualiza cada centímetro do seu imóvel no 3D fotorrealista. A empolgação substitui o medo da obra: você vê exatamente onde cada móvel, tomada e ponto de iluminação estará, sem margem para dúvidas.</p></li>
+      <li><span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ji-hammer"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></span><small>Vantagem · Execução blindada</small><strong>Sua obra anda nos trilhos</strong>
+        <p>Enquanto outras pessoas perdem dinheiro com retrabalhos e demolições inesperadas, sua equipe executa com base em pranchas técnicas precisas e você aproveita descontos de parceiros selecionados.</p></li>
+      <li><span class="jr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="kr-g"><path class="kr-p" stroke-dasharray="140" d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><g class="kr-b"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172"/></g><circle class="kr-c" cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g></svg></span><small>A transformação definitiva · Nova realidade</small><strong>A entrega das chaves</strong>
+        <p>O orgulho incomparável de receber amigos, familiares ou clientes em um espaço que transborda sofisticação, conforto e sucesso — um patrimônio que se valorizou em até 30% após a intervenção profissional.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="proof" id="depoimentos">
+  <div class="proof-inner">
+    <span class="eyebrow reveal">Depoimentos</span>
+    <h2 class="reveal proof-title" style="--d:.1s">Veja quem já vive a realidade <em>de um espaço perfeito.</em></h2>
+    <p class="proof-sub reveal" style="--d:.2s">Mais de 100 histórias transformadas em Curitiba e região.</p>
+    <div class="tm"><!-- cópia do componente "Animated Testimonials Carousel" (aura.build) -->
+      <div class="tm-view">
+        
+        <div class="tm-rail" id="testimonial-rail">
+        <article class="tm-card" style="rotate:-2deg"><p>"Contratei a Gracielle para realizar a reforma de um apartamento e posso dizer, sem exagero, que o resultado superou todas as expectativas. Desde o primeiro contato, ela demonstrou profissionalismo, sensibilidade estética e uma atenção aos detalhes que fazem toda a diferença. Cada etapa do projeto foi conduzida com clareza, comprometimento e criatividade — e o resultado final ficou simplesmente incrível. Gracielle conseguiu transformar ideias em realidade com elegância e funcionalidade. O ambiente ficou moderno, acolhedor e perfeitamente alinhado com o que eu imaginava (ou melhor: com o que eu nem sabia que poderia imaginar!). Além disso, sua postura ética, pontualidade e capacidade de resolver imprevistos com leveza e eficiência tornaram todo o processo muito mais tranquilo. Recomendo de olhos fechados. Se você busca uma arquiteta talentosa, dedicada e com um olhar único, a Gracielle é a escolha certa."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocKv99mF9IH2BOh-sPtmH9XWnWaWxw70pxSZBHccancSbnE6CHs=w120-h120-p-rp-mo-ba12-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Alexis</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:1deg"><p>"Designer Interiores excepcional e muito profissional !!! Trabalhar com Gracielle foi uma ótima experiência. Desde o primeiro contato, demonstrou profissionalismo e uma capacidade relevante de ouvir nossas ideias. O projeto do nosso apartamento foi planejado com uma atenção minuciosa aos detalhes. Ela soube equilibrar perfeitamente a estética com a funcionalidade, criando um espaço que é não apenas bonito, mas também muito prático e funcional para o nosso dia a dia. A comunicação foi sempre clara e o cronograma foi respeitado. O resultado final superou as nossas expectativas. Sem dúvida, recomendamos o trabalho da Gracielle para quem estiver que busca um serviço de design de interiores de alta qualidade."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocJY-dMR3yRNYcfFRgZuL01kdF12MX0dgf5agSORuAvWCsOSUA=w120-h120-p-rp-mo-ba12-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Marcos Gasparoto</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-1deg"><p>"Tive a oportunidade de contratar o trabalho da Gracielle Moreira Interiores e só posso dizer que a experiência superou todas as minhas expectativas. Desde o primeiro contato, demonstrou profissionalismo, sensibilidade e um olhar único para transformar ambientes em espaços acolhedores, funcionais e com muito estilo. O projeto foi conduzido com dedicação, criatividade e atenção a cada detalhe, sempre ouvindo nossas necessidades e propondo soluções inteligentes. O resultado final ficou simplesmente impecável: além de lindo, trouxe praticidade ao dia a dia e valorizou cada metro quadrado do espaço. O acompanhamento foi próximo e transparente em todas as etapas — do planejamento à execução — transmitindo confiança e tranquilidade. Recomendo de olhos fechados! Uma profissional talentosa, comprometida e apaixonada pelo que faz."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocK5HT5Rq9enqpEedcspcRJFeWFBoKovkl5x7b_dj6hg2gYHvw=w120-h120-p-rp-mo-ba12-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Joao Luiz Marques</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:2deg"><p>"A Graci é uma excelente profissional, já realizou 3 projetos conosco e sempre se mostrou prática e assertiva. Tem uma habilidade de compreender o momento de cada cliente, propondo ambientes que aliam beleza e funcionalidade. Seu trabalho é constantemente elogiado pelos marceneiros pela precisão nas medidas e riqueza de detalhes, o que garante projetos bem executados e de alto padrão. Super recomendado seu trabalho!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocJ3VRERiVrpqpnyYwVtpY98f6rfiBwxMSEeLOUPKSLHaXNNIA=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Cristiane Ongaro Gonçalves</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-3deg"><p>"A Gracielle fez a decoração do nosso apartamento e conseguimos ver em cada detalhe a nossa identidade. Ela soube entender exatamente o que buscávamos, foi sempre muito solícita aos nossos questionamentos e acertou em tudo que pedimos. O resultado final ficou incrível e deixou minha família e eu extremamente felizes. Recomendo de olhos fechados!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocKhrIyfUP5CEV9bEJjTjWDczuOdecbGPJMt3FkfJQ75xev_rQ=w120-h120-p-rp-mo-ba12-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>João Meyer</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-2deg"><p>"Ficamos muito satisfeitos!!!! A Gracielle tem um trabalho impecável! Profissional muito inteligente e criativa, além de muito atenciosa, dando toda atenção e suporte que precisar! Nossos projetos ficaram incríveis!!!!!!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjVTkut2OpX44MUdjbzEg1ilmRQ78sDuDyrRiG9i5zvKvo4L3sc=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Márcia Cristina Andrioli</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:1deg"><p>"Excelente profissional, transformou meu apartamento. Cada detalhe foi pensado com Carinho e profissionalismo. A harmonia entre os ambientes, às soluções criativas para aproveitamento de espaços, a escolha dos materiais… tudo superou minhas expectativas! Super recomendo!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocKXq29wn8TyLvgP1M_H_DmMgPPaPqUbuqXyK9QGTr550hiVJQ=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Marisa Batista</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-1deg"><p>"A Graci é uma pessoa incrível, super competente e querida. Dicas e ideias fantásticas que deixaram minha casa do jeitinho que eu queria. Super recomendo o trabalho dela."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjXKE3ghJ5hGneRZ0xD6nzn7KHtuUv3rsO3GH9MwGuRfjidwphh0=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Daniella Bertoldi-ext</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:2deg"><p>"A Graci é maravilhosa, não só como profissional, mas como pessoa também!! Atendimento e trabalho impecáveis, além de ter se desdobrado para me atender em um prazo exíguo! Super indico!!!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocLCaFuLpxGJ5JO-4RrkZSeRWLiQ3g_EE1akPK9cohKOUHdlXg=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Benila Lima</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-3deg"><p>"Recomendo o trabalho da Graciele. Fizemos o projeto e todo o acompanhamento da obra com ela. Ficou muito bonito e do jeito que queríamos!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocLk2nNP26oHrbc5eEj1qEiy2cgLZ-IlfsSPOb3Y198Zjy84rg=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Vivian Castro</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-2deg"><p>"Gracielle é uma super profissional! Fizemos projeto de todo nosso sobrado na praia e adoramos, ficou lindo demais! Todos os detalhes projetados exatamente como queríamos! Um abraço!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjU0wY4-0D-j-RliIQSE7_FamTVviSI8qpulE0lTPdHR6NS1oRY=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Marilsa Guedes Tavares</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:1deg"><p>"Falar da Gracielle é fácil, seu profissionalismo é impecável, do desenvolvimento do projeto do nosso escritório de advocacia até a conclusão, foi baseado na confiança, ela não teve medo de arriscar, e seu projeto foi 100% aceito e concluído, cada detalhe, fez toda a diferença, e o principal em toda a execução foi o carinho, dedicação e comprimento."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocJXAiuDXC3i6sdej-R-dK7C89KExt2BzkjcAdRQ-i3delvCnQ=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Vanessa Padilha</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-1deg"><p>"Excelente profissional, super atenciosa, criativa e competente. Tornou meu espaço funcional, aconchegante e lindo. Amei o resultado!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjXGnW4E3JcI5lNRW63mHmU6-_tGWAD4DaMOMVmtvS8jGcRTs_Q5=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Tayana Vieira Riccio</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:2deg"><p>"Uma profissional nota 1000, Simplesmente eu amei o projeto q ela fez de todo meu sobrado, Não mudei absolutamente nada"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjVfCTree3ohLJYsMx2M-mknimkYZqzCyWpI1wMyf4Zf01VTMZg=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Ana Cristina Lopes Pinheiro</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-3deg"><p>"Ela é maravilhosa, fez o apartamento da minha vó e ficou CHIQUERRIMO !!!!! Indico de olhos fechados! Diva demais!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjUtIihxhwdb41UAaDfuJzRhF09E6xRJbK8J0BCM6cVh5EpzGHWmYA=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Bella Moreira</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-2deg"><p>"Excelente profissional, meu projeto ficou muito legal, recomendo."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocIakuTLHrbD-9BjOzrAhAY_yeLvG_LVJJlxZyBxPEEynCmcyA=w120-h120-p-rp-mo-ba12-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Tarciso Essenfelder</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:1deg"><p>"Excelente trabalho muito profissional super recomendo…"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocIBGxsUjEX0beafOFMu-wiWfONQETi_Qaf3wJhDZEszYv8Jvw=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Vanderlei Batistel</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-1deg"><p>"Profissional excelente, que combina sensibilidade com a demanda do cliente e elegância"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocKgpio7Ewlh-KKkAJ1ZMinkNH-JMM-nNrrRCLFGVXqk9WS-7w=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Giulia Moreira</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:2deg"><p>"Super recomendo de olhos fechados Excelente profissional"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a-/ALV-UjX98anKVugQX5It88MQeDdnVNViOL-WuC7EnlXYIp9X1WeeivFJkA=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Lais Scucato</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-3deg"><p>"Atendimento espetacular e serviço excelente! Recomendo!"</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocIyQux4LD7H1yqCREoBSRblL4vG-q1bldfW03w9HNUt0SeNnA=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Luiz Moreira</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        <article class="tm-card" style="rotate:-2deg"><p>"Empresa ótima com profissionais qualificados."</p><div class="tm-who"><img class="tm-av" src="https://lh3.googleusercontent.com/a/ACg8ocJirrUkT3MAS37c9cXipRrK5K9xZmiN7T-nFFawCfwCB5LBg5g=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"><div><b>Gabriel Dias</b><small>★★★★★ · Avaliação no Google</small></div></div></article>
+        </div>
+        <div class="tm-ctrl">
+          <button aria-label="Anterior" class="tm-prev" id="testimonial-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+          <button aria-label="Próximo" class="tm-next" id="testimonial-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="tm-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="cross" id="agendar-cta">
+  <div class="cross-grid">
+    <div class="cross-left reveal">
+      <span class="eyebrow">A encruzilhada</span>
+      <h2>Você está diante de duas opções</h2>
+      <p class="cross-lead">Sem compromisso financeiro inicial. Vamos apenas conversar sobre o seu espaço e entender as suas expectativas.</p>
+      <div class="flow-cta"><a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="flow"><svg class="flow-a flow-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="flow-t">Sim, quero agendar minha reunião</span><span class="flow-c" aria-hidden="true"></span><svg class="flow-a flow-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <span class="cross-small">Curitiba e região</span>
+    </div>
+    <figure class="cross-fig reveal" style="--d:.15s"><img src="img/gracielle.jpg" alt="Gracielle Moreira" loading="lazy"></figure>
+    <div class="cross-right reveal" style="--d:.3s">
+      <div class="cross-opt bad"><b>01</b><strong>Fazer sozinho</strong><p>Tentar tocar tudo por conta própria, arriscando gastar milhares de reais em compras erradas, contratar prestadores no escuro e passar os próximos meses estressado com atrasos e dor de cabeça.</p></div>
+      <div class="cross-opt good"><b>02</b><strong>Com a Gracielle</strong><p>Ter um dos escritórios mais experientes de Curitiba conduzindo cada detalhe do seu espaço, garantindo beleza incomparável, segurança financeira e total tranquilidade para você e sua família.</p></div>
+      <div class="cross-crowd"><span aria-hidden="true"><i style="z-index:1"><img src="https://lh3.googleusercontent.com/a-/ALV-UjVTkut2OpX44MUdjbzEg1ilmRQ78sDuDyrRiG9i5zvKvo4L3sc=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="z-index:2"><img src="https://lh3.googleusercontent.com/a-/ALV-UjUtIihxhwdb41UAaDfuJzRhF09E6xRJbK8J0BCM6cVh5EpzGHWmYA=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="z-index:3"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXGnW4E3JcI5lNRW63mHmU6-_tGWAD4DaMOMVmtvS8jGcRTs_Q5=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="z-index:4"><img src="https://lh3.googleusercontent.com/a-/ALV-UjU0wY4-0D-j-RliIQSE7_FamTVviSI8qpulE0lTPdHR6NS1oRY=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="z-index:5"><img src="https://lh3.googleusercontent.com/a-/ALV-UjVfCTree3ohLJYsMx2M-mknimkYZqzCyWpI1wMyf4Zf01VTMZg=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="z-index:6"><img src="https://lh3.googleusercontent.com/a-/ALV-UjX98anKVugQX5It88MQeDdnVNViOL-WuC7EnlXYIp9X1WeeivFJkA=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="z-index:7"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXKE3ghJ5hGneRZ0xD6nzn7KHtuUv3rsO3GH9MwGuRfjidwphh0=w120-h120-p-rp-mo-br100" alt="" referrerpolicy="no-referrer" loading="lazy"></i><i style="background:#1C1917;z-index:8">+100</i></span></div>
+      <p class="cross-note">Junte-se a mais de 100 proprietários exigentes de Curitiba e região.</p>
+    </div>
+  </div>
+</section>
+<footer class="foot" id="rodape">
+  <div class="foot-in">
+    <div>
+      <p class="foot-logo">Gracielle Moreira ID</p>
+      <span class="foot-tag">Design de Interiores &amp; Design Estratégico · Curitiba - PR</span>
+      <p>Mais de 15 anos desenhando ambientes que inspiram, acolhem e valorizam vidas e negócios.</p>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <p>Curitiba e Região Metropolitana (projetos presenciais e consultoria online para todo o Brasil).</p>
+      <p>Atendimento com hora marcada · WhatsApp Comercial: <a href="https://wa.me/5541999763820" target="_blank" rel="noopener">(41) 99976-3820</a></p>
+      <p>E-mail: <a href="mailto:hello@graciellemoreira.com">hello@graciellemoreira.com</a></p>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <nav class="foot-links" aria-label="Legal"><a href="termos-de-uso.html">Termos de Uso</a><a href="politica-de-privacidade.html">Políticas de Privacidade</a><a href="codigo-de-etica.html">Código de Ética e Responsabilidade Técnica</a></nav>
+    <small>Aviso Legal: Os resultados estéticos, de prazo e de economia em compras podem variar conforme as especificidades do imóvel, escopo contratado e fornecedores executores escolhidos pelo cliente. Todas as imagens apresentadas são de projetos autorais ou conceituais sob responsabilidade técnica de Gracielle Moreira ID. Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+  <div class="hero-social">
+    <a href="https://wa.me/5541999763820" target="_blank" rel="noopener" aria-label="WhatsApp" class="s-whatsapp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    <a href="https://www.instagram.com/graciellemoreira_id/" target="_blank" rel="noopener" aria-label="Instagram" class="s-instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    <a href="https://www.facebook.com/graciellemoreiraid" target="_blank" rel="noopener" aria-label="Facebook" class="s-facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+  </div>
+<script>
+const nav=document.getElementById('nav'),social=document.querySelector('.hero-social'),social2=social.cloneNode(true);social2.classList.add('alt');social2.setAttribute('aria-hidden','true');social.after(social2);/* cópia clara: aparece só na parte que já passou para a dobra 2 */
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+// Itens na ordem em que saem: cada palavra do título sobe e some dentro da própria máscara
+const outItems=[...document.querySelectorAll('.hero-content .label, .word:not(.big)>span')];
+const bigWord=document.querySelector('.word.big>span'); // "sentimento" tem entrada própria: sobe por trás do sofá
+const clamp=v=>Math.min(Math.max(v,0),1);
+const meet=document.getElementById('reuniao');
+const meetCard=meet.querySelector('.meet-frame'), meetImg=meet.querySelector('.meet-img');
+const badge=meet.querySelector('.check-badge'), badgePath=badge.querySelector('path');
+// ===== Abertura: vídeo 1 → logo → vídeo 2 controlado pelo scroll =====
+const hero=document.getElementById('hero');
+const v1=hero.querySelector('.v1'), v2=hero.querySelector('.v2');
+// vídeo 1: 94 quadros; espera todos carregarem, toca em 4,5s e avisa 'ended' como o vídeo fazia
+{const N=94, cx=v1.getContext('2d'); let left=N;
+ const fr=Array.from({length:N},(_,i)=>{const im=new Image();im.src=`img/v1/${String(i+1).padStart(3,'0')}.webp`;
+   const go=()=>{if(i===0&&im.naturalWidth)cx.drawImage(im,0,0,1920,1080);if(--left===0)play()};im.onload=im.onerror=go;return im});
+ let started=false;
+ function play(){if(started)return;started=true;loadV2();const t0=performance.now();let last=-1;
+   (function f(now){const i=Math.max(0,Math.min(N-1,Math.floor((now-t0)/4500*N))); // o tempo do 1º quadro pode vir um pouco antes de t0
+     if(i!==last&&fr[i].naturalWidth){cx.drawImage(fr[i],0,0,1920,1080);last=i}
+     if(now-t0<4500)requestAnimationFrame(f);else v1.dispatchEvent(new Event('ended'))})(t0)}
+ setTimeout(play,3000)} // internet lenta: começa mesmo sem todos os quadros
+const heroLogo=hero.querySelector('.hero-logo'), heroSub=heroLogo.querySelector('small');
+const navLogo=nav.querySelector('.logo');
+const cue=hero.querySelector(".scroll-cue"), travelSym=hero.querySelector('.travel-sym');
+const v1end=hero.querySelector(".v1-end");
+const heroContent=hero.querySelector('.hero-content');
+const sofa=hero.querySelector('.sofa'), glassTitle=hero.querySelector('.glass-title');
+// recorte do sofá desenhado em canvas com o mesmo degradê do fundo por cima (só nos pixels do sofá), em qualquer proporção de tela
+const sofaImg=new Image(); sofaImg.src='img/sofa-recorte.webp';
+function drawSofa(){
+  const cv=sofa.firstChild, w=sofa.clientWidth||innerWidth, h=sofa.clientHeight||innerHeight, d=devicePixelRatio||1; // largura real (sem a barra de rolagem), igual à do vídeo
+  if(!sofaImg.complete||!sofaImg.naturalWidth) return;
+  cv.width=w*d; cv.height=h*d; const x=cv.getContext('2d'); x.scale(d,d);
+  const sc=Math.max(w/1920,h/1080); x.drawImage(sofaImg,(w-1920*sc)/2,(h-1080*sc)/2,1920*sc,1080*sc);
+  const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(0,0,0,.4)'); g.addColorStop(.5,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.6)');
+  x.globalCompositeOperation='source-atop'; x.fillStyle=g; x.fillRect(0,0,w,h);
+}
+sofaImg.onload=drawSofa; addEventListener('resize',drawSofa);
+const smooth=t=>t*t*(3-2*t);
+let scrubLen=1, fly=null, target=0;
+history.scrollRestoration='manual'; scrollTo(0,0);
+document.documentElement.style.overflow='hidden'; // sem scroll até a logo terminar de entrar
+// vídeo 2 vira 192 imagens (img/v2) pré-carregadas e desenhadas no canvas: trocar de quadro é instantâneo, sem "seek" de vídeo
+const FRAMES=192, frames=[]; // só começa a baixar depois que o vídeo 1 começou a tocar (não disputa a internet com ele)
+function loadV2(){if(frames.length)return;for(let i=0;i<FRAMES;i++){const im=new Image();im.decoding='async';im.src=`img/v2/${String(i+1).padStart(3,'0')}.webp`;frames.push(im)}}
+const v2ctx=v2.getContext('2d');
+v1.addEventListener('ended',()=>{
+  hero.classList.add('ended');
+  setTimeout(()=>{ // espera a entrada da logo (≈2,1s) antes de liberar o scroll
+    hero.classList.add('ready');
+    document.documentElement.style.overflow='';
+    measure(); onScroll();
+  },2200);
+});
+// Mede onde a logo grande está "em repouso" e para onde ela precisa ir (a logo pequena do topo)
+function measure(){
+  scrubLen=hero.offsetHeight-innerHeight; drawSofa(); window.heroEnd=scrubLen; // "Home" leva pro fim da animação do hero
+  // onde fica o encosto do sofá na tela (vídeo 1920×1080 em object-fit:cover; encosto ≈ linha 735)
+  const sc=Math.max(innerWidth/1920,innerHeight/1080);
+  hero.style.setProperty('--sofa-y',((innerHeight-1080*sc)/2+735*sc)+'px');
+  // vidro do fundo no quadro final: área livre x 585–1460, y 445–578 (acima de "sentimento")
+  const ox=(innerWidth-1920*sc)/2, oy=(innerHeight-1080*sc)/2;
+  // "sentimento" termina perto do fim do vidro (x≈1490 no quadro), centrado no sofá
+  hero.querySelector('.title-block').style.right=(innerWidth-(ox+1490*sc))+'px';
+  // calculado pela fórmula do CSS (não depende de layout/fonte já carregados)
+  const tf=Math.min(94,Math.max(40,innerWidth*.064)), tbB=(innerHeight-1080*sc)/2+735*sc+.2*tf, bfs=1.75*tf;
+  // base do "seu" ~4px acima do topo das maiúsculas de SENTIMENTO (0.83em acima do fundo do bloco)
+  // faixa de informações logo acima do vidro, da largura do vidro
+  const tr=hero.querySelector('.trust'); // acima de "nós desenhamos seu", terminando no mesmo ponto à direita
+  const gTop=tbB-.83*bfs-12+.2*60*sc-133*sc;
+  Object.assign(tr.style,{left:ox+1471*sc-6.32*bfs+'px',width:6.32*bfs+'px',top:tbB+10*sc+'px',bottom:'auto',fontSize:(6.32*bfs-32)/67.5+'px',fontWeight:600}); // do início do S ao fim do O de SENTIMENTO
+  Object.assign(glassTitle.style,{left:ox+(1471-860)*sc-.16*bfs+'px',top:(tbB-.83*bfs-12+.2*60*sc-133*sc)+'px',width:860*sc+'px',height:133*sc+'px',fontSize:60*sc+'px',justifyContent:'flex-end'});
+  const keep=heroLogo.style.transform; heroLogo.style.transform='translate(-50%,-50%)';
+  const box=heroLogo.getBoundingClientRect();
+  const r=document.createRange(); r.selectNodeContents(heroLogo.querySelector('.hl-text').firstChild);
+  const name=r.getBoundingClientRect();
+  // símbolo: sai do lado do nome e vai até onde fica "Role para explorar"
+  const st=travelSym.offsetParent.getBoundingClientRect(), sr=heroLogo.querySelector('img').getBoundingClientRect(), cr=cue.getBoundingClientRect();
+  Object.assign(travelSym.style,{left:sr.left-st.left+'px',top:sr.top-st.top+'px',height:sr.height+'px'});
+  const ts=cr.height/sr.height;
+  const cx=sr.left+sr.width/2-box.left, cy=sr.top+sr.height/2-box.top; // centro do símbolo dentro da logo
+  window.symFly={s:ts,dx:(cr.left+cr.width/2-ts*sr.width/2)-sr.left,dy:(cr.top+cr.height/2-ts*sr.height/2)-sr.top};
+  heroLogo.style.transform=keep;
+  r.selectNodeContents(navLogo.firstChild); const to=r.getBoundingClientRect();
+  const s=to.width/name.width;
+  fly={s,dx:to.left-box.left-s*(name.left-box.left),dy:(to.top+to.height/2)-box.top-s*(name.top+name.height/2-box.top)};
+}
+addEventListener('resize',()=>{if(hero.classList.contains('ready')){measure();onScroll();}});
+// O vídeo segue o scroll (para frente e para trás); só busca um novo quadro quando o anterior terminou
+// O quadro mostrado "persegue" o scroll suavemente (lerp) e desenha o quadro carregado mais próximo
+let shown=0, drawn=-1;
+(function tick(){
+  shown+=(target-shown)*.18; if(Math.abs(target-shown)<.001||target===1) shown=target; // no fim pula direto pro último quadro: o sofá recortado precisa estar lá antes de "sentimento" entrar
+  let i=Math.round(shown*(FRAMES-1));
+  for(let d=0;d<FRAMES;d++){const a=frames[i-d],b=frames[i+d];if(a&&a.complete&&a.naturalWidth){i-=d;break}if(b&&b.complete&&b.naturalWidth){i+=d;break}}
+  if(i!==drawn&&frames[i]&&frames[i].naturalWidth){v2ctx.drawImage(frames[i],0,0,1920,1080);drawn=i}
+  sofa.style.opacity=drawn===FRAMES-1&&target===1?1:0; // recorte só aparece quando o canvas já está mesmo no último quadro (o lerp atrasa)
+  requestAnimationFrame(tick);
+})();
+const onScroll=()=>{
+  const ready=hero.classList.contains('ready');
+  const sp=ready?clamp(scrollY/scrubLen):0; // 0 → 1 ao longo da animação do fundo
+  const done=sp>=0.85; if(done&&ready) window.heroDone=true; // libera o cursor só depois do último quadro do vídeo 2 // o vídeo acaba em 85% do hero: o resto é uma pausa para o "sentimento" aparecer
+  if(ready){
+    target=clamp(sp/0.85);
+    {const pb=hero.querySelector('.hero-prog');pb.style.setProperty('--p',target.toFixed(4));pb.style.opacity=target<1?1:0} /* some quando o vídeo termina */
+    // Logo: até 30% da animação vai encolhendo e indo para o canto superior esquerdo
+    const l=clamp(sp/0.3), e=smooth(l);
+    const k=1+(fly.s-1)*e;
+    heroLogo.style.transform=`translate(-50%,-50%) translate(${fly.dx*e}px,${fly.dy*e}px) scale(${k})`;
+    // "Interior Design" sai logo no começo do movimento: desce, desfoca e some
+    const o=clamp(l/0.35);
+    cue.style.opacity=1-clamp(sp/0.04); // "Role para explorar" some assim que a pessoa começa a rolar
+    heroSub.style.opacity=1-o; heroSub.style.transform=`translateY(${o*12}px)`; heroSub.style.filter=`blur(${o*6}px)`;
+    // nos últimos passos a logo grande dá lugar à logo do topo (mesmo lugar e tamanho)
+    const c=clamp((l-0.85)/0.15); heroLogo.style.opacity=1-c; navLogo.style.opacity=c; // logo grande vira a do topo
+    // fundo clareia quando a logo sai do meio e volta a escurecer na reta final, para os textos ficarem legíveis
+    // escuro some quando "Interior Design" sai (vídeo original) e volta quando os textos começam a entrar (45%)
+    const r=clamp((sp-0.45)/0.4), dk=sp<0.45?1-o:1-(1-r)*(1-r); // escurece rápido no começo: ~85% antes do último quadro
+    v2.style.filter=dk>0?`brightness(${1-0.55*dk})`:'none';
+    hero.style.setProperty('--dk',dk);
+    v1end.style.opacity=1-clamp(sp/0.05); v1end.style.filter=v2.style.filter;
+    sofa.firstChild.style.filter=v2.style.filter; // recorte só bate com o vídeo no fim
+  }
+  // Reta final (45% → 100% da animação): textos, botão e indicador entram junto com o scroll
+  const a0=clamp((sp-0.45)/0.4);
+  heroContent.hidden=a0<=0;
+  nav.classList.toggle('show-btn',done);social.classList.toggle('on',done);social2.classList.toggle('on',done);
+  const bt=nav.querySelector('.btn-ghost');
+  bt.style.opacity=a0; bt.style.transform=`translateY(${(1-a0)*-8}px)`; bt.style.pointerEvents=a0>0.5?'auto':'none';
+  bt.style.transition='background .2s,color .2s'; // sem atraso: acompanha o scroll
+  nav.classList.toggle('scrolled',scrollY>scrubLen+60);
+  // Saída: começa com 30% do hero rolado (depois da animação), um item de cada vez
+  const p=clamp(((scrollY-scrubLen)/innerHeight-0.3)/0.3);
+  outItems.forEach((el,i)=>{
+    const a=smooth(clamp(a0*1.6-i*0.045)); // entrada escalonada: um item depois do outro
+    const q=clamp((p-i*0.035)/0.4);
+    const isWord=el.parentElement.classList.contains('word');
+    el.style.animationName='none'; // a entrada agora é controlada pelo scroll, não pelo tempo
+    el.style.filter=a<1?`blur(${(1-a)*8}px)`:'none';
+    el.style.transform=isWord?`translateY(${(1-a)*130-q*120}%)`:`translateY(${(1-a)*20-q*24}px)`;
+    el.style.opacity=isWord?a:a*(1-q);
+  });
+  // "sentimento": depois que o sofá aparece, sobe de baixo para cima por trás dele (só a parte de cima fica visível)
+  // só depois que o vídeo 2 terminou (recorte = último quadro, sem sofá duplicado); a subida é por tempo
+  const qb=clamp((p-0.1)/0.4);
+  // saída por posição: cada texto só começa a subir/sumir quando chega perto da barra do topo
+  const ex=Math.max(0,scrollY-scrubLen), nb=nav.getBoundingClientRect().bottom;
+  const leave=el=>{ if(ex===0||el._t0==null) el._t0=el.getBoundingClientRect().top; return ex===0?0:smooth(clamp((ex-Math.max(0,el._t0-nb)*0.6)/420)); };
+  const lift=el=>{ const q=leave(el); el.style.transform=`translateY(${-q*70}px)`; el.style.opacity=1-q; el.style.filter=q>0&&q<1?`blur(${q*4}px)`:'none'; return q; };
+  // g/gi: entrada "com a câmera" (usada pela faixa de informações)
+  const g=smooth(clamp((sp-0.45)/0.4)), gi=smooth(clamp((sp-0.45)/0.15));
+  // "nós desenhamos seu": surge subindo junto com "sentimento" (mesma curva e duração)
+  glassTitle.style.transition=ex>0?'none':'transform 1.2s cubic-bezier(.22,1,.36,1),opacity 1.2s cubic-bezier(.22,1,.36,1)';
+  glassTitle.style.transform=done?'none':'translateY(60%)';
+  glassTitle.style.opacity=done?1:0; [...glassTitle.children].forEach(lift); // some junto com "Interior design" no começo do vídeo 2 e volta só na reta final, já indo para cima de "nós desenhamos seu" // antes disso quem controla é o CSS (logo só aparece quando o vídeo 1 acaba)
+
+  // faixa de informações: mesma entrada de "nós desenhamos seu"
+  const trust=hero.querySelector('.trust');
+  trust.style.transition=glassTitle.style.transition; { const q=leave(trust); trust.style.transform=done?`translateY(${-q*70}px)`:'translateY(60%)'; trust.style.opacity=done?1-q:0; trust.style.filter=q>0&&q<1?`blur(${q*4}px)`:'none'; }
+  heroLogo.querySelector('img').style.visibility='visible'; // depois do vídeo 1 quem aparece é a cópia que viaja
+  if(false){ // símbolo volta a ir junto com o nome (cópia que viajava desligada) const sf=window.symFly; const m=smooth(clamp((sp-0.12)/0.25)); // só desce depois que "Interior design" entrou // desloca devagar, já com o vídeo 2 rodando; "Role para explorar" some bem antes de ele chegar
+    // indo para a 2ª dobra: sobe até o lado de "Gracielle Moreira" no topo e fica lá (vira o símbolo da logo do topo)
+    const t=smooth(clamp((scrollY-scrubLen)/(innerHeight*0.8))), ni=navLogo.querySelector('img'); let tx=sf.dx*m, ty=sf.dy*m, ts=1+(sf.s-1)*m;
+    if(t>0){ const pr=travelSym.offsetParent.getBoundingClientRect(), nr=ni.getBoundingClientRect();
+      const bx=pr.left+parseFloat(travelSym.style.left), by=pr.top+parseFloat(travelSym.style.top);
+      tx+=(nr.left-bx-tx)*t; ty+=(nr.top-by-ty)*t; ts+=(nr.height/parseFloat(travelSym.style.height)-ts)*t; }
+    travelSym.style.transform=`translate(${tx}px,${ty}px) scale(${ts})`;
+    travelSym.style.opacity=t>=1?0:1; ni.style.opacity=t>=1?1:0;
+  } else travelSym.style.opacity=0;
+  // frase da direita: entra junto, vindo de fora da tela pela direita
+  const lead=hero.querySelector('.hero-content .lead');
+  lead.style.animationName='none'; lead.style.filter='none';
+  lead.style.transition=glassTitle.style.transition;
+  lead.style.transform=done?'none':'translateX(calc(-100% - 8vw))';
+  lead.style.opacity=done?1:0;
+  // saída: cada linha sobe e some sozinha quando chega perto da barra do topo (uma de cada vez)
+  [...lead.children].forEach(lift); // sobe junto com "nós desenhamos seu sentimento"
+  bigWord.style.animationName='none'; bigWord.style.filter='none';
+  bigWord.style.transition=ex>0?'none':'transform 1.2s cubic-bezier(.22,1,.36,1)';
+  bigWord.style.transform=done?`translateY(${-leave(bigWord.parentElement)*120}%)`:'translateY(105%)';
+  bigWord.style.opacity=done?1:0; // antes do fim não há sofá recortado para escondê-la
+  // Dobra 2: ao subir de volta para o hero, foto e card se separam para os lados
+  // (foto para a esquerda, card para a direita) e somem. Rolando para baixo, se juntam.
+  const top=meet.getBoundingClientRect().top;
+  const m=clamp((top-innerHeight*0.25)/(innerHeight*0.6));
+  meetCard.style.transform=`translate3d(${Math.round(m*120)}px,0,0)`;
+  meetCard.style.opacity=1-m;
+  // px inteiros + camada própria (will-change) evitam os riscos verticais na borda da foto
+  meetImg.style.transform=`translate3d(${Math.round(-m*120)}px,0,0)`;
+  meetImg.style.opacity=1-m;
+  // O check sai antes do card: o traço se apaga, ele gira e encolhe até sumir
+  const b=clamp(m*1.8);
+  if(b>0){
+    badge.style.transition=badgePath.style.transition='none';
+    badge.style.transform=`scale(${1-b*0.6}) rotate(${-b*90}deg)`;
+    badge.style.opacity=1-b;
+    badgePath.style.strokeDashoffset=b*30;
+  }else if(badge.style.transform){
+    badge.style.cssText=badgePath.style.cssText=''; // devolve o controle para a animação de entrada
+  }
+};
+// Quando a entrada termina, libera o elemento para ser animado pelo scroll
+outItems.forEach(el=>el.addEventListener('animationend',()=>{
+  el.style.animationName='none'; el.style.opacity=1; el.style.filter='none'; el.style.transform='none'; onScroll();
+},{once:true}));
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// Dobra 2: check e textos entram ao aparecer e saem ao deixar a tela (nos dois sentidos do scroll)
+const inOut=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.25)e.target.classList.add('in');else if(!e.isIntersecting)e.target.classList.remove('in')}),{threshold:[0,.25]}); /* só some quando sai toda da tela: com a mesma linha para entrar e sair, o deslocamento de 28px fazia a foto piscar na borda */
+document.querySelectorAll('.check-badge, .reveal:not(.turn-img)').forEach(el=>inOut.observe(el));
+// fotos da virada de chave: entram com 25% visível, só saem quando somem por inteiro (evita o pisca-pisca na borda)
+const imgInOut=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.intersectionRatio>=.25) e.target.classList.add('in');
+  else if(!e.isIntersecting) e.target.classList.remove('in');
+}),{threshold:[0,.25]});
+document.querySelectorAll('.turn-img').forEach(el=>imgInOut.observe(el));
+// parallax suave: a foto desliza dentro da moldura conforme o scroll, com atraso (lerp) para ficar macio
+{const ims=[...document.querySelectorAll(".turn-img img")].map(el=>({el,y:0,z:""})).concat([...document.querySelectorAll(".meet-img img")].map(el=>({el,y:0,z:" scale(1.2)"}))); // dobra 2: a foto ganha 20% de zoom para ter sobra ao deslizar
+(function px(){ims.forEach(o=>{const r=o.el.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;const t=Math.max(-1,Math.min(1,p))*-8;o.y+=(t-o.y)*.08;o.el.style.transform=`translateY(${o.y.toFixed(2)}%)${o.z}`});requestAnimationFrame(px)})()}
+// Dobra 3: tópicos entram um de cada vez; cada um só começa quando o anterior terminou (~0,4s)
+const painList=document.querySelector('.pain-list'), steps=[...painList.querySelectorAll('.step')];
+let stepTimers=[];
+new IntersectionObserver(([e])=>{
+  stepTimers.forEach(clearTimeout); stepTimers=[];
+  steps.forEach((li,i)=>{
+    if(e.isIntersecting){
+      stepTimers.push(setTimeout(()=>li.classList.add('in'),i*400));
+    }else{li.classList.remove('in');}
+  });
+},{threshold:.25}).observe(painList);
+// Botões de agendar (topo e dobra 2): mostram o carregamento por um instante antes de seguir para o link
+document.querySelectorAll('.btn-pill, .btn-ghost').forEach(b=>b.addEventListener('click',e=>{
+  e.preventDefault(); if(b.classList.contains('loading')) return; // ignora clique duplo
+  b.classList.add('loading'); b.setAttribute('aria-busy','true');
+  setTimeout(()=>{b.classList.remove('loading'); b.removeAttribute('aria-busy'); location.href=b.href;},1400); // shortcut: espera fixa de 1,4s; trocar pelo fim do envio real quando houver formulário/agenda
+}));
+// Dobra 4: valores contam de 0 até o número quando aparecem (rápido no começo, desacelera no fim)
+const money=[...document.querySelectorAll('.stack-total b')]; // só o valor total conta; os preços dos níveis ficam fixos
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+money.forEach(b=>{b.dataset.to=b.textContent.replace(/\D/g,'');b.textContent=brl(0)});
+// conta ao aparecer (60% visível); volta a R$ 0 quando sai totalmente da tela, para contar de novo na volta
+const resetMoney=b=>{b.dataset.run='';b.textContent=brl(0)};
+const countMoney=b=>{if(b.dataset.run) return;
+  const run=b.dataset.run=String(performance.now()), to=+b.dataset.to, from=+b.textContent.replace(/\D/g,''), t0=+run, dur=calm.matches?0:1600; // conta do valor atual até o novo
+  const tick=t=>{if(b.dataset.run!==run) return; // saiu da tela no meio: para esta contagem
+    const p=dur?Math.min(Math.max(t-t0,0)/dur,1):1;b.textContent=brl(Math.round((from+(to-from)*(1-Math.pow(1-p,3)))/100)*100);if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)};
+window.stackMoney={countMoney,resetMoney}; // no computador, a dobra 4 conta pelo nível ativo (script da dobra 4)
+const countUp=new IntersectionObserver(es=>es.forEach(e=>{
+  const b=e.target;
+  if(innerWidth>=1000&&b.closest('.stack-pin')) return;
+  if(!e.isIntersecting){resetMoney(b);return}
+  if(e.intersectionRatio<.6) return;
+  countMoney(b);
+}),{threshold:[0,.6]});
+money.forEach(b=>countUp.observe(b));
+</script>
+<script>// dobra 5: carrossel infinito; ao avançar, o card que saiu pela esquerda vai pro fim da fila (e vice-versa)
+{const rail=document.getElementById('testimonial-rail'),prev=document.getElementById('testimonial-prev'),next=document.getElementById('testimonial-next');
+const step=()=>rail.firstElementChild.offsetWidth+80;let busy=false;
+const jump=x=>{rail.style.scrollBehavior='auto';rail.style.scrollSnapType='none';rail.scrollLeft=x;rail.offsetWidth;rail.style.scrollBehavior='';rail.style.scrollSnapType=''};
+const dots=[...document.querySelectorAll('.tm-dots i')];let pos=0;const dot=d=>{pos=(pos+d+3)%3;dots.forEach((b,i)=>b.classList.toggle('on',i===pos))};
+next.onclick=e=>{e.preventDefault();if(busy)return;busy=true;dot(1);rail.scrollBy({left:step(),behavior:'smooth'});
+setTimeout(()=>{const x=rail.scrollLeft;rail.appendChild(rail.firstElementChild);jump(x-step());busy=false},550)};
+prev.onclick=e=>{e.preventDefault();if(busy)return;busy=true;dot(-1);const x=rail.scrollLeft;rail.prepend(rail.lastElementChild);jump(x+step());
+rail.scrollBy({left:-step(),behavior:'smooth'});setTimeout(()=>busy=false,550)}
+// avança sozinho a cada 8s; clicar numa seta reinicia a contagem
+let auto=setInterval(()=>{if(!document.hidden)next.click()},8000);[prev,next].forEach(b=>b.addEventListener('click',e=>{if(e.isTrusted){clearInterval(auto);auto=setInterval(()=>{if(!document.hidden)next.click()},8000)}}))}
+</script>
+<!-- scroll suave e mais lento (Lenis, o mesmo do site de referência): a página "desliza" e não atropela as animações -->
+<script>// dobra 6: a linha dourada enche conforme a tela passa pela linha do tempo; cada etapa acende quando a linha chega nela
+{const ol=document.querySelector('.jr'),fill=ol.querySelector('.jr-fill'),lis=[...ol.querySelectorAll('li')];
+const upd=()=>{if(innerWidth>=960)lis.forEach(l=>{const t=l.querySelector('strong'),q=l.querySelector('p'),ic=l.querySelector('.jr-ico');ic.style.top=q.offsetTop+'px';ic.style.height=q.offsetHeight+'px'});/* ícone vai do título até o fim do texto */const o=ol.getBoundingClientRect().top,d=lis.map(l=>l.offsetTop+13),mid=innerHeight*.7-o,L=lis[lis.length-1],T=L.querySelector('strong'),end=L.offsetTop+T.offsetTop+T.offsetHeight/2; /* medidas sem transform: a animação de entrada do texto/ícone não mexe no preenchimento */ // centro de cada bolinha; fim = meio do título da última etapa
+ ol.style.setProperty('--jt',d[0]+'px');ol.style.setProperty('--jh',(end-d[0])+'px'); // linha vai da 1ª à última bolinha
+ const midB=mid+document.documentElement.scrollHeight-innerHeight-scrollY,pr=Math.min(Math.max((mid-d[0])/(Math.min(end,midB)-d[0]),0),1),fy=d[0]+pr*(end-d[0]);ol.style.setProperty('--jr',pr.toFixed(4));/* enche de forma contínua e termina junto com o fim da página */lis.forEach((l,k)=>l.classList.toggle('lit',fy>=d[k]||(k===0&&d[0]+o<innerHeight*.9)))/* 1ª etapa já aparece quando entra na tela */};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const lenis=new Lenis({lerp:.07,wheelMultiplier:.8,smoothWheel:true});window.lenis=lenis;(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}</script>
+<script>document.querySelectorAll('.nav-links a').forEach(a=>{const t=[...a.textContent],c=(t.length-1)/2;a.setAttribute('aria-label',a.textContent);a.innerHTML=t.map((l,i)=>`<span aria-hidden="true" style="--d:${(Math.abs(i-c)*.06).toFixed(2)}s">${l}</span>`).join('')})
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{const el=a.classList.contains('go-home')?null:document.querySelector(a.getAttribute('href'));if(!el&&!a.classList.contains('go-home'))return;e.preventDefault();const y=el?el.getBoundingClientRect().top+scrollY:(window.heroEnd||0);window.navJump=1;/* durante o pulo a barra não se reescreve; atualiza ao chegar */const fim=()=>{window.navJump=0;window.navUpd&&navUpd()};window.lenis?lenis.scrollTo(y,{onComplete:fim}):(scrollTo({top:y,behavior:'smooth'}),setTimeout(fim,900))})) // todos os links do menu rolam suave</script>
+<script>// dobra 4: o nível ativo acompanha o scroll dentro da área presa
+{const box=document.querySelector('.stack-scroll'),lis=[...box.querySelectorAll('.stack-list li')],ims=[...box.querySelectorAll('.stack-fig img')],cap=box.querySelector('.stack-fig b'),tot=box.querySelector('.stack-total'),totB=tot.querySelector('b'),{countMoney,resetMoney}=window.stackMoney;let cur=-1;
+const set=()=>{if(innerWidth<1000)return;const r=box.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),.999),i=Math.floor(p*lis.length);
+ if(i===cur)return;cur=i; tot.classList.add('show');totB.dataset.to=lis.slice(0,i+1).reduce((n,l)=>n+ +l.querySelector('.val b').textContent.replace(/\D/g,''),0);totB.dataset.run='';/* total soma os níveis já alcançados */countMoney(totB);lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('seen',k<=i)});ims.forEach((m,k)=>m.classList.toggle('on',k===i));cap.textContent='0'+(i+1)};
+addEventListener('scroll',set,{passive:true});set();ims.forEach(m=>m.loading='eager')}</script>
+<!-- cursor "giroscópio": seta que gira para onde o mouse anda (feito à mão; o componente do React Bits Pro exige React + licença paga) -->
+<style>
+@media (pointer:fine){html,body,a,button{cursor:none!important}}
+.gyro{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:32px;height:32px;margin:-16px 0 0 -16px;opacity:0;transition:opacity .3s;will-change:transform}
+.gyro svg{width:100%;height:100%;display:block;transition:scale .15s ease} .gyro.down svg{scale:.82} /* clique: seta encolhe */
+.gyro-ring{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 3px rgba(10,10,10,.6),inset 0 0 0 4px rgba(255,255,255,.18);animation:gyroRing .7s cubic-bezier(.22,1,.36,1) forwards} /* anel duplo fino do clique */
+@keyframes gyroRing{from{transform:translate(var(--x),var(--y)) scale(.3);opacity:.9}to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+@media (pointer:coarse){.gyro{display:none}}
+</style>
+<div class="gyro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12 4.5 4.5 8 12l-3.5 7.5z" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="round"/></svg></div>
+<script>
+{const g=document.querySelector('.gyro');if(matchMedia('(pointer:fine)').matches){
+const C={turnSpeed:.8,overshoot:.65,stretch:.8,settle:3}; // mesma configuração do GyroscopeCursor (color #000000)
+let x=-99,y=-99,tx=x,ty=y,a=-135,ta=a,last=0,av=0,sp=0,seen=false;
+addEventListener('mousemove',e=>{const dx=e.clientX-tx,dy=e.clientY-ty;if(dx*dx+dy*dy>4)ta=Math.atan2(dy,dx)*180/Math.PI;tx=e.clientX;ty=e.clientY;last=performance.now();if(!seen){x=tx;y=ty;seen=true}g.style.opacity=true?1:0});
+document.addEventListener('mouseleave',()=>g.style.opacity=0);
+addEventListener('mousedown',e=>{if(!true)return;g.classList.add('down');const r=document.createElement('i');r.className='gyro-ring';r.style.setProperty('--x',e.clientX+'px');r.style.setProperty('--y',e.clientY+'px');document.body.appendChild(r);r.addEventListener('animationend',()=>r.remove())});addEventListener('mouseup',()=>g.classList.remove('down'));document.addEventListener('mouseenter',()=>seen&&true&&(g.style.opacity=1));addEventListener('scroll',()=>{if(seen&&true)g.style.opacity=1},{passive:true});
+(function f(){const px=x,py=y;if(performance.now()-last>2000)ta=-135; // parado 2s: volta a apontar pra cima-esquerda, como a seta normal
+ x+=(tx-x)*.35;y+=(ty-y)*.35;
+ const d=((ta-a+540)%360)-180;av=(av+d*.25*C.turnSpeed)*C.overshoot;a+=av; // mola: gira rápido e passa um pouco do ponto antes de assentar
+ sp+=(Math.hypot(x-px,y-py)-sp)/(C.settle*2); // velocidade suavizada: quanto maior o settle, mais devagar volta ao normal
+ const k=Math.min(sp/30,1)*.5*C.stretch; // estica na direção do movimento
+ g.style.transform=`translate(${x}px,${y}px) rotate(${a}deg) scale(${1+k},${1/(1+k)})`;requestAnimationFrame(f)})()}}
+</script>
+<script>/* chegando de outra página com #dobra (ex.: index.html#depoimentos): pula a abertura, libera a barra e rola até lá */
+{const el=location.hash.length>1&&document.querySelector(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}/* limpa o #dobra: recarregar volta para a abertura */if(el){hero.classList.add('ended','ready');document.documentElement.style.overflow='';
+const go=()=>{measure();const y=el.getBoundingClientRect().top+scrollY-(/^projeto\d$/.test(el.id)?(innerHeight-el.offsetHeight)/2:0);/* imagem de projeto fica centralizada */window.lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);onScroll()};
+go();addEventListener('load',()=>setTimeout(go,100))}}</script>
+<script>{/* corte dos ícones na divisa dobra 1 / dobra 2: acima fica a versão cinza, abaixo a clara, pixel a pixel */
+const d1=document.querySelector('.hero-social:not(.alt)'),d2=document.querySelector('.hero-social.alt'),m=document.getElementById('reuniao');
+const cut=()=>{const r=d1.getBoundingClientRect(),c=Math.max(0,Math.min(r.height,m.getBoundingClientRect().top-r.top));d1.style.clipPath=`inset(-40px -40px ${c>=r.height?-40:r.height-c}px -40px)`;d2.style.clipPath=`inset(${c<=0?-40:c}px -40px -40px -40px)`;/* folga de 40px nas pontas: o hover cresce e faz sombra além da barra */requestAnimationFrame(cut)};cut()}</script>
+</body>
+</html>
