@@ -1038,8 +1038,8 @@ document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',
 const set=()=>{if(innerWidth<1000)return;const r=box.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),.999),i=Math.floor(p*lis.length);
  if(i===cur)return;cur=i; tot.classList.add('show');totB.dataset.to=lis.slice(0,i+1).reduce((n,l)=>n+ +l.querySelector('.val b').textContent.replace(/\D/g,''),0);totB.dataset.run='';/* total soma os níveis já alcançados */countMoney(totB);lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('seen',k<=i)});ims.forEach((m,k)=>m.classList.toggle('on',k===i));cap.textContent='0'+(i+1)};
 addEventListener('scroll',set,{passive:true});set();ims.forEach(m=>m.loading='eager');
-lis.forEach((l,k)=>l.addEventListener('click',()=>{if(innerWidth<1000||k===cur)return;const r=box.getBoundingClientRect(),y=scrollY+r.top+(k+.5)/lis.length*(r.height-innerHeight); /* clique no nível: rola sozinho até ele, com a mesma animação do scroll */
- window.lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})}))}</script>
+lis.forEach((l,k)=>l.addEventListener('click',()=>{if(innerWidth<1000||k===cur)return;const r=box.getBoundingClientRect(),y=scrollY+r.top+(k+.5)/lis.length*(r.height-innerHeight); /* clique no nível: pula direto para ele, sem passar pelos níveis do meio */
+ window.lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);set()}))}</script>
 <style>@media (min-width:1000px){.stack-list li:not(.on){cursor:pointer}}</style>
 <!-- cursor "giroscópio": seta que gira para onde o mouse anda (feito à mão; o componente do React Bits Pro exige React + licença paga) -->
 <style>
