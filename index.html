@@ -461,6 +461,7 @@ h1 em{color:var(--color-gold)}
 @media (max-width:999px){.stack-mid.reveal{opacity:1;transform:none}} /* celular: lista dos níveis é alta demais para esperar 25% dela na tela */
 @media (max-width:999px){.turn-text{order:-1}} /* celular: virada de chave antes das fotos dos projetos */
 @media (max-width:999px){.stack-pin{display:flex;flex-direction:column}.stack-head{display:contents}.stack-mid{display:contents}.stack-list{order:1}.stack-total{order:2}.stack-cta{order:3}} /* valor total empilhado aparece depois dos níveis */
+@media (max-width:999px){.stack-list li{position:sticky;top:calc(84px + var(--i)*12px);background:#FBF7F0;border:1px solid rgba(28,25,23,.1);border-radius:20px;padding:28px 24px;margin-bottom:24px;box-shadow:0 -10px 30px rgba(28,25,23,.08)}.stack-list li:nth-child(1){--i:0}.stack-list li:nth-child(2){--i:1}.stack-list li:nth-child(3){--i:2}.stack-list li:nth-child(4){--i:3}.stack-list li:nth-child(5){--i:4}} /* celular: cada nível gruda no topo e o próximo sobe por cima dele */
 @media (max-width:759px){
 .glass-title b{font-size:clamp(9px,2.9vw,12px)!important;letter-spacing:.12em!important;margin-bottom:.35em!important}
 .hero-social{top:auto;bottom:18px;right:12px;transform:none;gap:10px}.hero-social a{width:40px;height:40px}.hero-social svg{width:18px;height:18px} /* sociais menores, no canto de baixo */
