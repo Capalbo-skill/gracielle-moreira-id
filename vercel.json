@@ -1,20 +1,50 @@
 {
   "redirects": [
-    { "source": "/comparar-fontes:rest*", "destination": "/404.html", "permanent": false },
-    { "source": "/previa-:rest*", "destination": "/404.html", "permanent": false },
-    { "source": "/logo-estudo/:rest*", "destination": "/404.html", "permanent": false },
-    { "source": "/logo-estudo", "destination": "/404.html", "permanent": false },
-    { "source": "/referencias-bg2/:rest*", "destination": "/404.html", "permanent": false }
+    {
+      "source": "/comparar-fontes:rest*",
+      "destination": "/404.html",
+      "permanent": false
+    },
+    {
+      "source": "/previa-:rest*",
+      "destination": "/404.html",
+      "permanent": false
+    },
+    {
+      "source": "/referencias-bg2/:rest*",
+      "destination": "/404.html",
+      "permanent": false
+    },
+    {
+      "source": "/logo-estudo(.*)",
+      "destination": "/404.html",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        }
       ]
     }
   ]
