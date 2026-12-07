@@ -462,6 +462,7 @@ h1 em{color:var(--color-gold)}
 @media (max-width:999px){.turn-text{order:-1}} /* celular: virada de chave antes das fotos dos projetos */
 @media (max-width:999px){.stack-pin{display:flex;flex-direction:column}.stack-head{display:contents}.stack-mid{display:contents}.stack-list{order:1}.stack-total{order:2}.stack-cta{order:3}} /* valor total empilhado aparece depois dos níveis */
 @media (max-width:999px){.stack-list li{position:sticky;top:calc(84px + var(--i)*12px);background:#FBF7F0;border:1px solid rgba(28,25,23,.1);border-radius:20px;padding:28px 24px;margin-bottom:24px;align-content:start;box-shadow:0 -10px 30px rgba(28,25,23,.08)}.stack-list li:nth-child(1){--i:0}.stack-list li:nth-child(2){--i:1}.stack-list li:nth-child(3){--i:2}.stack-list li:nth-child(4){--i:3}.stack-list li:nth-child(5){--i:4}} /* celular: cada nível gruda no topo e o próximo sobe por cima dele */
+@media (max-width:1023px){.pain-list li{position:sticky;top:calc(84px + var(--i)*12px)}.pain-list li:nth-child(1){--i:0}.pain-list li:nth-child(2){--i:1}.pain-list li:nth-child(3){--i:2}} /* celular: os 3 problemas empilham igual aos níveis da oferta */
 @media (max-width:759px){
 .glass-title b{font-size:clamp(9px,2.9vw,12px)!important;letter-spacing:.12em!important;margin-bottom:.35em!important}
 .hero-social{top:auto;bottom:18px;right:12px;transform:none;gap:10px}.hero-social a{width:40px;height:40px}.hero-social svg{width:18px;height:18px} /* sociais menores, no canto de baixo */
@@ -549,7 +550,7 @@ h1 em{color:var(--color-gold)}
 <section class="pain" id="problema">
   <div class="pain-inner">
     <span class="eyebrow reveal">A realidade de quem reforma sem projeto</span>
-    <h2 class="reveal" style="--d:.1s">Reformar ou construir deveria ser uma celebração — não o <em>pesadelo mais caro da sua vida.</em></h2>
+    <h2 class="reveal" style="--d:.1s">Reformar ou construir deveria ser uma celebração, não o <em>pesadelo mais caro da sua vida.</em></h2>
 
     <p class="pain-sub reveal">Os 3 problemas reais do seu dia a dia</p>
     <ul class="pain-list">
@@ -1077,9 +1078,9 @@ const cut=()=>{const r=d1.getBoundingClientRect(),c=Math.max(0,Math.min(r.height
 {const n=document.querySelector('nav.nav'),b=n&&n.querySelector('.menu-btn');if(b){const set=o=>{n.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');n.style.setProperty('--nav-h',n.offsetHeight+'px')};b.onclick=()=>set(!n.classList.contains('menu-open'));n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(n.classList.contains('menu-open')&&!n.contains(e.target))set(false)}) /* toque fora do menu fecha */}}</script>
 <script>/* celular: ao rolar, o card de problema que está mais de metade na tela ganha o efeito do hover */
 {const st=[...document.querySelectorAll('.pain-list .step')];const upd=()=>{let best=null,bv=.5;
- if(innerWidth<760)st.forEach(e=>{const r=e.getBoundingClientRect(),v=(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height;if(v>bv){bv=v;best=e}});
+ if(innerWidth<760)st.forEach(e=>{const r=e.getBoundingClientRect(),v=(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height;if(v>=bv){bv=v;best=e}/* >=: com os cards empilhados, destaca o da frente */});
  st.forEach(e=>e.classList.toggle('on',e===best))};addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd)}</script>
 <script>/* celular: cards da oferta com a mesma altura; o sticky solta um card quando a lista acaba, e um card mais alto que o último subia antes da hora */
-{const lis=[...document.querySelectorAll('.stack-list li')],fit=()=>{lis.forEach(l=>l.style.minHeight='');if(innerWidth<1000){const m=Math.max(...lis.map(l=>l.offsetHeight));lis.forEach(l=>l.style.minHeight=m+'px')}};addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()}</script>
+{const fit=()=>[['.stack-list li',1000],['.pain-list .step',1024]].forEach(([q,bp])=>{const lis=[...document.querySelectorAll(q)];lis.forEach(l=>l.style.minHeight='');if(innerWidth<bp){const m=Math.max(...lis.map(l=>l.offsetHeight));lis.forEach(l=>l.style.minHeight=m+'px')}});addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()}</script>
 </body>
 </html>
