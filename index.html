@@ -593,7 +593,7 @@ h1 em{color:var(--color-gold)}
     <div class="stack-head">
       <span class="eyebrow reveal">A oferta</span>
       <h2 class="reveal" style="--d:.1s">A solução completa para você <em>não se preocupar com nada.</em></h2>
-      <p class="stack-intro reveal" style="--d:.2s">Você não precisa contratar tudo às cegas. O primeiro passo é uma <strong>Reunião de Alinhamento de Expectativas<br>Gratuita</strong>, onde analisamos sua planta, suas reais necessidades e montamos uma proposta sob medida para o seu orçamento.</p>
+      <p class="stack-intro reveal" style="--d:.2s">Você não precisa contratar tudo às cegas. O primeiro passo é uma <strong>Reunião de Alinhamento de Expectativas Gratuita</strong>, onde analisamos sua planta, suas reais necessidades e montamos uma proposta sob medida para o seu orçamento.</p>
       <div class="stack-total reveal"><span>Valor total empilhado</span><b>R$ 26.100</b>
       <p>em inteligência arquitetônica,<br>blindagem de obra e economia com retrabalhos.</p></div>
     </div>
@@ -1042,7 +1042,7 @@ const set=()=>{if(innerWidth<1000)return;const r=box.getBoundingClientRect(),p=M
 addEventListener('scroll',set,{passive:true});set();ims.forEach(m=>m.loading='eager');
 lis.forEach((l,k)=>l.addEventListener('click',()=>{if(innerWidth<1000||k===cur)return;const r=box.getBoundingClientRect(),y=scrollY+r.top+(k+.5)/lis.length*(r.height-innerHeight); /* clique no nível: pula direto para ele, sem passar pelos níveis do meio */
  window.lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);set()}))}</script>
-<style>@media (min-width:1000px){.stack-list li:not(.on){cursor:pointer}}</style>
+<style>@media (min-width:1000px){.stack-list li:not(.on){cursor:pointer}.stack-intro strong{white-space:nowrap}} /* computador: nome da reunião numa linha só */</style>
 <!-- cursor "giroscópio": seta que gira para onde o mouse anda (feito à mão; o componente do React Bits Pro exige React + licença paga) -->
 <style>
 @media (pointer:fine){html,body,a,button{cursor:none!important}}
