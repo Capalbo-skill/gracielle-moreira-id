@@ -461,6 +461,7 @@ h1 em{color:var(--color-gold)}
 @media (max-width:999px){.stack-mid.reveal{opacity:1;transform:none}} /* celular: lista dos níveis é alta demais para esperar 25% dela na tela */
 @media (max-width:999px){.turn-text{order:-1}} /* celular: virada de chave antes das fotos dos projetos */
 @media (max-width:999px){.stack-pin{display:flex;flex-direction:column}.stack-head{display:contents}.stack-mid{display:contents}.stack-list{order:1}.stack-total{order:2}.stack-cta{order:3}} /* valor total empilhado aparece depois dos níveis */
+.stack-total{display:none!important} /* sem valores na página: preço só na reunião, pra não assustar o cliente */
 @media (max-width:999px){.stack-list li{position:sticky;top:calc(84px + var(--i)*12px);background:#FBF7F0;border:1px solid rgba(28,25,23,.1);border-radius:20px;padding:28px 24px;margin-bottom:24px;align-content:start;box-shadow:0 -10px 30px rgba(28,25,23,.08)}.stack-list li:nth-child(1){--i:0}.stack-list li:nth-child(2){--i:1}.stack-list li:nth-child(3){--i:2}.stack-list li:nth-child(4){--i:3}.stack-list li:nth-child(5){--i:4}} /* celular: cada nível gruda no topo e o próximo sobe por cima dele */
 @media (max-width:1023px){.pain-list li{position:sticky;top:calc(84px + var(--i)*12px)}.pain-list li:nth-child(1){--i:0}.pain-list li:nth-child(2){--i:1}.pain-list li:nth-child(3){--i:2}} /* celular: os 3 problemas empilham igual aos níveis da oferta */
 @media (max-width:759px){
@@ -600,19 +601,19 @@ h1 em{color:var(--color-gold)}
     <div class="stack-mid reveal" style="--d:.1s"><ul class="stack-list">
       <li class="on"><span class="no">01</span><div><strong>Estudo Preliminar e Modelagem 3D Hiper-Realista</strong>
         <div class="txt"><p>Veja seu espaço exatamente como ele ficará pronto antes de iniciar qualquer reforma. Renders 3D com texturas, iluminação e proporções milimétricas para você aprovar cada detalhe com segurança absoluta.</p></div></div>
-        <span class="val">A partir de<b>R$ 6.500</b></span></li>
+</li>
       <li class=""><span class="no">02</span><div><strong>Projeto Executivo Técnico e Compatibilização</strong>
         <div class="txt"><p>A "bíblia" da sua obra. Plantas de demolição/construção, paginação de pisos, pontos elétricos, hidráulicos, forro de gesso e marcenaria sob medida detalhada. Os pedreiros e marceneiros sabem exatamente o que fazer sem errar.</p></div></div>
-        <span class="val">A partir de<b>R$ 8.900</b></span></li>
+</li>
       <li class=""><span class="no">03</span><div><strong>Especificação de Materiais e Curadoria de Compras</strong>
         <div class="txt"><p>Lista detalhada de tintas, revestimentos, iluminação e mobiliário. Indicamos os melhores parceiros e fornecedores de Curitiba com acesso a condições e descontos exclusivos de especificação técnica que amortizam o custo do seu projeto.</p></div></div>
-        <span class="val">A partir de<b>R$ 3.800</b></span></li>
+</li>
       <li class=""><span class="no">04</span><div><strong>Acompanhamento Técnico de Obra e Consultoria</strong>
         <div class="txt"><p>Vistorias técnicas e alinhamento direto com a equipe de execução para garantir que o que foi desenhado no 3D seja fielmente construído na realidade.</p></div></div>
-        <span class="val">A partir de<b>R$ 5.400</b></span></li>
+</li>
       <li class=" bonus"><span class="no">★</span><div><span class="lvl">Bônus exclusivo</span><strong>Guia de Iluminação Cênica e Conforto Acústico</strong>
         <div class="txt"><p>O segredo dos projetos de alto padrão para transformar qualquer ambiente comum em uma experiência acolhedora e cinematográfica.</p></div></div>
-        <span class="val">Valor percebido<b>R$ 1.500</b></span></li>
+</li>
     </ul>
   <div class="stack-cta">
       <div class="flow-cta"><a href="https://wa.me/5541999763820?text=Ol%C3%A1%2C%20Gracielle!%20Gostaria%20de%20agendar%20minha%20Reuni%C3%A3o%20de%20Alinhamento." target="_blank" rel="noopener" class="flow"><svg class="flow-a flow-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span class="flow-t">Agendar minha reunião</span><span class="flow-c" aria-hidden="true"></span><svg class="flow-a flow-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
