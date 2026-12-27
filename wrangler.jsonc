@@ -1,0 +1,9 @@
+// Cloudflare (Workers, só arquivos estáticos): publica a pasta inteira, menos o que está em .assetsignore
+{
+  "name": "gracielle-moreira",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

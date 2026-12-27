@@ -1,0 +1,8 @@
+# não sobe pro site: arquivos de configuração e páginas internas de estudo (viram 404, igual ao vercel.json)
+.git
+wrangler.jsonc
+vercel.json
+comparar-fontes*
+previa-*
+referencias-bg2
+logo-estudo
